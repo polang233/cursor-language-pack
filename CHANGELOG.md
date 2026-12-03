@@ -1,10 +1,15 @@
 # Changelog
 
-## 1.3.1 — 2026-12-02
+## 1.3.2 — 2026-12-03
 
-- 适配 Grok Build / Cursor 3.32.24，补齐 Agents/Projects 菜单与入口相关的 86 条简繁日 NLS，并汉化帮助菜单残留的 Cancelling Update...。
+- 正式发布适配 Grok Build / Cursor 3.32.24 的简繁日译文与硬编码补丁（1.3.1 线上包尚未包含该批改动）。
+- 补齐 Agents/Projects 菜单与入口相关的 86 条 NLS，并汉化帮助菜单残留的 Cancelling Update...。
 - 硬编码补丁覆盖 Agents Window、Computer Use、Grok Build 品牌文案，安装时同步改写 `workbench.anysphere-ui.js`。
 - vscode-loc 尚无 1.147 对应分支，继续钉住 1.128.0 上游基线；`engines.vscode` 保持 `^1.128.0`。
+
+## 1.3.1 — 2026-12-02
+
+- 将 npm 包切换为 `@zhenhaomang/cursor-language-pack`，并修正 fork 仓库链接。
 
 ## 1.3.0 — 2026-11-18
 

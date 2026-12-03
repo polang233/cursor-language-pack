@@ -40,7 +40,7 @@ jobs:
           const pkg = read('package.json');
           const config = read('config.json');
           const lock = read('package-lock.json');
-          assert.equal(pkg.name, '@polang233/cursor-language-pack');
+          assert.equal(pkg.name, '@zhenhaomang/cursor-language-pack');
           assert.equal(config.publisher + '.' + config.namePrefix, 'polang233.cursor-language-pack');
           assert.match(pkg.version, /^\d+\.\d+\.\d+(?:-[\w.-]+)?$/);
           assert.equal(config.version, pkg.version, 'config.json version');
@@ -164,7 +164,7 @@ jobs:
       - name: Check whether this npm version is already published
         id: npm
         env:
-          NPM_PACKAGE: '@polang233/cursor-language-pack'
+          NPM_PACKAGE: '@zhenhaomang/cursor-language-pack'
           NPM_VERSION: ${{ needs.release.outputs.version }}
         run: |
           node --input-type=module <<'NODE'
