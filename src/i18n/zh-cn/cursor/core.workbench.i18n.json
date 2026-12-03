@@ -465,13 +465,13 @@
       "captureDebuggingDataUserDirectory": "用户数据库",
       "captureDebuggingDataUserDirectoryDetail": "在小于 2 GB 时包含 User 数据目录。若勾选，即使处于隐私模式，也会上传聊天和提示数据（可能包含附加的代码片段）。",
       "captureDebuggingDataLogs": "日志",
-      "captureDebuggingDataLogsDetail": "包含最近的 Cursor 日志会话。",
+      "captureDebuggingDataLogsDetail": "包含最近的 {0} 日志会话。",
       "captureDebuggingDataFeatureFlagsAndExtensions": "功能标志和扩展摘要",
       "captureDebuggingDataFeatureFlagsAndExtensionsDetail": "包含功能门、实验、动态配置和已安装的扩展。",
       "captureDebuggingDataProcessDiagnostics": "进程诊断",
       "captureDebuggingDataProcessDiagnosticsDetail": "包含最近的进程内存和 CPU 历史记录。",
       "captureDebuggingDataAgentTranscripts": "智能体记录（最近 7 天）",
-      "captureDebuggingDataAgentTranscriptsDetail": "包含此工作区最近的 Cursor 智能体记录。若勾选，即使处于隐私模式，也会上传聊天和提示数据（可能包含附加的代码片段）。",
+      "captureDebuggingDataAgentTranscriptsDetail": "包含此工作区最近的 {0} 智能体记录。若勾选，即使处于隐私模式，也会上传聊天和提示数据（可能包含附加的代码片段）。",
       "captureDebuggingDataPickerTitle": "捕获并发送调试数据",
       "captureDebuggingDataPickerPlaceholder": "选择要收集的调试数据。按 Enter 继续。",
       "capturingAndSendingDebuggingData": "正在捕获并发送调试数据…",
@@ -495,7 +495,7 @@
       "forceRendererOOM": "强制渲染器 OOM 崩溃"
     },
     "vs/workbench/electron-sandbox/actions/windowActions": {
-      "quitConfirmationTitle": "退出 Cursor？",
+      "quitConfirmationTitle": "退出 {0}？",
       "closeWindowConfirmationTitle": "关闭此窗口？",
       "quitConfirmationMessage": "是否确实要退出？",
       "closeWindowConfirmationMessage": "是否确定要关闭此窗口？",
@@ -576,8 +576,8 @@
       "shutdownChatStreamingDetail": "现在停止将取消当前任务。",
       "shutdownChatStreamingTitlePlural": "{0} 个智能体仍在工作",
       "shutdownChatStreamingDetailPlural": "现在停止将取消它们的当前任务。",
-      "shutdownChatStreamingAutoContinueDetail": "重新打开后，Cursor 将继续此智能体。",
-      "shutdownChatStreamingAutoContinueDetailPlural": "重新打开后，Cursor 将继续这些智能体。",
+      "shutdownChatStreamingAutoContinueDetail": "重新打开后，{0} 将继续此智能体。",
+      "shutdownChatStreamingAutoContinueDetailPlural": "重新打开后，{0} 将继续这些智能体。",
       "shutdownChatStreamingAutoContinueToggle": "自动恢复智能体",
       "shutdownChatStreamingAutoContinueTogglePlural": "自动恢复智能体",
       "shutdownClose": "关闭",
@@ -652,8 +652,8 @@
       "moreActionsTitlebarMaximized": "更多操作",
       "togglePrimarySidebar": "切换主侧栏",
       "toggleAgents": "切换智能体",
-      "titlebarOpenCursorSettings": "打开 Cursor 设置",
-      "cursorSettings": "Cursor 设置",
+      "titlebarOpenCursorSettings": "打开 {0} 设置",
+      "cursorSettings": "{0} 设置",
       "goBack": "返回",
       "goForward": "前进"
     },
@@ -767,7 +767,7 @@
       "miToggleZenMode": "禅模式",
       "maximizeChatSize": "最大化聊天大小",
       "toggleInlineDiffs": "切换内联差异",
-      "openAgentLayoutQuickMenu": "打开 Cursor 设置",
+      "openAgentLayoutQuickMenu": "打开 {0} 设置",
       "openLayoutSwitcher": "切换布局",
       "toggleZenMode": "切换禅模式"
     },
@@ -786,7 +786,7 @@
     },
     "vs/workbench/contrib/remote/electron-sandbox/remote.cursor.contribution": {
       "wslMntWorkspaceWarning.message": "不建议在 /mnt 下打开 WSL 工作区",
-      "wslMntWorkspaceWarning.detail": "你打开的文件夹解析为“{0}”，这是已挂载的 Windows 文件系统。这可能比 Linux 文件系统慢得多，并且某些功能可能无法正常工作。\n\n为获得最佳效果，请将项目移到 WSL 主目录（例如 ~/projects），或直接在 Cursor 中打开 Windows 目录。",
+      "wslMntWorkspaceWarning.detail": "你打开的文件夹解析为“{0}”，这是已挂载的 Windows 文件系统。这可能比 Linux 文件系统慢得多，并且某些功能可能无法正常工作。\n\n为获得最佳效果，请将项目移到 WSL 主目录（例如 ~/projects），或直接在 {1} 中打开 Windows 目录。",
       "wslMntWorkspaceWarning.checkbox": "不再显示此警告",
       "wslMntWorkspaceWarning.ok": "确定(&&O)",
       "windowsWslPathWarning.message": "不建议在未安装 WSL 扩展的情况下打开 WSL 文件夹",
@@ -795,7 +795,7 @@
       "windowsWslPathWarning.install": "安装 WSL 扩展(&&I)",
       "windowsWslPathWarning.ok": "确定(&&O)",
       "windowsWslPathWarning.extensionInstalled.message": "不建议在未使用 WSL 扩展的情况下打开 WSL 文件夹",
-      "windowsWslPathWarning.extensionInstalled.detail": "你打开的文件夹（“{0}”）位于 Windows Subsystem for Linux 文件系统中。直接从 Windows 打开 WSL 文件夹可能会明显变慢，并且某些功能可能无法正常工作。\n\n你已安装 WSL 扩展。为获得最佳效果，请使用命令“WSL: Connect to WSL”，或在 WSL 终端中使用“cursor .”从 WSL 内打开此文件夹。"
+      "windowsWslPathWarning.extensionInstalled.detail": "你打开的文件夹（“{0}”）位于 Windows Subsystem for Linux 文件系统中。直接从 Windows 打开 WSL 文件夹可能会明显变慢，并且某些功能可能无法正常工作。\n\n你已安装 WSL 扩展。为获得最佳效果，请使用命令“WSL: Connect to WSL”，或在 WSL 终端中使用“{1} .”从 WSL 内打开此文件夹。"
     },
     "vs/workbench/contrib/appLayout/electron-sandbox/glassModeActions": {
       "switchToModelSlug.noAgentsWindow": "无法打开智能体窗口以切换模型。请打开智能体窗口后重试。",
@@ -847,7 +847,7 @@
     },
     "vs/workbench/api/browser/mainThreadCursor": {
       "extensionHostTimeoutTitle": "工作区已断开连接",
-      "extensionHostTimeoutDetail": "Cursor 在开始执行工具时与工作区失去连接。请重新加载窗口后重试。",
+      "extensionHostTimeoutDetail": "{0} 在开始执行工具时与工作区失去连接。请重新加载窗口后重试。",
       "sessionInitFailedTitle": "智能体会话初始化失败",
       "sessionInitFailedDetail": "未能初始化智能体执行会话。请重新加载窗口以继续。",
       "sessionNotFoundTitle": "未找到智能体会话",
@@ -868,19 +868,19 @@
       "saveprofile.dialogTitle": "保存扩展宿主分析文件"
     },
     "vs/workbench/contrib/mdceditor/browser/mdceditor.contribution": {
-      "newCursorRule": "新建 Cursor 规则",
+      "newCursorRule": "新建 {0} 规则",
       "newCommandName": "输入命令名称",
       "commandNamePlaceholder": "例如 my-custom-command",
       "commandNamePrompt": "请输入新命令的名称",
       "emptyCommandName": "命令名称不能为空",
       "invalidCommandName": "命令名称只能包含小写字母、数字和连字符",
       "commandExists": "已存在同名命令",
-      "newProjectCursorCommand": "新建项目 Cursor 命令",
-      "newUserCursorCommand": "新建用户 Cursor 命令"
+      "newProjectCursorCommand": "新建项目 {0} 命令",
+      "newUserCursorCommand": "新建用户 {0} 命令"
     },
     "vs/workbench/contrib/scm/browser/scmHistoryViewPane": {
       "historyItemChangesEditorTitle": "所有更改（{0} ↔ {1}）",
-      "openInCursorBlame": "在 Cursor Blame 中打开",
+      "openInCursorBlame": "在 {0} Blame 中打开",
       "emailLinkTitle": "电子邮件",
       "fileChanged": "{0} 个文件已更改",
       "filesChanged": "{0} 个文件已更改",
@@ -1103,7 +1103,7 @@
       "attach.msg2": "这是一个提醒, 以确保您没有忘记将 \"{0}\" 归入现有的性能问题中。"
     },
     "vs/workbench/contrib/ui/browser/buttons/AgentsWindowButton": {
-      "agentsWindow.hoverGraphicTitle": "认识全新的 Cursor",
+      "agentsWindow.hoverGraphicTitle": "认识全新的 {0}",
       "agentsWindow.hoverSectionParallelTitle": "并行运行多个智能体",
       "agentsWindow.hoverSectionParallelBody": "跨仓库的所有智能体——本地、远程 SSH 和云端",
       "agentsWindow.hoverSectionDeeperTitle": "随时深入",
@@ -1164,8 +1164,8 @@
     },
     "vs/platform/storage/electron-main/storageMainService": {
       "storageError.title": "存储错误",
-      "storageError.message": "Cursor 无法打开本地存储。请重新加载或联系支持。",
-      "storageError.detail": "如果存储文件已损坏、被移动或存在权限问题，则可能发生此情况。\n\n存储路径：{0}",
+      "storageError.message": "{0} 无法打开本地存储。请重新加载或联系支持。",
+      "storageError.detail": "{1} 可能仍在关闭。请稍等片刻，然后重新启动。\n\n如果存储文件已损坏、被移动或存在权限问题，也可能发生此情况。\n\n存储路径：{0}",
       "storageError.restart": "重启",
       "storageError.quit": "退出"
     },
@@ -1247,7 +1247,7 @@
       "showGPUInfo": "显示 GPU 信息"
     },
     "vs/workbench/electron-sandbox/actions/installActions": {
-      "successIn": "已成功解除 Cursor 与 “code” 命令的关联。",
+      "successIn": "已成功解除 {0} 与 “code” 命令的关联。",
       "install": "安装“{0}”命令",
       "successFrom": "已成功从 PATH 卸载 Shell 命令“{0}”。",
       "shellCommand": "Shell 命令",
@@ -1469,7 +1469,7 @@
       "reload": "重新加载(&&R)"
     },
     "vs/workbench/services/worktree/browser/worktree.contribution": {
-      "runCursorWorktreeCleanupDev": "运行 Cursor Worktree 清理（Dev）",
+      "runCursorWorktreeCleanupDev": "运行 {0} Worktree 清理（Dev）",
       "runCursorWorktreeCleanupDev.leaseBusy": "已跳过 Worktree 清理：另一个窗口已持有清理租约。",
       "runCursorWorktreeCleanupDev.done": "Worktree 清理已完成（dev）。已移除 {0} 个 worktree，释放 {1} 字节。详见日志。"
     },
@@ -1558,7 +1558,7 @@
       "defaultHintAriaLabel": "执行 {0} 以选择语言，执行 {1} 以使用模板填充，或执行 {2} 以打开其他编辑器并开始。开始键入即可关闭。"
     },
     "vs/workbench/contrib/cpuMonitor/electron-sandbox/cpuMonitor.contribution": {
-      "cpuMonitorEnabled": "控制 Cursor 是否监视持续的高 CPU 使用率并提供捕获诊断进程快照。仅对 Anysphere 内部用户启用。",
+      "cpuMonitorEnabled": "控制 {0} 是否监视持续的高 CPU 使用率并提供捕获诊断进程快照。仅对 Anysphere 内部用户启用。",
       "developer.captureAndUploadProcessSnapshot.label": "捕获并上传进程快照"
     },
     "vs/workbench/contrib/debug/browser/debugCommands": {
@@ -1590,7 +1590,7 @@
       "notebook.ReplVariables": "REPL 变量"
     },
     "vs/workbench/contrib/onboarding/electron-sandbox/onboarding.contribution": {
-      "onboarding.importFromVSCodeToast.message": "将你的 VS Code 设置带到 Cursor。导入设置和扩展，无缝开始。",
+      "onboarding.importFromVSCodeToast.message": "将你的 VS Code 设置带到 {0}。导入设置和扩展，无缝开始。",
       "onboarding.importFromVSCodeToast.import": "导入"
     },
     "vs/workbench/contrib/preferences/browser/preferences.contribution": {
@@ -1618,7 +1618,7 @@
       "menus.chatModelPicker": "聊天模型选取器下拉菜单"
     },
     "vs/workbench/services/ai/browser/urlOpenToastService": {
-      "urlOpenToast.message": "正在 Cursor 浏览器中打开 {0}",
+      "urlOpenToast.message": "正在 {1} 浏览器中打开 {0}",
       "urlOpenToast.dontOpen": "不要打开"
     },
     "vs/workbench/services/extensionManagement/browser/webExtensionsScannerService": {
@@ -1662,7 +1662,7 @@
       "errorSearchFile": "无法使用 Web Worker 文件搜索器进行搜索"
     },
     "vs/code/electron-main/main": {
-      "localModeDataImportError": "Cursor 数据导入失败"
+      "localModeDataImportError": "{0} 数据导入失败"
     },
     "vs/code/electron-utility/mcpProcess/mcpProcessMain": {
       "mcpProcessLog": "MCP 进程"
@@ -1719,13 +1719,13 @@
       "mcpProcessLog": "MCP 进程"
     },
     "vs/platform/native/electron-main/nativeHostMainService": {
-      "cantRemoveVSCodeFromPath": "无法在路径上将 `code` 替换为 `Cursor`。"
+      "cantRemoveVSCodeFromPath": "无法在路径上将 `code` 替换为 `{0}`。"
     },
     "vs/platform/quickinput/browser/quickInputTree": {
       "quickInput": "快速输入"
     },
     "vs/workbench/api/browser/viewsExtensionPoint": {
-      "views.container.secondarySidebar.unsupported": "无法将视图容器贡献到 Cursor 的辅助侧边栏。该位置保留给 Cursor 的智能体 UI。请改为贡献到 “activitybar” 或 “panel”。"
+      "views.container.secondarySidebar.unsupported": "无法将视图容器贡献到 {0} 的辅助侧边栏。该位置保留给 {0} 的智能体 UI。请改为贡献到 “activitybar” 或 “panel”。"
     },
     "vs/workbench/browser/actions/helpActions": {
       "setupBugBot": "设置缺陷检查"
@@ -1861,7 +1861,7 @@
     },
     "vs/workbench/contrib/tracing/browser/internalBugReportService": {
       "internalBugReportFailed": "无法提交 Bug 报告。请重试。",
-      "internalBugReportSubmitted": "Bug 报告已提交。感谢帮助我们改进 Cursor！"
+      "internalBugReportSubmitted": "Bug 报告已提交。感谢帮助我们改进 {0}！"
     },
     "vs/workbench/contrib/remote/browser/remote": {
       "reconnectionGaveUp": "无法重新连接到远程工作区。"

@@ -873,7 +873,7 @@
     },
     "vs/glass/browser/services/file-tree/glass-reveal-file-in-os": {
       "glass.binaryFileNotSupported": "不支援二進位制檔案",
-      "glass.pdfTooLargeToPreview": "PDF 太大，無法在 Cursor 中預覽（上限 25 MB）",
+      "glass.pdfTooLargeToPreview": "PDF 太大，無法在 {0} 中預覽（上限 25 MB）",
       "glassOpenContainer": "開啟所在資料夾",
       "glassRevealInMac": "在 Finder 中顯示",
       "glassRevealInWindows": "在檔案資源管理器中顯示"
@@ -893,7 +893,7 @@
       "glass.agentMigrationService.failed.missingBlob": "此智慧體的部分對話記錄不在這臺電腦上，因此無法移動。請繼續在這裡使用，或新建一個智慧體到別處繼續。",
       "glass.agentMigrationService.failed.requestFailed": "請求失敗（{0}）",
       "glass.agentMigrationService.failed.retry": "重試",
-      "glass.agentMigrationService.failed.serverUnavailable": "Cursor 的伺服器暫時不可用（{0}）。請稍後再試。",
+      "glass.agentMigrationService.failed.serverUnavailable": "{1} 的伺服器暫時不可用（{0}）。請稍後再試。",
       "glass.agentMigrationService.failed.title": "遷移智慧體失敗",
       "glass.agentMigrationService.noCloudTargetForPlanBuild": "此對話沒有可用的雲端目標。如果團隊使用自託管工作池，請確認為此儲存庫註冊了池。",
       "glass.agentMigrationService.projectAttachFailed": "未能把智慧體加入專案",
@@ -901,7 +901,7 @@
       "glass.agentMigrationService.projectAttachFailed.retry": "重試",
       "glass.migration.gitTransferFailure.cancel": "取消",
       "glass.migration.gitTransferFailure.continue": "仍然繼續",
-      "glass.migration.gitTransferFailure.description": "Cursor 無法轉移本地 Git 狀態{0}。\n\n{1}\n\n本地分支、提交和未提交的更改會留在這臺機器上，雲端智慧體可能無法使用。",
+      "glass.migration.gitTransferFailure.description": "{2} 無法轉移本地 Git 狀態{0}。\n\n{1}\n\n本地分支、提交和未提交的更改會留在這臺機器上，雲端智慧體可能無法使用。",
       "glass.migration.gitTransferFailure.title": "不帶本地 Git 狀態移動對話？",
       "glass.migration.midTurn.cancel": "取消",
       "glass.migration.midTurn.defaultTarget": "新位置",
@@ -1057,19 +1057,19 @@
       "airlock.sandboxConfig.startCommand": "{0} 中的 start_command 必須是一條命令，並寫成字串。"
     },
     "vs/platform/airlock/electron-main/airlockMainService": {
-      "airlock.containerChanged": "Cursor 還在準備隔離艙時，你所在組織的策略改成了另一個隔離艙容器。",
+      "airlock.containerChanged": "{0} 還在準備隔離艙時，你所在組織的策略改成了另一個隔離艙容器。",
       "airlock.engineNotFound": "{0} 不在 PATH 中。",
       "airlock.engineUnavailable": "{0} 不可用：{1}",
       "airlock.exitCode": "退出碼 {0}",
       "airlock.noAnswer": "{0} 秒內沒有響應",
-      "airlock.prepareThrew": "Cursor 無法準備好隔離艙：{0}",
+      "airlock.prepareThrew": "{1} 無法準備好隔離艙：{0}",
       "airlock.repo.ambiguous": "有多個隔離艙容器匹配 {0}：{1}。請移除不用的那些，然後重新連線。",
       "airlock.repo.noSandboxConfig": "{0} 沒有 {1}，因此 Cursor 無法啟動它的隔離艙容器。",
       "airlock.repo.none": "沒有正在執行的、用於 {0} 的隔離艙容器。Cursor 會查詢名為 {1}… 的容器。",
       "airlock.repo.noneStartable": "沒有正在執行的、用於 {0} 的隔離艙容器。請先啟動它，然後重新連線。",
-      "airlock.repo.settingsChanged": "Cursor 還在準備容器時，你所在組織的隔離艙設定發生了變化。",
+      "airlock.repo.settingsChanged": "{0} 還在準備容器時，你所在組織的隔離艙設定發生了變化。",
       "airlock.repo.startFailed": "{0} 中的啟動命令失敗：{1}",
-      "airlock.repo.startThrew": "Cursor 無法啟動該儲存庫的隔離艙容器：{0}",
+      "airlock.repo.startThrew": "{1} 無法啟動該儲存庫的隔離艙容器：{0}",
       "airlock.repo.startTimeout": "{0} 中的啟動命令已結束，但 {2} 秒後容器 {1} 仍未執行。",
       "airlock.repo.starting": "正在啟動 {0} 的隔離艙容器…",
       "airlock.repo.stopped": "容器 {0} 沒有執行。請先啟動它，然後重新連線。",
@@ -1116,7 +1116,7 @@
       "airlock.repo.openFolder": "先在這臺電腦上開啟儲存庫資料夾，再連線到它的隔離艙。",
       "airlock.repo.started": "隔離艙容器 {0} 正在執行",
       "airlock.repo.startingTitle": "正在啟動隔離艙容器",
-      "airlock.repo.untrusted": "在 Cursor 執行隔離艙啟動命令之前，請先信任此資料夾。",
+      "airlock.repo.untrusted": "在 {1} 於 {0} 執行隔離艙啟動命令之前，請先信任該資料夾。開啟該資料夾並信任它，或在「管理工作區信任」中新增它。",
       "airlockCanStartRepo": "此視窗能否啟動其儲存庫的隔離艙容器"
     },
     "vs/workbench/contrib/airlock/electron-sandbox/airlockConnect.contribution": {
@@ -1174,16 +1174,16 @@
       "composer.placementConsent.allowArrivedLateForMachineAskAgain": "你對 {0} 的“允許”在請求關閉之後才到達。請讓智慧體再次請求訪問。"
     },
     "vs/workbench/contrib/cursorAiCpp/electron-sandbox/cppAccessibility": {
-      "cursorTab.acceptFromAccessibleView": "接受 Cursor Tab 建議",
-      "cursorTab.announceEdit": "對 {0} 的 Cursor Tab 建議",
-      "cursorTab.announceInsertion": "Cursor Tab：{0}",
+      "cursorTab.acceptFromAccessibleView": "接受 {0} Tab 建議",
+      "cursorTab.announceEdit": "對 {0} 的 {1} Tab 建議",
+      "cursorTab.announceInsertion": "{1} Tab：{0}",
       "cursorTab.announceWithHint": "{0}，在輔助檢視中檢視（{1}）",
       "cursorTab.line": "第 {0} 行",
       "cursorTab.lines": "第 {0} 到 {1} 行",
       "cursorTab.viewAccept": "接受（{0}），或按 Escape 返回編輯器。在編輯器中，Tab 接受，Escape 關閉。",
       "cursorTab.viewAcceptNoKeybinding": "按 Escape 返回編輯器。在編輯器中，Tab 接受，Escape 關閉。",
       "cursorTab.viewCurrent": "當前：",
-      "cursorTab.viewIntro": "對 {0} 的 Cursor Tab 建議。",
+      "cursorTab.viewIntro": "對 {0} 的 {1} Tab 建議。",
       "cursorTab.viewSuggested": "建議："
     },
     "vs/workbench/contrib/cursorMarkdownPlanEditor/browser/PlanRichTextEditor.react": {

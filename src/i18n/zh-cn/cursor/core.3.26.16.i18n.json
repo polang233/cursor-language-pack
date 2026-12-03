@@ -18,19 +18,19 @@
       "airlock.policy.timeout": "{0} 必须是大于 0 的秒数。"
     },
     "vs/platform/airlock/electron-main/airlockMainService": {
-      "airlock.devContainersSetup": "Cursor 无法让 Dev Containers 准备好打开隔离舱：{0}",
+      "airlock.devContainersSetup": "{1} 无法让 Dev Containers 准备好打开隔离舱：{0}",
       "airlock.dockerPathConflict": "{1} 中的 {0} 设置把 Dev Containers 指向了与隔离舱不同的容器引擎。请删除该项，然后重新连接。",
       "airlock.wrapperNotExe": "Dev Containers 无法运行 IT 的引擎包装脚本 {0}。在 Windows 上，隔离舱的引擎必须是 docker、podman 或 .exe。"
     },
     "vs/platform/airlock/node/airlockDevContainers": {
-      "airlock.nameConfigInvalid": "Cursor 无法让 Dev Containers 准备好打开隔离舱，因为 Dev Containers 里该容器的设置不是 JSON 对象。请修正或删除 {0}，然后重试。",
-      "airlock.nameConfigRemoteEnvInvalid": "Cursor 无法让 Dev Containers 准备好打开隔离舱，因为 Dev Containers 里该容器设置中的 remoteEnv 不是 JSON 对象。请修正或删除 {0}，然后重试。",
-      "airlock.settingsInvalid": "Cursor 无法把 Dev Containers 指向隔离舱的容器引擎，因为 {0} 不是有效的 JSON。请修正后重试。"
+      "airlock.nameConfigInvalid": "{1} 无法让 Dev Containers 准备好打开隔离舱，因为 Dev Containers 里该容器的设置不是 JSON 对象。请修正或删除 {0}，然后重试。",
+      "airlock.nameConfigRemoteEnvInvalid": "{1} 无法让 Dev Containers 准备好打开隔离舱，因为 Dev Containers 里该容器设置中的 remoteEnv 不是 JSON 对象。请修正或删除 {0}，然后重试。",
+      "airlock.settingsInvalid": "{1} 无法把 Dev Containers 指向隔离舱的容器引擎，因为 {0} 不是有效的 JSON。请修正后重试。"
     },
     "vs/platform/airlock/node/airlockHooks": {
       "airlock.hook.exitCode": "{0} 钩子失败，退出码为 {1}。",
       "airlock.hook.failed": "{0} 钩子失败：{1}",
-      "airlock.hook.failedToStart": "Cursor 无法运行位于 {1} 的 {0} 钩子：{2}",
+      "airlock.hook.failedToStart": "{3} 无法运行位于 {1} 的 {0} 钩子：{2}",
       "airlock.hook.signal": "{0} 钩子被 {1} 终止。",
       "airlock.hook.timedOut": "{0} 钩子未在 {1} 秒内完成。"
     },
@@ -51,8 +51,8 @@
       "airlock.progress.start": "正在启动容器…",
       "airlock.progress.wait": "正在等待容器启动…",
       "airlock.progress.waitForEngine": "正在等待 {0}…",
-      "airlock.serverCheckFailed": "Cursor 无法检查容器 {0} 中的服务器：{1}",
-      "airlock.serverMissing": "容器 {0} 没有此版本 Cursor 需要的 Cursor 服务器（commit {1}，{2}）。请让 IT 为容器用户把它放到 ~/{3}/bin/{1}/。",
+      "airlock.serverCheckFailed": "{2} 无法检查容器 {0} 中的服务器：{1}",
+      "airlock.serverMissing": "容器 {0} 没有此版本 {4} 需要的 Cursor 服务器（commit {1}，{2}）。请让 IT 为容器用户把它放到 ~/{3}/bin/{1}/。",
       "airlock.startTimeout": "容器 {0} 未在 {1} 秒内启动（{2}）。",
       "airlock.stoppedBySignal": "被 {0} 终止"
     },
@@ -67,7 +67,7 @@
     },
     "vs/workbench/contrib/airlock/electron-sandbox/airlockAttach": {
       "airlock.connecting": "正在连接隔离舱",
-      "airlock.devContainersMissing": "Cursor 通过 Dev Containers 扩展打开隔离舱，但该扩展未安装或已关闭。",
+      "airlock.devContainersMissing": "{0} 通过 Dev Containers 扩展打开隔离舱，但该扩展未安装或已关闭。",
       "airlock.openLog": "打开日志",
       "airlock.reloadWindow": "重新加载窗口",
       "airlockCanConnect": "此窗口能否打开隔离舱"
@@ -89,7 +89,7 @@
       "composer.transcript.regionLabel": "对话记录"
     },
     "vs/workbench/contrib/composer/browser/transcript/transcriptLinkAddToChat": {
-      "glass.addToChat.ignoredFile": "Cursor 忽略了 {0}，因此无法加入对话。"
+      "glass.addToChat.ignoredFile": "{1} 忽略了 {0}，因此无法加入对话。"
     },
     "vs/workbench/contrib/extensions/electron-sandbox/extensionMonitor.contribution": {
       "extensionHostHeapSnapshotEnabled": "当本地扩展主机的内存用量达到上限的四分之三时，为每个主机写一份堆快照。快照保存在调试数据文件夹中，并在你用堆快照捕获调试数据时附上。写入快照会让扩展暂停几秒或更久。此更改只对之后启动的扩展主机生效。"

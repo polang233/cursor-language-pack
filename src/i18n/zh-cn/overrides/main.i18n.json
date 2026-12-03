@@ -41,12 +41,21 @@
     "vs/workbench/api/browser/statusBarExtensionPoint": {
       "text": "要为该条目显示的文本。可以使用 `$(<name>)` 语法在文本中嵌入图标，例如 'Hello $(globe)!'"
     },
+    "vs/platform/menubar/electron-main/menubar": {
+      "miCancellingUpdate": "正在取消更新..."
+    },
+    "vs/workbench/browser/parts/titlebar/menubarControl": {
+      "cancellingUpdate": "正在取消更新..."
+    },
     "vs/workbench/browser/workbench.contribution": {
       "workbench.editor.editorActionsLocation.titleBar": "在窗口标题栏中显示编辑器操作。",
       "navigationControlEnabled": "控制是否在标题栏中显示导航控件。",
       "layoutControlEnabled": "控制是否在标题栏中显示布局控件。",
       "window.commandCenter": "将命令启动器与窗口标题一起显示。",
       "window.menuBarVisibility.compact": "菜单在边栏中显示为紧凑按钮。当 {0} 为 {1} 时，将忽略此值。"
+    },
+    "vs/workbench/contrib/update/browser/update": {
+      "cancellingUpdateMenuEntry": "正在取消更新..."
     },
     "vs/workbench/contrib/comments/browser/commentsAccessibility": {
       "escape": "- 关闭注释 (Escape)"

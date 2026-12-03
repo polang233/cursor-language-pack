@@ -13,7 +13,7 @@
     },
     "vs/workbench/browser/parts/editor/cloneRepoFromEmptyScreen": {
       "emptyScreen.cloneRepo.downloadGit": "下載 Git",
-      "emptyScreen.cloneRepo.gitUnavailable": "複製儲存庫需要 Git。請安裝 Git，或啟用內建 Git 擴充功能，然後重新啟動 Cursor。"
+      "emptyScreen.cloneRepo.gitUnavailable": "複製儲存庫需要 Git。請安裝 Git，或啟用內建 Git 擴充功能，然後重新啟動 {0}。"
     },
     "vs/workbench/contrib/aiConfig/browser/aiconfig.contribution": {
       "agent.remoteWorkspaceAuthorities.description": "由裝置管理設定時，本機視窗會停用智慧體，只在遠端工作區啟用。值為空時允許所有遠端位址；否則填寫逗號分隔的模式，不區分大小寫，可用 * 萬用字元（例如 ssh-remote+127.0.0.1*）。",

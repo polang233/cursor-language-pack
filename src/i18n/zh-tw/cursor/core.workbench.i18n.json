@@ -465,13 +465,13 @@
       "captureDebuggingDataUserDirectory": "使用者資料庫",
       "captureDebuggingDataUserDirectoryDetail": "在小於 2 GB 時包含 User 資料目錄。若勾選，即使處於隱私模式，也會上傳聊天和提示資料（可能包含附加的程式碼片段）。",
       "captureDebuggingDataLogs": "日誌",
-      "captureDebuggingDataLogsDetail": "包含最近的 Cursor 日誌會話。",
+      "captureDebuggingDataLogsDetail": "包含最近的 {0} 日誌會話。",
       "captureDebuggingDataFeatureFlagsAndExtensions": "功能標誌和擴充套件摘要",
       "captureDebuggingDataFeatureFlagsAndExtensionsDetail": "包含功能門、實驗、動態配置和已安裝的擴充套件。",
       "captureDebuggingDataProcessDiagnostics": "程序診斷",
       "captureDebuggingDataProcessDiagnosticsDetail": "包含最近的程序記憶體和 CPU 歷史記錄。",
       "captureDebuggingDataAgentTranscripts": "智慧體記錄（最近 7 天）",
-      "captureDebuggingDataAgentTranscriptsDetail": "包含此工作區最近的 Cursor 智慧體記錄。若勾選，即使處於隱私模式，也會上傳聊天和提示資料（可能包含附加的程式碼片段）。",
+      "captureDebuggingDataAgentTranscriptsDetail": "包含此工作區最近的 {0} 智慧體記錄。若勾選，即使處於隱私模式，也會上傳聊天和提示資料（可能包含附加的程式碼片段）。",
       "captureDebuggingDataPickerTitle": "捕獲併發送除錯資料",
       "captureDebuggingDataPickerPlaceholder": "選擇要收集的除錯資料。按 Enter 繼續。",
       "capturingAndSendingDebuggingData": "正在捕獲併發送除錯資料…",
@@ -495,7 +495,7 @@
       "forceRendererOOM": "強制渲染器 OOM 崩潰"
     },
     "vs/workbench/electron-sandbox/actions/windowActions": {
-      "quitConfirmationTitle": "退出 Cursor？",
+      "quitConfirmationTitle": "退出 {0}？",
       "closeWindowConfirmationTitle": "關閉此視窗？",
       "quitConfirmationMessage": "是否確實要退出？",
       "closeWindowConfirmationMessage": "是否確定要關閉此視窗？",
@@ -576,8 +576,8 @@
       "shutdownChatStreamingDetail": "現在停止將取消當前任務。",
       "shutdownChatStreamingTitlePlural": "{0} 個智慧體仍在工作",
       "shutdownChatStreamingDetailPlural": "現在停止將取消它們的當前任務。",
-      "shutdownChatStreamingAutoContinueDetail": "重新開啟後，Cursor 將繼續此智慧體。",
-      "shutdownChatStreamingAutoContinueDetailPlural": "重新開啟後，Cursor 將繼續這些智慧體。",
+      "shutdownChatStreamingAutoContinueDetail": "重新開啟後，{0} 將繼續此智慧體。",
+      "shutdownChatStreamingAutoContinueDetailPlural": "重新開啟後，{0} 將繼續這些智慧體。",
       "shutdownChatStreamingAutoContinueToggle": "自動恢復智慧體",
       "shutdownChatStreamingAutoContinueTogglePlural": "自動恢復智慧體",
       "shutdownClose": "關閉",
@@ -652,8 +652,8 @@
       "moreActionsTitlebarMaximized": "更多操作",
       "togglePrimarySidebar": "切換主側欄",
       "toggleAgents": "切換智慧體",
-      "titlebarOpenCursorSettings": "開啟 Cursor 設定",
-      "cursorSettings": "Cursor 設定",
+      "titlebarOpenCursorSettings": "開啟 {0} 設定",
+      "cursorSettings": "{0} 設定",
       "goBack": "返回",
       "goForward": "前進"
     },
@@ -767,7 +767,7 @@
       "miToggleZenMode": "禪模式",
       "maximizeChatSize": "最大化聊天大小",
       "toggleInlineDiffs": "切換內聯差異",
-      "openAgentLayoutQuickMenu": "開啟 Cursor 設定",
+      "openAgentLayoutQuickMenu": "開啟 {0} 設定",
       "openLayoutSwitcher": "切換佈局",
       "toggleZenMode": "切換禪模式"
     },
@@ -786,7 +786,7 @@
     },
     "vs/workbench/contrib/remote/electron-sandbox/remote.cursor.contribution": {
       "wslMntWorkspaceWarning.message": "不建議在 /mnt 下開啟 WSL 工作區",
-      "wslMntWorkspaceWarning.detail": "你開啟的資料夾解析為“{0}”，這是已掛載的 Windows 檔案系統。這可能比 Linux 檔案系統慢得多，並且某些功能可能無法正常工作。\n\n為獲得最佳效果，請將專案移到 WSL 主目錄（例如 ~/projects），或直接在 Cursor 中開啟 Windows 目錄。",
+      "wslMntWorkspaceWarning.detail": "你開啟的資料夾解析為“{0}”，這是已掛載的 Windows 檔案系統。這可能比 Linux 檔案系統慢得多，並且某些功能可能無法正常工作。\n\n為獲得最佳效果，請將專案移到 WSL 主目錄（例如 ~/projects），或直接在 {1} 中開啟 Windows 目錄。",
       "wslMntWorkspaceWarning.checkbox": "不再顯示此警告",
       "wslMntWorkspaceWarning.ok": "確定(&&O)",
       "windowsWslPathWarning.message": "不建議在未安裝 WSL 擴充套件的情況下開啟 WSL 資料夾",
@@ -795,7 +795,7 @@
       "windowsWslPathWarning.install": "安裝 WSL 擴充套件(&&I)",
       "windowsWslPathWarning.ok": "確定(&&O)",
       "windowsWslPathWarning.extensionInstalled.message": "不建議在未使用 WSL 擴充套件的情況下開啟 WSL 資料夾",
-      "windowsWslPathWarning.extensionInstalled.detail": "你開啟的資料夾（“{0}”）位於 Windows Subsystem for Linux 檔案系統中。直接從 Windows 開啟 WSL 資料夾可能會明顯變慢，並且某些功能可能無法正常工作。\n\n你已安裝 WSL 擴充套件。為獲得最佳效果，請使用命令“WSL: Connect to WSL”，或在 WSL 終端中使用“cursor .”從 WSL 內開啟此資料夾。"
+      "windowsWslPathWarning.extensionInstalled.detail": "你開啟的資料夾（“{0}”）位於 Windows Subsystem for Linux 檔案系統中。直接從 Windows 開啟 WSL 資料夾可能會明顯變慢，並且某些功能可能無法正常工作。\n\n你已安裝 WSL 擴充套件。為獲得最佳效果，請使用命令“WSL: Connect to WSL”，或在 WSL 終端中使用“{1} .”從 WSL 內開啟此資料夾。"
     },
     "vs/workbench/contrib/appLayout/electron-sandbox/glassModeActions": {
       "switchToModelSlug.noAgentsWindow": "無法開啟智慧體視窗以切換模型。請開啟智慧體視窗後重試。",
@@ -847,7 +847,7 @@
     },
     "vs/workbench/api/browser/mainThreadCursor": {
       "extensionHostTimeoutTitle": "工作區已斷開連線",
-      "extensionHostTimeoutDetail": "Cursor 在開始執行工具時與工作區失去連線。請重新載入視窗後重試。",
+      "extensionHostTimeoutDetail": "{0} 在開始執行工具時與工作區失去連線。請重新載入視窗後重試。",
       "sessionInitFailedTitle": "智慧體會話初始化失敗",
       "sessionInitFailedDetail": "未能初始化智慧體執行會話。請重新載入視窗以繼續。",
       "sessionNotFoundTitle": "未找到智慧體會話",
@@ -868,19 +868,19 @@
       "saveprofile.dialogTitle": "儲存擴充套件宿主分析檔案"
     },
     "vs/workbench/contrib/mdceditor/browser/mdceditor.contribution": {
-      "newCursorRule": "新建 Cursor 規則",
+      "newCursorRule": "新建 {0} 規則",
       "newCommandName": "輸入命令名稱",
       "commandNamePlaceholder": "例如 my-custom-command",
       "commandNamePrompt": "請輸入新命令的名稱",
       "emptyCommandName": "命令名稱不能為空",
       "invalidCommandName": "命令名稱只能包含小寫字母、數字和連字元",
       "commandExists": "已存在同名命令",
-      "newProjectCursorCommand": "新建專案 Cursor 命令",
-      "newUserCursorCommand": "新建使用者 Cursor 命令"
+      "newProjectCursorCommand": "新建專案 {0} 命令",
+      "newUserCursorCommand": "新建使用者 {0} 命令"
     },
     "vs/workbench/contrib/scm/browser/scmHistoryViewPane": {
       "historyItemChangesEditorTitle": "所有更改（{0} ↔ {1}）",
-      "openInCursorBlame": "在 Cursor Blame 中開啟",
+      "openInCursorBlame": "在 {0} Blame 中開啟",
       "emailLinkTitle": "電子郵件",
       "fileChanged": "{0} 個檔案已更改",
       "filesChanged": "{0} 個檔案已更改",
@@ -1103,7 +1103,7 @@
       "attach.msg2": "這是一個提醒, 以確保您沒有忘記將 \"{0}\" 歸入現有的效能問題中。"
     },
     "vs/workbench/contrib/ui/browser/buttons/AgentsWindowButton": {
-      "agentsWindow.hoverGraphicTitle": "認識全新的 Cursor",
+      "agentsWindow.hoverGraphicTitle": "認識全新的 {0}",
       "agentsWindow.hoverSectionParallelTitle": "並行執行多個智慧體",
       "agentsWindow.hoverSectionParallelBody": "跨倉庫的所有智慧體——本地、遠端 SSH 和雲端",
       "agentsWindow.hoverSectionDeeperTitle": "隨時深入",
@@ -1164,8 +1164,8 @@
     },
     "vs/platform/storage/electron-main/storageMainService": {
       "storageError.title": "儲存錯誤",
-      "storageError.message": "Cursor 無法開啟本地儲存。請重新載入或聯絡支援。",
-      "storageError.detail": "如果儲存檔案已損壞、被移動或存在權限問題，則可能發生此情況。\n\n儲存路徑：{0}",
+      "storageError.message": "{0} 無法開啟本地儲存。請重新載入或聯絡支援。",
+      "storageError.detail": "{1} 可能仍在關閉。請稍等片刻，然後重新啟動。\n\n如果儲存檔案已損壞、被移動或存在權限問題，也可能發生此情況。\n\n儲存路徑：{0}",
       "storageError.restart": "重啟",
       "storageError.quit": "退出"
     },
@@ -1247,7 +1247,7 @@
       "showGPUInfo": "顯示 GPU 資訊"
     },
     "vs/workbench/electron-sandbox/actions/installActions": {
-      "successIn": "已成功解除 Cursor 與 “code” 命令的關聯。",
+      "successIn": "已成功解除 {0} 與 “code” 命令的關聯。",
       "install": "安裝“{0}”命令",
       "successFrom": "已成功從 PATH 解除安裝 Shell 命令“{0}”。",
       "shellCommand": "Shell 命令",
@@ -1469,7 +1469,7 @@
       "reload": "重新載入(&&R)"
     },
     "vs/workbench/services/worktree/browser/worktree.contribution": {
-      "runCursorWorktreeCleanupDev": "執行 Cursor Worktree 清理（Dev）",
+      "runCursorWorktreeCleanupDev": "執行 {0} Worktree 清理（Dev）",
       "runCursorWorktreeCleanupDev.leaseBusy": "已跳過 Worktree 清理：另一個視窗已持有清理租約。",
       "runCursorWorktreeCleanupDev.done": "Worktree 清理已完成（dev）。已移除 {0} 個 worktree，釋放 {1} 位元組。詳見日誌。"
     },
@@ -1558,7 +1558,7 @@
       "defaultHintAriaLabel": "執行 {0} 以選擇語言，執行 {1} 以使用模板填充，或執行 {2} 以開啟其他編輯器並開始。開始鍵入即可關閉。"
     },
     "vs/workbench/contrib/cpuMonitor/electron-sandbox/cpuMonitor.contribution": {
-      "cpuMonitorEnabled": "控制 Cursor 是否監視持續的高 CPU 使用率並提供捕獲診斷程序快照。僅對 Anysphere 內部使用者啟用。",
+      "cpuMonitorEnabled": "控制 {0} 是否監視持續的高 CPU 使用率並提供捕獲診斷程序快照。僅對 Anysphere 內部使用者啟用。",
       "developer.captureAndUploadProcessSnapshot.label": "捕獲並上傳程序快照"
     },
     "vs/workbench/contrib/debug/browser/debugCommands": {
@@ -1590,7 +1590,7 @@
       "notebook.ReplVariables": "REPL 變數"
     },
     "vs/workbench/contrib/onboarding/electron-sandbox/onboarding.contribution": {
-      "onboarding.importFromVSCodeToast.message": "將你的 VS Code 設定帶到 Cursor。匯入設定和擴充套件，無縫開始。",
+      "onboarding.importFromVSCodeToast.message": "將你的 VS Code 設定帶到 {0}。匯入設定和擴充套件，無縫開始。",
       "onboarding.importFromVSCodeToast.import": "匯入"
     },
     "vs/workbench/contrib/preferences/browser/preferences.contribution": {
@@ -1618,7 +1618,7 @@
       "menus.chatModelPicker": "聊天模型選取器下拉選單"
     },
     "vs/workbench/services/ai/browser/urlOpenToastService": {
-      "urlOpenToast.message": "正在 Cursor 瀏覽器中開啟 {0}",
+      "urlOpenToast.message": "正在 {1} 瀏覽器中開啟 {0}",
       "urlOpenToast.dontOpen": "不要開啟"
     },
     "vs/workbench/services/extensionManagement/browser/webExtensionsScannerService": {
@@ -1662,7 +1662,7 @@
       "errorSearchFile": "無法使用 Web Worker 檔案搜尋器進行搜尋"
     },
     "vs/code/electron-main/main": {
-      "localModeDataImportError": "Cursor 資料匯入失敗"
+      "localModeDataImportError": "{0} 資料匯入失敗"
     },
     "vs/code/electron-utility/mcpProcess/mcpProcessMain": {
       "mcpProcessLog": "MCP 程序"
@@ -1719,13 +1719,13 @@
       "mcpProcessLog": "MCP 程序"
     },
     "vs/platform/native/electron-main/nativeHostMainService": {
-      "cantRemoveVSCodeFromPath": "無法在路徑上將 `code` 替換為 `Cursor`。"
+      "cantRemoveVSCodeFromPath": "無法在路徑上將 `code` 替換為 `{0}`。"
     },
     "vs/platform/quickinput/browser/quickInputTree": {
       "quickInput": "快速輸入"
     },
     "vs/workbench/api/browser/viewsExtensionPoint": {
-      "views.container.secondarySidebar.unsupported": "無法將檢視容器貢獻到 Cursor 的輔助側邊欄。該位置保留給 Cursor 的智慧體 UI。請改為貢獻到 “activitybar” 或 “panel”。"
+      "views.container.secondarySidebar.unsupported": "無法將檢視容器貢獻到 {0} 的輔助側邊欄。該位置保留給 {0} 的智慧體 UI。請改為貢獻到 “activitybar” 或 “panel”。"
     },
     "vs/workbench/browser/actions/helpActions": {
       "setupBugBot": "設定缺陷檢查"
@@ -1861,7 +1861,7 @@
     },
     "vs/workbench/contrib/tracing/browser/internalBugReportService": {
       "internalBugReportFailed": "無法提交 Bug 報告。請重試。",
-      "internalBugReportSubmitted": "Bug 報告已提交。感謝幫助我們改進 Cursor！"
+      "internalBugReportSubmitted": "Bug 報告已提交。感謝幫助我們改進 {0}！"
     },
     "vs/workbench/contrib/remote/browser/remote": {
       "reconnectionGaveUp": "無法重新連線到遠端工作區。"

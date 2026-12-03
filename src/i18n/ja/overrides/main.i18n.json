@@ -1,0 +1,15 @@
+{
+  // Workbench overrides for keys missing or still English in the vscode-loc baseline.
+  "version": "1.0.0",
+  "contents": {
+    "vs/platform/menubar/electron-main/menubar": {
+      "miCancellingUpdate": "更新をキャンセルしています..."
+    },
+    "vs/workbench/browser/parts/titlebar/menubarControl": {
+      "cancellingUpdate": "更新をキャンセルしています..."
+    },
+    "vs/workbench/contrib/update/browser/update": {
+      "cancellingUpdateMenuEntry": "更新をキャンセルしています..."
+    }
+  }
+}

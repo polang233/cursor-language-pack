@@ -29,6 +29,7 @@ const COMMERCE_BUNDLE = 'out/vs/workbench/workbench.xai-commerce-prepaid.js';
 const BUNDLES = [
   'out/vs/workbench/workbench.desktop.main.js',
   'out/vs/workbench/workbench.glass.main.js',
+  'out/vs/workbench/workbench.anysphere-ui.js',
   'out/vs/workbench/workbench.anysphere-ui-automations.js',
   COMMERCE_BUNDLE
 ];
@@ -127,6 +128,14 @@ const BARE_LABELS = [
   'Privacy Mode',
   'Privacy Mode (Legacy)',
   'Switch to Agents Window',
+  'Agents Window',
+  'Use in Agents Window',
+  'Open Agents Window on Startup',
+  'Computer Use',
+  'Grok Build',
+  'Grok Build Private Inference',
+  'Cursor is now Grok Build',
+  'Projects for Bigger Work',
   'Try it now',
   'Run many agents in parallel \u2014 across repos, locally, on remote SSH, and in the cloud.',
   'System Tray Icon',

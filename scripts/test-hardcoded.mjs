@@ -174,6 +174,35 @@ test('queue editing labels and screen recording status keep dispatch and protoco
   assert.equal(other.id, 'queue-item');
 });
 
+test('Grok Build and Agents Window bare labels translate without touching ids', () => {
+  const source = 'const name="Agents Window",cta="Use in Agents Window",startup="Open Agents Window on Startup",'
+    + 'mode="Computer Use",brand="Grok Build",privateInference="Grok Build Private Inference",'
+    + 'banner={title:"Cursor is now Grok Build",body:"Projects for Bigger Work"},id="Agents Window";'
+    + '[name,cta,startup,mode,brand,privateInference,banner,id];';
+  const dict = {
+    'Agents Window': '智能体窗口',
+    'Use in Agents Window': '在智能体窗口中使用',
+    'Open Agents Window on Startup': '启动时打开智能体窗口',
+    'Computer Use': '计算机操作',
+    'Grok Build': 'Grok Build',
+    'Grok Build Private Inference': 'Grok Build 私有推理',
+    'Cursor is now Grok Build': 'Cursor 现已更名为 Grok Build',
+    'Projects for Bigger Work': '用 Projects 完成更大工作'
+  };
+  const result = rewrite(source, dict);
+  const [name, cta, startup, mode, brand, privateInference, banner, id] = vm.runInNewContext(result.text);
+  assert.equal(name, '智能体窗口');
+  assert.equal(cta, '在智能体窗口中使用');
+  assert.equal(startup, '启动时打开智能体窗口');
+  assert.equal(mode, '计算机操作');
+  assert.equal(brand, 'Grok Build');
+  assert.equal(privateInference, 'Grok Build 私有推理');
+  assert.equal(banner.title, 'Cursor 现已更名为 Grok Build');
+  assert.equal(banner.body, '用 Projects 完成更大工作');
+  assert.equal(id, '智能体窗口');
+  assert.equal(rewrite(result.text, dict).text, result.text);
+});
+
 test('computer permission constants change only beside the complete component signature', () => {
   const block = 'a="Enable Computer Use",b="Allow Cursor to use your computer.",c="Cursor Computer Use is not available in this build",d="Back to Cursor",e="Computer Use is ready",f="Allow",g="Allowing\\u2026",h="Ready",items=[{kind:"accessibility",label:"Access app interfaces"}]';
   const dict = { 'Enable Computer Use': '启用计算机操作', 'Allow Cursor to use your computer.': '允许 Cursor 操作你的计算机。', 'Cursor Computer Use is not available in this build': '此版本不支持 Cursor 计算机操作', 'Back to Cursor': '返回 Cursor', 'Computer Use is ready': '计算机操作已就绪', Allow: '允许', 'Allowing…': '正在允许…', Ready: '就绪' };

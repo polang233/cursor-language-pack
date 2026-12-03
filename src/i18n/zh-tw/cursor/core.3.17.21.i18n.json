@@ -75,7 +75,7 @@
       "search.quickAccess.preserveInput": "在開啟快速搜尋檢視時，控制是否自動恢復上一次輸入的值。",
       "search.quickOpen.includeHistory": "是否在 Quick Open 的檔案結果中包含最近開啟的檔案。",
       "search.quickOpen.includeSymbols": "控制 Quick Open 檔案結果中是否包括全域性符號搜尋的結果。",
-      "search.quickOpen.useVscodeSearch": "啟用後，使用預設的 VS Code 快速開啟搜尋演算法，而不使用 Cursor 的修改版本。",
+      "search.quickOpen.useVscodeSearch": "啟用後，使用預設的 VS Code 快速開啟搜尋演算法，而不使用 {0} 的修改版本。",
       "search.ripgrep.maxThreads": "用於搜尋的執行緒數。設定為 0 時，引擎將自動確定此值。",
       "search.searchEditor.defaultNumberOfContextLines": "建立新的搜尋編輯器時要使用的周圍上下文行的預設數目。如果使用 \"#search.searchEditor.reusePriorSearchConfiguration#\"，則可將它設定為 \"null\" (空)，以使用搜索編輯器之前的配置。",
       "search.searchEditor.doubleClickBehaviour": "配置在搜尋編輯器中雙擊結果的效果。",

@@ -6,21 +6,21 @@
     },
     "vs/glass/browser/components/agent-panel/apps-growth/deploy-intent-pill.react": {
       "glass.agentPanel.deployIntentPill.dismiss": "關閉",
-      "glass.agentPanel.deployIntentPill.label": "使用 Cursor 部署",
-      "glass.agentPanel.deployIntentTray.body": "在提示中讓 Cursor 建置應用程式，它會搭建 Web 應用程式、部署並提供可分享的連結。",
+      "glass.agentPanel.deployIntentPill.label": "使用 {0} 部署",
+      "glass.agentPanel.deployIntentTray.body": "在提示中讓 {0} 建置應用程式，它會搭建 Web 應用程式、部署並提供可分享的連結。",
       "glass.agentPanel.deployIntentTray.deploy": "建置應用程式",
       "glass.agentPanel.deployIntentTray.dismiss": "關閉",
-      "glass.agentPanel.deployIntentTray.title": "使用 Cursor 建置可線上存取和分享的應用程式"
+      "glass.agentPanel.deployIntentTray.title": "使用 {0} 建置可線上存取和分享的應用程式"
     },
     "vs/glass/browser/components/agent-panel/apps-growth/local-deploy-tray.react": {
-      "glass.localDeployTray.body": "Cursor 可以將你的成果發佈為可線上存取和分享的 Web 應用程式。發佈工作流在雲端執行，此聊天及其全部工作內容也將移至雲端。",
+      "glass.localDeployTray.body": "{0} 可以將你的成果發佈為可線上存取和分享的 Web 應用程式。發佈工作流在雲端執行，此聊天及其全部工作內容也將移至雲端。",
       "glass.localDeployTray.deploy": "部署應用程式",
       "glass.localDeployTray.deploying": "正在部署…",
       "glass.localDeployTray.dismiss": "關閉",
       "glass.localDeployTray.title": "部署可線上存取和分享的應用程式"
     },
     "vs/glass/browser/components/agent-panel/apps-growth/presend-deploy-tray.react": {
-      "glass.presendDeployTray.body": "Cursor 可以建置應用程式並部署，產生可分享的連結。只需在提示中明確要求 Cursor 建置應用程式。",
+      "glass.presendDeployTray.body": "{0} 可以建置應用程式並部署，產生可分享的連結。只需在提示中明確要求 {0} 建置應用程式。",
       "glass.presendDeployTray.deploy": "建置應用程式",
       "glass.presendDeployTray.dismiss": "關閉",
       "glass.presendDeployTray.title": "建置可線上存取和分享的應用程式"
@@ -37,7 +37,7 @@
       "glass.localDeployTray.uploadFailed": "無法將此專案的檔案複製到雲端，因此未將其移至雲端。"
     },
     "vs/glass/browser/components/agent-panel/deploy-prototype-nudge/deploy-prototype-nudge-tray.react": {
-      "glass.deployPrototypeNudge.body": "Cursor 可以將原型轉為可分享、可線上存取的 Web 應用程式。只需讓 Cursor 部署應用程式，或點選此處的「部署應用程式」。",
+      "glass.deployPrototypeNudge.body": "{0} 可以將原型轉為可分享、可線上存取的 Web 應用程式。只需讓 {0} 部署應用程式，或點選此處的「部署應用程式」。",
       "glass.deployPrototypeNudge.deploy": "部署應用程式",
       "glass.deployPrototypeNudge.dismiss": "關閉",
       "glass.deployPrototypeNudge.title": "部署你的成果"
@@ -106,7 +106,7 @@
       "glass.buildAppFromAd.title": "建置應用程式"
     },
     "vs/glass/browser/hooks/use-connect-vercel-pill.react": {
-      "glass.deployWithCursorPill.label": "使用 Cursor 部署"
+      "glass.deployWithCursorPill.label": "使用 {0} 部署"
     },
     "vs/glass/browser/hooks/use-glass-agent-creation.react": {
       "glass.buildAppFromAd.prompt": "建置一個應用程式，實現以下功能："

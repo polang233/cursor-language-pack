@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1 — 2026-12-02
+
+- 适配 Grok Build / Cursor 3.32.24，补齐 Agents/Projects 菜单与入口相关的 86 条简繁日 NLS，并汉化帮助菜单残留的 Cancelling Update...。
+- 硬编码补丁覆盖 Agents Window、Computer Use、Grok Build 品牌文案，安装时同步改写 `workbench.anysphere-ui.js`。
+- vscode-loc 尚无 1.147 对应分支，继续钉住 1.128.0 上游基线；`engines.vscode` 保持 `^1.128.0`。
+
 ## 1.3.0 — 2026-11-18
 
 - 安装成功后按版本保留备份，默认保留当前版本与最近两个版本，支持 `--keep-backups=N`。

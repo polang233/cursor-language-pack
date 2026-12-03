@@ -35,7 +35,7 @@
     },
     "vs/workbench/contrib/composer/electron-sandbox/webviewBrowserManager": {
       "passkeyRequestStalled": "此頁面正在等待通行金鑰或安全金鑰。如果使用硬體安全金鑰，請插入並輕觸以繼續。",
-      "passkeyHybridUnsupported": "此登入需要通過二維碼從手機或平板獲取通行金鑰，Cursor 瀏覽器無法顯示該二維碼。請在常用瀏覽器中開啟此頁面以繼續。",
+      "passkeyHybridUnsupported": "此登入需要通過二維碼從手機或平板獲取通行金鑰，{0} 瀏覽器無法顯示該二維碼。請在常用瀏覽器中開啟此頁面以繼續。",
       "browserContextMenu.openLinkExternalBrowser": "在瀏覽器中開啟連結",
       "browserContextMenu.openLinkNewTab": "在新標籤頁中開啟連結",
       "browserContextMenu.openLinkBackgroundTab": "在後臺標籤頁中開啟連結",
@@ -131,17 +131,17 @@
     },
     "vs/workbench/contrib/cursorBlame/browser/cursorBlame.contribution": {
       "cursorBlame.openFileBlameTitle": "開啟檔案 Blame",
-      "cursorBlame.category": "Cursor Blame",
+      "cursorBlame.category": "{0} Blame",
       "cursorBlame.openCommitTitle": "檢視提交",
       "cursorBlame.pasteCommitHash": "貼上提交雜湊",
       "cursorBlame.viewCommitTitle": "檢視提交",
       "cursorBlame.noGit": "未找到 git 倉庫",
       "cursorBlame.uncommittedLine": "此行尚未提交",
-      "cursorBlame.explorerContextMenu": "Cursor Blame",
-      "cursorBlameSubmenu": "Cursor Blame",
+      "cursorBlame.explorerContextMenu": "{0} Blame",
+      "cursorBlameSubmenu": "{0} Blame",
       "toggleFileBlame": "切換檔案 Blame",
-      "cursorBlameConfigurationTitle": "Cursor Blame",
-      "cursor.blame.hoverDelay": "控制 Cursor Blame 窗格中懸停提示出現前的延遲（毫秒）。若未設定，則使用 `#editor.hover.delay#`，且不少於 500 毫秒。"
+      "cursorBlameConfigurationTitle": "{0} Blame",
+      "cursor.blame.hoverDelay": "控制 {0} Blame 窗格中懸停提示出現前的延遲（毫秒）。若未設定，則使用 `#editor.hover.delay#`，且不少於 500 毫秒。"
     },
     "vs/workbench/contrib/composer/browser/browserEditor.contribution": {
       "closeBrowserTab.message": "關閉瀏覽器標籤頁",
@@ -202,8 +202,8 @@
     "vs/workbench/contrib/agents/browser/components/AgentSidebarUpdateButton": {
       "agentSidebarUpdateButton.tooltip": "更新將在結束時套用 — 點擊立即重新啟動",
       "agentSidebarUpdateButton.tooltipWithVersion": "更新到 {0} 將在結束時套用 — 點擊立即重新啟動",
-      "agentSidebarUpdateButton.installingTooltip": "正在安裝更新 — Cursor 將自動關閉並重新開啟。",
-      "agentSidebarUpdateButton.label": "更新：重新啟動 Cursor 以安裝",
+      "agentSidebarUpdateButton.installingTooltip": "正在安裝更新 — {0} 將自動關閉並重新開啟。",
+      "agentSidebarUpdateButton.label": "更新：重新啟動 {0} 以安裝",
       "agentSidebarUpdateButton.installingLabel": "正在安裝更新"
     },
     "vs/workbench/contrib/cursorAiMarkdown/browser/chatFileReferenceContextMenu": {
@@ -230,7 +230,7 @@
       "chimes.unsafePath.unc": "出於安全原因，自定義提示音路徑不能是網路（UNC）路徑。請使用本地檔案路徑。",
       "chimes.unsafePath.url": "自定義提示音路徑不能是 URL。請使用本地檔案路徑。",
       "chimes.untrustedWorkspace": "自定義提示音配置在工作區設定中，但工作區不受信任。將忽略自定義提示音。",
-      "chimes.source": "Cursor Chimes"
+      "chimes.source": "{0} Chimes"
     },
     "vs/workbench/contrib/agents/browser/agentsActions": {
       "all-agents": "所有智慧體",
@@ -261,8 +261,8 @@
       "agentNavigationMode": "當前是否處於智慧體導航模式（按住並鬆開以切換）。"
     },
     "vs/workbench/contrib/composer/browser/composer.contribution": {
-      "cursor ai": "Cursor AI",
-      "composerEditor": "Cursor AI"
+      "cursor ai": "{0} AI",
+      "composerEditor": "{0} AI"
     },
     "vs/workbench/contrib/composer/browser/utils/firstSteerNotice": {
       "firstSteerNoticeTitle": "你的訊息已引導智慧體，且未停止其執行",

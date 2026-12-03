@@ -1,0 +1,169 @@
+{
+  "version": "1.0.0",
+  "contents": {
+    "vs/glass/browser/components/agent-metadata-tooltip/agent-metadata-tooltip-environment": {
+      "glass.agentMetadataTooltip.moreFolders": "另有 {0} 个"
+    },
+    "vs/glass/browser/components/editor-panel/library/library-empty-body": {
+      "glass.project.library.tabEmptyBody": "与项目相关的文件将显示在此处"
+    },
+    "vs/glass/browser/components/editor-panel/pr-index-page/use-pr-index-context-menu.react": {
+      "glass.prIndex.contextMenu": "拉取请求操作",
+      "glass.prIndex.copyUrl": "复制 URL"
+    },
+    "vs/glass/browser/components/editor-panel/project-brain/project-brain-preferences.react": {
+      "glass.project.brain.preferences": "首选项"
+    },
+    "vs/glass/browser/components/editor-panel/project-brain/project-brain-view.react": {
+      "glass.project.brain.tracker": "跟踪器",
+      "glass.project.brain.discussion": "讨论线程",
+      "glass.project.brain.localFiles": "本地文件和路径",
+      "glass.project.brain.other": "其他"
+    },
+    "vs/glass/browser/components/editor-panel/project-document/project-notes-filter-chips.react": {
+      "glass.project.notes.ownerScope": "显示的任务",
+      "glass.project.notes.ownerScope.all": "全部任务",
+      "glass.project.notes.ownerScope.mine": "我的任务"
+    },
+    "vs/glass/browser/components/editor-panel/project-document/project-notes-filter-empty-state.react": {
+      "glass.project.notes.myTasks.emptyBody": "你负责的任务会显示在这里",
+      "glass.project.notes.myTasks.showAll": "显示全部任务",
+      "glass.project.notes.myTasks.emptyTitle": "暂无分配给你的任务"
+    },
+    "vs/glass/browser/components/editor-panel/project-document/project-notes-header.react": {
+      "glass.project.notes.switchToBoard": "切换到看板视图",
+      "glass.project.notes.switchToList": "切换到列表视图"
+    },
+    "vs/glass/browser/components/editor-panel/project-document/use-project-notes-view-mode.react": {
+      "glass.project.document.view.brain": "Brain"
+    },
+    "vs/glass/browser/components/ftux-wizard/ftux-wizard-connect-step.react": {
+      "glass.ftuxWizard.connect.title": "连接你的工具",
+      "glass.ftuxWizard.connect.continue": "继续"
+    },
+    "vs/glass/browser/components/ftux-wizard/ftux-wizard-plugin-card.react": {
+      "glass.ftuxWizard.connect.signInInBrowser": "在浏览器中登录",
+      "glass.ftuxWizard.connect.addPlugin": "添加 {0}",
+      "glass.ftuxWizard.connect.add": "添加",
+      "glass.ftuxWizard.connect.adding": "正在添加",
+      "glass.ftuxWizard.connect.connected": "已连接",
+      "glass.ftuxWizard.connect.retryPlugin": "重试 {0}",
+      "glass.ftuxWizard.connect.retry": "重试"
+    },
+    "vs/glass/browser/components/ftux-wizard/ftux-wizard-purpose-step.react": {
+      "glass.ftuxWizard.purpose.option.tasks.description.short": "跨应用进行研究、规划和完成工作。"
+    },
+    "vs/glass/browser/components/ftux-wizard/ftux-wizard-step-footer.react": {
+      "glass.ftuxWizard.firstAction.skip": "跳过"
+    },
+    "vs/glass/browser/components/ftux-wizard/ftux-wizard-welcome-step.react": {
+      "glass.ftuxWizard.welcome.focus.engineering": "工程",
+      "glass.ftuxWizard.welcome.focus.design": "设计",
+      "glass.ftuxWizard.welcome.focus.product": "产品",
+      "glass.ftuxWizard.welcome.focus.research": "研究",
+      "glass.ftuxWizard.welcome.focus.dataScience": "数据科学",
+      "glass.ftuxWizard.welcome.focus.schoolwork": "学业",
+      "glass.ftuxWizard.welcome.focus.marketing": "市场",
+      "glass.ftuxWizard.welcome.focus.operations": "运营",
+      "glass.ftuxWizard.welcome.focus.somethingElse": "其他",
+      "glass.ftuxWizard.welcome.question": "哪一项最能描述你的工作？"
+    },
+    "vs/glass/browser/components/ftux-wizard/use-ftux-connect-step.react": {
+      "glass.ftuxWizard.connect.addFailed": "无法添加 {0}。",
+      "glass.ftuxWizard.connect.connectFailed": "无法连接 {0}。"
+    },
+    "vs/glass/browser/components/glass-settings/projects-credit-balance-section.react": {
+      "glass.settings.projectsCredit.expires": "{0} 到期",
+      "glass.settings.projectsCredit.label": "剩余 Projects 额度",
+      "glass.settings.projectsCredit.value": "剩余 {0} / {1}"
+    },
+    "vs/glass/browser/components/glass-sidebar/components/projects-credit-sidebar-card.react": {
+      "glass.projectsCredit.dismiss": "关闭",
+      "glass.projectsCredit.remaining": "剩余",
+      "glass.projectsCredit.remainingOfTotal": "{0} / {1}",
+      "glass.projectsCredit.remainingMeter": "Projects 剩余额度"
+    },
+    "vs/glass/browser/components/glass-sidebar/utils/projects-credit-card": {
+      "glass.projectsCredit.balanceTitle": "Projects 额度",
+      "glass.projectsCredit.balanceExpires": "{0} 到期",
+      "glass.projectsCredit.teamTitle": "{0} 多人 Projects 额度",
+      "glass.projectsCredit.teamDescription": "Projects 可同时运行多个智能体，会随时间变得更聪明，并与队友共享上下文和任务。",
+      "glass.projectsCredit.teamAmount": "你有 {0} 额度可试用。",
+      "glass.projectsCredit.teamAction": "试用多人 Projects",
+      "glass.projectsCredit.personalTitle": "{0} Projects 额度",
+      "glass.projectsCredit.personalDescription": "Projects 是 {0} 中的 AI 队友，可同时运行多项任务，并随时间变得更聪明。",
+      "glass.projectsCredit.personalAmount": "你有 {0} 可开始使用。",
+      "glass.projectsCredit.personalAction": "开始使用"
+    },
+    "vs/glass/browser/components/project-bot/project-bot-picker.react": {
+      "glass.projectBot.color.lemon": "柠檬黄"
+    },
+    "vs/glass/browser/components/project-context/project-context-block.react": {
+      "glass.project.context.title": "项目上下文",
+      "glass.project.context.tracker": "跟踪器",
+      "glass.project.context.discussion": "讨论",
+      "glass.project.context.localFiles": "本地文件",
+      "glass.project.context.other": "其他",
+      "glass.project.context.sourceCount.one": "1 个来源",
+      "glass.project.context.sourceCount.many": "{0} 个来源",
+      "glass.project.context.addTo": "添加到 {0}",
+      "glass.project.context.add": "添加"
+    },
+    "vs/glass/browser/contributions/glassRemoteControlStartBlockContribution": {
+      "glass.remoteControl.startBlock.cliTooOld": "无法在此电脑上启动远程控制。其 Cursor Agent CLI 过旧，无法安全保管密钥，且尚无更新的构建可用。有新版本后即可启动远程控制。",
+      "glass.remoteControl.startBlock.cliOverrideTooOld": "无法在此电脑上启动远程控制。CURSOR_AGENT_WORKER_CLI_PATH 指向的 Cursor Agent CLI 过旧，无法安全保管密钥。请改用更新的构建，或取消该环境变量。"
+    },
+    "vs/glass/browser/hooks/use-continue-chat-in-project.react": {
+      "glass.projects.continueInProject.startWorker.title": "要在此电脑上启动工作节点吗？",
+      "glass.projects.continueInProject.startWorker.description": "要将此聊天继续到 Project，{0} 会在此电脑上为该聊天的文件夹启动后台工作节点。聊天仍在同一文件夹中继续运行。",
+      "glass.projects.continueInProject.startWorker.confirm": "启动工作节点并继续",
+      "glass.projects.continueInProject.startWorker.cancel": "取消"
+    },
+    "vs/glass/browser/services/glass-agent-migration-service": {
+      "glass.agentMigrationService.failed.githubAccessCheck": "无法检查此仓库的 GitHub 访问权限。请检查网络连接后重试。"
+    },
+    "vs/glass/browser/services/glass-placement-grants-add-folder": {
+      "glass.allowedMachines.addFolder.cliTooOld": "无法为 {0} 启动工作节点。其 Cursor Agent CLI 过旧，无法安全保管密钥。"
+    },
+    "vs/glass/browser/utils/agent-chat-actions": {
+      "glass.agentPanel.copyMessagesProgress": "正在复制对话记录…",
+      "glass.agentPanel.copyMessagesFailed": "复制对话记录失败：{0}"
+    },
+    "vs/glass/browser/utils/agent-menu-controller": {
+      "glass.agentMenu.addToNewProject": "新建项目"
+    },
+    "vs/glass/browser/utils/project-agent-reparent": {
+      "glass.projects.keptChatUntitled": "新智能体",
+      "glass.projects.localChatNotStarted": "“{0}”无法移入 Project。",
+      "glass.projects.localChatNotStartedDescription": "它将保留在此电脑上，并保留其侧边聊天。"
+    },
+    "vs/glass/browser/utils/start-project-from-chat": {
+      "glass.projects.someSideChatKept": "有 1 个仍与此电脑上的“{0}”保留在一起。",
+      "glass.projects.someSideChatsKept": "有 {0} 个仍与此电脑上的“{1}”保留在一起。",
+      "glass.projects.sideChatKept": "它仍与此电脑上的“{0}”保留在一起。",
+      "glass.projects.sideChatsKept": "它们仍与此电脑上的“{0}”保留在一起。"
+    },
+    "vs/platform/update/common/update": {
+      "agentsWindowSwitchToMolten.restartLabel": "重启 {0} 以切换到测试版智能体窗口",
+      "agentsWindowSwitchToBuiltIn.restartLabel": "重启 {0} 以切换到内置智能体窗口",
+      "restartToUpdate.tooltip": "重启以更新"
+    },
+    "vs/workbench/contrib/agents/browser/components/agentSidebarGrokBuildUnboxingReplay": {
+      "agentSidebar.replayGrokBuildUnboxing": "重放 {0} 开箱介绍"
+    },
+    "vs/workbench/contrib/agents/browser/components/AgentSidebarUpdateButton": {
+      "agentSidebarUpdateButton.restartPillText": "重启",
+      "agentSidebarUpdateButton.restartingPillText": "正在重启",
+      "agentSidebarUpdateButton.restartingLabel": "正在重启 {0}",
+      "agentSidebarUpdateButton.restartingToMoltenTooltip": "正在重启 {0} 以切换到测试版智能体窗口",
+      "agentSidebarUpdateButton.restartingToBuiltInTooltip": "正在重启 {0} 以切换到内置智能体窗口"
+    },
+    "vs/workbench/contrib/update/browser/update": {
+      "restartToSwitchToBetaAgentsWindow": "重启以切换到测试版智能体窗口 (1)",
+      "restartToSwitchToBuiltInAgentsWindow": "重启以切换到内置智能体窗口 (1)",
+      "agentsWindowSwitchToMoltenReady": "重启 {0} 以切换到测试版智能体窗口。",
+      "agentsWindowSwitchToBuiltInReady": "重启 {0} 以切换到内置智能体窗口。",
+      "versionIsAvailable": "版本 {0} 可用。"
+    }
+  }
+}

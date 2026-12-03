@@ -21,6 +21,6 @@ npx @polang233/cursor-language-pack@latest --locale=ja
 
 拡張機能の ID は `polang233.cursor-language-pack` です。言語設定と拡張機能は `restore` の対象外です。拡張機能だけを入れた場合、プログラムに直接書かれた英語の翻訳にはコマンドの実行が必要です。
 
-Cursor 3.30.14 に対応しています。AI の回答言語は、表示言語とは別に Rules で設定できます。
+Grok Build / Cursor 3.32.24 に対応しています。AI の回答言語は、表示言語とは別に Rules で設定できます。
 
 [简体中文](../README.md) · [English](README.en.md) · [ソースコード](https://github.com/polang233/cursor-language-pack)
