@@ -77,8 +77,11 @@ export async function runCli(product, args = process.argv.slice(2)) {
     }
     dir = path.resolve(dir);
     if (/\.app$/i.test(dir)) dir = path.join(dir, 'Contents');
-    const appRoot = path.join(dir, 'resources', 'app');
-    if (!fs.existsSync(path.join(appRoot, 'package.json'))) throw new Error(missingInstallMessage(name, dir, command));
+    const kiroRoot = path.join(dir, 'resources', 'app');
+    const appRoot = product === 'cursor'
+      ? paths.cursorAppRoot(dir)
+      : fs.existsSync(path.join(kiroRoot, 'package.json')) ? kiroRoot : null;
+    if (!appRoot) throw new Error(missingInstallMessage(name, dir, command));
     const flags = [`--${product === 'cursor' ? 'dir' : 'install-dir'}=${dir}`];
     if (options['keep-backups'] !== undefined) flags.push(`--keep-backups=${options['keep-backups']}`);
     if (command === 'restore') flags.push(product === 'cursor' ? '--undo' : '--restore');

@@ -51,8 +51,10 @@ if (!published && !fs.existsSync(tarball)) throw new Error('Build the npm tarbal
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'language-pack-npm-'));
 assert.equal(path.dirname(temp), path.resolve(os.tmpdir()));
 const home = path.join(temp, 'user');
-const installRoot = path.join(temp, 'Apps & Tools', `${name}=test`);
-const app = path.join(installRoot, 'resources', 'app');
+const macBundle = product === 'cursor' && process.platform === 'darwin'
+  ? path.join(temp, 'Apps & Tools', 'Grok Build.app') : null;
+const installRoot = macBundle ? path.join(macBundle, 'Contents') : path.join(temp, 'Apps & Tools', `${name}=test`);
+const app = path.join(installRoot, macBundle ? 'Resources' : 'resources', 'app');
 const runtime = path.join(temp, 'runtime');
 const dataFolder = `.${product}-npm-test`;
 const data = path.join(home, dataFolder);
@@ -137,8 +139,15 @@ try {
   const versions = product === 'cursor' ? config.target.verifiedCursorVersions : config.target.verifiedKiroVersions;
   const productJson = { nameShort: name, version: versions.at(-1), vscodeVersion: '1.131.0', commit: 'fixture-a', dataFolderName: dataFolder };
   writeJson(path.join(app, 'product.json'), productJson);
-  const executable = path.join(installRoot, process.platform === 'win32' ? `${name}.exe` : product);
-  try { fs.linkSync(process.execPath, executable); } catch { fs.copyFileSync(process.execPath, executable); }
+  if (macBundle) {
+    const bin = path.join(app, 'bin');
+    fs.mkdirSync(bin);
+    env.LANGUAGE_PACK_TEST_NODE = process.execPath;
+    fs.writeFileSync(path.join(bin, 'code'), '#!/bin/sh\nexec "$LANGUAGE_PACK_TEST_NODE" "$(dirname "$0")/../out/cli.js" "$@"\n', { mode: 0o755 });
+  } else {
+    const executable = path.join(installRoot, process.platform === 'win32' ? `${name}.exe` : product);
+    try { fs.linkSync(process.execPath, executable); } catch { fs.copyFileSync(process.execPath, executable); }
+  }
   // The real CLI protocol is exercised with a local stand-in for Electron/VS Code.
   // It reads the actual bundled VSIX and records every install/uninstall request.
   fs.writeFileSync(path.join(app, 'out', 'cli.js'), `
@@ -183,7 +192,7 @@ if(args[0] === '--install-extension') {
   assert.match(execute(['--help']), /--locale/);
   assert.equal(execute(['--version']).trim(), pkg.version);
   execute(['--locale=invalid'], false);
-  const args = ['--dir=' + installRoot];
+  const args = ['--dir=' + (macBundle ?? installRoot)];
   const extRoot = path.join(data, 'extensions');
   const official = path.join(extRoot, 'official-test');
   writeJson(path.join(official, 'package.json'), { publisher: 'ms-ceintl', name: 'vscode-language-pack-zh-hans',
@@ -193,12 +202,16 @@ if(args[0] === '--install-extension') {
   let original;
   let commerceTarget;
   let commerceOriginal;
+  let sharedWorkbench;
+  const sharedWorkbenchSource = 'const window={title:"Agents Window",id:"Agents Window"};\n';
   if (product === 'cursor') {
     target = path.join(app, 'out', 'vs', 'workbench', 'workbench.desktop.main.js');
     original = 'const ui={label:"Sign In",title:"General",id:"Sign In"};\n';
     commerceTarget = path.join(app, 'out', 'vs', 'workbench', 'workbench.xai-commerce-prepaid.js');
     commerceOriginal = 'async function copy(e,t){const{instance:r,ready:o}=get(e);if(await o,!r.isInitialized)return;const n={};for(const[s,m]of Object.entries(t))allowed(s)&&typeof m=="string"&&m.length>0&&(n[s]=m);if(Object.keys(n).length===0)return;const i=r.resolvedLanguage??r.language;r.addResourceBundle(i,ns,n,!0,!0),r.services.i18nFormat?.clearCache?.()}export{copy as applyCursorCommerceCopy};\n';
     fs.writeFileSync(commerceTarget, commerceOriginal);
+    sharedWorkbench = path.join(app, 'out', 'vs', 'workbench', 'workbench.anysphere-ui.js');
+    fs.writeFileSync(sharedWorkbench, sharedWorkbenchSource);
   } else {
     const ext = path.join(app, 'extensions', 'kiro.kiro-agent');
     target = path.join(ext, 'package.json');
@@ -222,6 +235,7 @@ if(args[0] === '--install-extension') {
   execute(['preview', ...args, '--locale=zh-cn']);
   assert.equal(fs.readFileSync(target, 'utf8'), original, 'preview preserves the install');
   if (commerceTarget) assert.equal(fs.readFileSync(commerceTarget, 'utf8'), commerceOriginal, 'preview preserves the commerce bundle');
+  if (sharedWorkbench) assert.equal(fs.readFileSync(sharedWorkbench, 'utf8'), sharedWorkbenchSource);
   assert.equal(calls().length, 0, 'preview does not run the editor CLI');
   execute(['install', ...args, '--locale=zh-cn'], false, { LANGUAGE_PACK_TEST_FAIL: 'install' });
   assert.ok(fs.existsSync(path.join(official, 'package.json')), 'failed extension installation must preserve the working language pack');
@@ -233,6 +247,7 @@ if(args[0] === '--install-extension') {
   execute(['install', ...args, '--locale=zh-cn']);
   assert.notEqual(fs.readFileSync(target, 'utf8'), original);
   if (commerceTarget) assert.match(fs.readFileSync(commerceTarget, 'utf8'), /cursor-commerce-i18n/, 'commerce resources are installed from the shipped dictionary');
+  if (sharedWorkbench) assert.equal(fs.readFileSync(sharedWorkbench, 'utf8'), 'const window={title:"智能体窗口",id:"Agents Window"};\n');
   const simplified = fs.readFileSync(target, 'utf8');
   assert.equal(fs.existsSync(official), false, 'conflicting pack removed after a successful install');
   const argv = fs.readFileSync(path.join(data, 'argv.json'), 'utf8');
@@ -288,11 +303,13 @@ if(args[0] === '--install-extension') {
   execute(['restore', ...args]);
   assert.equal(fs.readFileSync(target, 'utf8'), original, 'restore is byte-for-byte');
   if (commerceTarget) assert.equal(fs.readFileSync(commerceTarget, 'utf8'), commerceOriginal, 'commerce restore is byte-for-byte');
+  if (sharedWorkbench) assert.equal(fs.readFileSync(sharedWorkbench, 'utf8'), sharedWorkbenchSource);
   execute(['restore', ...args]);
   execute(['install', ...args, '--locale=zh-cn']);
   // An application update must use the new originals, including without a commit id.
   const updated = original + (product === 'cursor' ? '// new build\n' : ' ');
   fs.writeFileSync(target, updated);
+  if (sharedWorkbench) fs.writeFileSync(sharedWorkbench, sharedWorkbenchSource + '// new build\n');
   productJson.commit = 'fixture-b';
   productJson.version += '-fixture';
   writeJson(path.join(app, 'product.json'), productJson);

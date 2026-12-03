@@ -146,6 +146,9 @@ test('process detection selects this installation and reports unavailable querie
     stdout: JSON.stringify([{ ProcessId: 1, ExecutablePath: path.win32.join(root, 'Cursor.exe') },
       { ProcessId: 2, ExecutablePath: 'C:\\Other\\Cursor.exe' }]) }) });
   assert.deepEqual(windows, { checked: true, pids: [1] });
+  const macApp = '/Applications/Grok Build.app/Contents';
+  assert.deepEqual(appProcesses('cursor', macApp, { platform: 'darwin', run: () => ({ status: 0,
+    stdout: `23 ${macApp}/MacOS/Grok Build\n24 /other/Grok Build\n` }) }), { checked: true, pids: [23] });
   assert.deepEqual(appProcesses('kiro', root, { run: () => ({ status: 1 }) }), { checked: false, pids: [] });
   assert.deepEqual(appProcesses('kiro', '/opt/kiro', { platform: 'linux', run: () => ({ status: 0,
     stdout: '  23 /opt/kiro/kiro\n 24 /other/kiro\n 25 bash\n' }) }), { checked: true, pids: [23] });

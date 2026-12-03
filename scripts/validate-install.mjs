@@ -15,7 +15,8 @@ if (!found) throw new Error('Cursor not found. Set CURSOR_INSTALL_DIR to the app
 const info = readCursorInfo(found.appRoot);
 const config = loadConfig();
 const files = ['workbench.desktop.main.js', 'workbench.glass.main.js',
-  'workbench.anysphere-ui-automations.js', 'workbench.xai-commerce-prepaid.js'];
+  'workbench.anysphere-ui.js', 'workbench.anysphere-ui-automations.js',
+  'workbench.xai-commerce-prepaid.js'];
 const hash = (value) => crypto.createHash('sha256').update(value).digest('hex');
 const dict = (locale, filename) => Object.fromEntries(Object.entries(readJson(p('src', 'i18n', locale, filename)))
   .filter(([key, value]) => !key.startsWith('$') && typeof value === 'string' && value !== key));

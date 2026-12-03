@@ -1,0 +1,174 @@
+{
+  "vs/code/electron-main/main": {
+    "localModeDataImportError": { "0": "Cursor" }
+  },
+  "vs/glass/browser/components/agent-panel/apps-growth/deploy-intent-pill.react": {
+    "glass.agentPanel.deployIntentTray.title": { "0": "Cursor" },
+    "glass.agentPanel.deployIntentPill.label": { "0": "Cursor" },
+    "glass.agentPanel.deployIntentTray.body": { "0": "Cursor" }
+  },
+  "vs/glass/browser/components/agent-panel/apps-growth/local-deploy-tray.react": {
+    "glass.localDeployTray.body": { "0": "Cursor" }
+  },
+  "vs/glass/browser/components/agent-panel/apps-growth/presend-deploy-tray.react": {
+    "glass.presendDeployTray.body": { "0": "Cursor" }
+  },
+  "vs/glass/browser/components/agent-panel/deploy-prototype-nudge/deploy-prototype-nudge-tray.react": {
+    "glass.deployPrototypeNudge.body": { "0": "Cursor" }
+  },
+  "vs/glass/browser/hooks/use-connect-vercel-pill.react": {
+    "glass.deployWithCursorPill.label": { "0": "Cursor" }
+  },
+  "vs/glass/browser/services/file-tree/glass-reveal-file-in-os": {
+    "glass.pdfTooLargeToPreview": { "0": "Cursor" }
+  },
+  "vs/glass/browser/services/glass-agent-migration-service": {
+    "glass.agentMigrationService.failed.serverUnavailable": null,
+    "glass.migration.gitTransferFailure.description": null
+  },
+  "vs/platform/airlock/electron-main/airlockMainService": {
+    "airlock.prepareThrew": { "1": "Cursor" },
+    "airlock.containerChanged": { "0": "Cursor" },
+    "airlock.repo.startThrew": { "1": "Cursor" },
+    "airlock.repo.settingsChanged": { "0": "Cursor" },
+    "airlock.devContainersSetup": { "1": "Cursor" }
+  },
+  "vs/platform/airlock/node/airlockDevContainers": {
+    "airlock.nameConfigInvalid": { "1": "Cursor" },
+    "airlock.nameConfigRemoteEnvInvalid": { "1": "Cursor" },
+    "airlock.settingsInvalid": { "1": "Cursor" }
+  },
+  "vs/platform/airlock/node/airlockHooks": {
+    "airlock.hook.failedToStart": { "3": "Cursor" }
+  },
+  "vs/platform/airlock/node/airlockLifecycle": {
+    "airlock.serverCheckFailed": { "2": "Cursor" },
+    "airlock.serverMissing": { "4": "Cursor" }
+  },
+  "vs/platform/native/electron-main/nativeHostMainService": {
+    "cantRemoveVSCodeFromPath": { "0": "Cursor" }
+  },
+  "vs/platform/storage/electron-main/storageMainService": {
+    "storageError.message": { "0": "Cursor" },
+    "storageError.detail": { "1": "Cursor" }
+  },
+  "vs/workbench/api/browser/mainThreadCursor": {
+    "extensionHostTimeoutDetail": { "0": "Cursor" }
+  },
+  "vs/workbench/api/browser/viewsExtensionPoint": {
+    "views.container.secondarySidebar.unsupported": { "0": "Cursor" }
+  },
+  "vs/workbench/browser/actions/layoutActions": {
+    "openAgentLayoutQuickMenu": {
+      "0": {
+        "zh-cn": "Cursor 设置",
+        "zh-tw": "Cursor 設定",
+        "ja": "Cursor の設定"
+      }
+    }
+  },
+  "vs/workbench/browser/parts/editor/cloneRepoFromEmptyScreen": {
+    "emptyScreen.cloneRepo.gitUnavailable": { "0": "Cursor" }
+  },
+  "vs/workbench/browser/parts/titlebar/titlebarPart": {
+    "titlebarOpenCursorSettings": {
+      "0": {
+        "zh-cn": "Cursor 设置",
+        "zh-tw": "Cursor 設定",
+        "ja": "Cursor の設定"
+      }
+    },
+    "cursorSettings": {
+      "0": {
+        "zh-cn": "Cursor 设置",
+        "zh-tw": "Cursor 設定",
+        "ja": "Cursor の設定"
+      }
+    }
+  },
+  "vs/workbench/browser/windowQuitConfirmation": {
+    "shutdownChatStreamingAutoContinueDetail": { "0": "Cursor" },
+    "shutdownChatStreamingAutoContinueDetailPlural": { "0": "Cursor" }
+  },
+  "vs/workbench/contrib/agents/browser/components/AgentSidebarUpdateButton": {
+    "agentSidebarUpdateButton.label": { "0": "Cursor" },
+    "agentSidebarUpdateButton.installingTooltip": { "0": "Cursor" }
+  },
+  "vs/workbench/contrib/airlock/electron-sandbox/airlockAttach": {
+    "airlock.devContainersMissing": { "0": "Cursor" },
+    "airlock.repo.untrusted": null
+  },
+  "vs/workbench/contrib/composer/browser/capabilities/chimes": {
+    "chimes.source": { "0": "Cursor" }
+  },
+  "vs/workbench/contrib/composer/browser/composer.contribution": {
+    "cursor ai": { "0": "Cursor" },
+    "composerEditor": { "0": "Cursor" }
+  },
+  "vs/workbench/contrib/composer/browser/transcript/transcriptLinkAddToChat": {
+    "glass.addToChat.ignoredFile": null
+  },
+  "vs/workbench/contrib/composer/electron-sandbox/webviewBrowserManager": {
+    "passkeyHybridUnsupported": { "0": "Cursor" }
+  },
+  "vs/workbench/contrib/cpuMonitor/electron-sandbox/cpuMonitor.contribution": {
+    "cpuMonitorEnabled": { "0": "Cursor" }
+  },
+  "vs/workbench/contrib/cursorAiCpp/electron-sandbox/cppAccessibility": {
+    "cursorTab.announceInsertion": null,
+    "cursorTab.announceEdit": null,
+    "cursorTab.viewIntro": null,
+    "cursorTab.acceptFromAccessibleView": { "0": "Cursor Tab" }
+  },
+  "vs/workbench/contrib/cursorBlame/browser/cursorBlame.contribution": {
+    "cursorBlame.category": { "0": "Cursor" },
+    "cursorBlame.explorerContextMenu": { "0": "Cursor" },
+    "cursorBlameSubmenu": { "0": "Cursor" },
+    "cursorBlameConfigurationTitle": { "0": "Cursor" },
+    "cursor.blame.hoverDelay": { "0": "Cursor" }
+  },
+  "vs/workbench/contrib/mcp/common/mcpConfiguration": {
+    "mcp.discovery.source.cursor-global": { "0": "Cursor" },
+    "mcp.discovery.source.cursor-workspace": { "0": "Cursor" }
+  },
+  "vs/workbench/contrib/mdceditor/browser/mdceditor.contribution": {
+    "newCursorRule": { "0": "Cursor" },
+    "newProjectCursorCommand": { "0": "Cursor" },
+    "newUserCursorCommand": { "0": "Cursor" }
+  },
+  "vs/workbench/contrib/onboarding/electron-sandbox/onboarding.contribution": {
+    "onboarding.importFromVSCodeToast.message": { "0": "Cursor" }
+  },
+  "vs/workbench/contrib/remote/electron-sandbox/remote.cursor.contribution": {
+    "wslMntWorkspaceWarning.detail": { "1": "Cursor" },
+    "windowsWslPathWarning.extensionInstalled.detail": { "1": "Cursor" }
+  },
+  "vs/workbench/contrib/scm/browser/scmHistoryViewPane": {
+    "openInCursorBlame": { "0": "Cursor" }
+  },
+  "vs/workbench/contrib/search/common/searchConfiguration": {
+    "search.quickOpen.useVscodeSearch": { "0": "Cursor" }
+  },
+  "vs/workbench/contrib/tracing/browser/internalBugReportService": {
+    "internalBugReportSubmitted": { "0": "Cursor" }
+  },
+  "vs/workbench/contrib/tracing/electron-sandbox/tracing.contribution": {
+    "captureDebuggingDataLogsDetail": { "0": "Cursor" },
+    "captureDebuggingDataAgentTranscriptsDetail": { "0": "Cursor" }
+  },
+  "vs/workbench/contrib/ui/browser/buttons/AgentsWindowButton": {
+    "agentsWindow.hoverGraphicTitle": { "0": "Cursor" }
+  },
+  "vs/workbench/electron-sandbox/actions/installActions": {
+    "successIn": { "0": "Cursor" }
+  },
+  "vs/workbench/electron-sandbox/actions/windowActions": {
+    "quitConfirmationTitle": { "0": "Cursor" }
+  },
+  "vs/workbench/services/ai/browser/urlOpenToastService": {
+    "urlOpenToast.message": { "1": "Cursor" }
+  },
+  "vs/workbench/services/worktree/browser/worktree.contribution": {
+    "runCursorWorktreeCleanupDev": { "0": "Cursor" }
+  }
+}

@@ -13,7 +13,7 @@
     },
     "vs/workbench/browser/parts/editor/cloneRepoFromEmptyScreen": {
       "emptyScreen.cloneRepo.downloadGit": "下载 Git",
-      "emptyScreen.cloneRepo.gitUnavailable": "克隆仓库需要 Git。请安装 Git，或启用内置 Git 扩展，然后重启 Cursor。"
+      "emptyScreen.cloneRepo.gitUnavailable": "克隆仓库需要 Git。请安装 Git，或启用内置 Git 扩展，然后重启 {0}。"
     },
     "vs/workbench/contrib/aiConfig/browser/aiconfig.contribution": {
       "agent.remoteWorkspaceAuthorities.description": "由设备管理配置时，本地窗口会禁用智能体，只在远程工作区启用。值为空时允许所有远程地址；否则填写逗号分隔的模式，不区分大小写，可用 * 通配（例如 ssh-remote+127.0.0.1*）。",

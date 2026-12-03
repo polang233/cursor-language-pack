@@ -22,13 +22,14 @@ import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { p, readJson, writeJson, log, fail, parseArgs, loadConfig } from './lib/util.mjs';
-import { findCursorInstalls, readCursorInfo, extensionsDir, argvJsonPath } from './lib/cursor-paths.mjs';
+import { cursorAppRoot, findCursorInstalls, readCursorInfo, extensionsDir, argvJsonPath } from './lib/cursor-paths.mjs';
 import { acquireInstallLock, atomicReplace, backupLimit, buildHistory, leftoverMessage, leftoverPatches, pruneBuilds, reportPreviousBuilds, reportAppProcesses } from './lib/install-maintenance.mjs';
 
 const COMMERCE_BUNDLE = 'out/vs/workbench/workbench.xai-commerce-prepaid.js';
 const BUNDLES = [
   'out/vs/workbench/workbench.desktop.main.js',
   'out/vs/workbench/workbench.glass.main.js',
+  'out/vs/workbench/workbench.anysphere-ui.js',
   'out/vs/workbench/workbench.anysphere-ui-automations.js',
   COMMERCE_BUNDLE
 ];
@@ -354,6 +355,15 @@ export function rewrite(source, dict) {
     replaceDisplayLiterals);
   text = text.replace(/\brecordScreenToolCall:\{loading:"Recording screen",completed:"Recorded screen",error:"Record screen"\}/g,
     replaceDisplayLiterals);
+  // The window title is declared between two stable setting/context keys.
+  text = text.replace(/("cursor\.glass\.enrolled",[\w$]+)="(Agents Window)"(?=,[\w$]+="cursor\.glassEnableOpenAgentInWindow")/g,
+    (full, prefix, english) => prefix + '=' + replaceDisplayLiteral(`"${english}"`, english));
+  text = text.replace(/\bget secondaryActionLabel\(\)\{return [\w$]+\(\)\?"Use in Agents Window":void 0\}/g,
+    replaceDisplayLiterals);
+  text = text.replace(/\breturn [\w$]+==="computerUse"\?"Computer Use":(?=[\w$]+==="explore"\?"Explorer")/g,
+    block => block.replace(/"(Computer Use)"/g, replaceDisplayLiteral));
+  text = text.replace(/\bid:"model",icon:\{modelName:[\w$]+\},text:[\w$]+\?"Computer Use"(?=:)/g,
+    block => block.replace(/"(Computer Use)"/g, replaceDisplayLiteral));
   // These contiguous constants belong to the computer permission component.
   // The permission IDs and ordinary Allow/Ready strings elsewhere are untouched.
   text = text.replace(/[A-Za-z_$][\w$]*="Enable Computer Use",[A-Za-z_$][\w$]*="Allow Cursor to use your computer\.",[A-Za-z_$][\w$]*="Cursor Computer Use is not available in this build",[A-Za-z_$][\w$]*="Back to Cursor",[A-Za-z_$][\w$]*="Computer Use is ready",[A-Za-z_$][\w$]*="Allow",[A-Za-z_$][\w$]*="Allowing(?:\\u2026|…)",[A-Za-z_$][\w$]*="Ready"(?=,[A-Za-z_$][\w$]*=\[\{kind:"accessibility")/g,
@@ -594,7 +604,7 @@ function saveRecord(file, value) {
   fs.renameSync(temp, file);
 }
 
-function cursorCli(installRoot) {
+function cursorCli(installRoot, appRoot) {
   const names = process.platform === 'win32' ? ['Cursor.exe', 'cursor.exe'] : ['Cursor', 'cursor'];
   const candidates = [
     ...names.map((name) => path.join(installRoot, name)),
@@ -602,15 +612,20 @@ function cursorCli(installRoot) {
     path.join(installRoot, 'bin', 'cursor'),
     path.join(installRoot, 'MacOS', 'Cursor')
   ];
+  if (process.platform === 'darwin') candidates.unshift(
+    path.join(appRoot, 'bin', 'code'),
+    path.join(installRoot, 'MacOS', 'Grok Build')
+  );
   return candidates.find((file) => fs.existsSync(file)) ?? null;
 }
 
 function resolveInstall() {
   if (flags.dir) {
-    const installRoot = path.resolve(String(flags.dir));
-    const appRoot = path.join(installRoot, 'resources', 'app');
-    if (!fs.existsSync(path.join(appRoot, 'package.json'))) {
-      fail(`--dir=${flags.dir} 不是 Cursor 安装目录。\n  这一层要能看到 resources/app。macOS 填 Cursor.app/Contents。`);
+    let installRoot = path.resolve(String(flags.dir));
+    if (/\.app$/i.test(installRoot)) installRoot = path.join(installRoot, 'Contents');
+    const appRoot = cursorAppRoot(installRoot);
+    if (!appRoot) {
+      fail(`--dir=${flags.dir} 不是 Cursor 安装目录。\n  macOS 可填 Grok Build.app 或 Cursor.app。`);
     }
     return { installRoot, appRoot };
   }
@@ -620,7 +635,7 @@ function resolveInstall() {
     fail(
       '没有找到 Cursor。\n' +
       '  npm run translate -- --dir="安装目录"\n' +
-      '  安装目录是包含 resources/app 的那一层。macOS 是 Cursor.app/Contents。'
+      '  安装目录是包含 resources/app 的那一层。macOS 可填 Grok Build.app 或 Cursor.app。'
     );
   }
   log.err('找到多个 Cursor，需要指定一个：');
@@ -666,7 +681,8 @@ function loadLocaleWriter() {
 
 function runCli(cli, args, appRoot) {
   const cliScript = path.join(appRoot, 'out', 'cli.js');
-  const electron = fs.existsSync(cliScript) && !cli.endsWith(`${path.sep}bin${path.sep}cursor`);
+  const launcher = cli === path.join(appRoot, 'bin', 'code') || cli.endsWith(`${path.sep}bin${path.sep}cursor`);
+  const electron = fs.existsSync(cliScript) && !launcher;
   const result = spawnSync(cli, electron ? [cliScript, ...args] : args, {
     stdio: 'inherit', windowsHide: true,
     env: electron ? { ...process.env, ELECTRON_RUN_AS_NODE: '1' } : process.env
@@ -997,7 +1013,7 @@ nextRecord.status = 'setup-incomplete';
 saveRecord(recPath, nextRecord);
 log.ok(plan.length ? '已汉化 ' + plan.length + ' 个文件。' : '程序文件已是所选语言。');
 
-const cli = cursorCli(install.installRoot);
+const cli = cursorCli(install.installRoot, install.appRoot);
 const extDir = extensionsDir(info.dataFolderName);
 const vsix = findVsix();
 const off = (name) => flags['no-' + name] === true || flags[name] === false;

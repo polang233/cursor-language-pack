@@ -288,10 +288,11 @@ export function appProcesses(product, installRoot, { platform = process.platform
     result = run('ps', ['-axo', 'pid=,comm='], { encoding: 'utf8', timeout: 5000 });
     if (result.error || result.status !== 0) return { checked: false, pids: [] };
     const root = path.posix.resolve(installRoot) + '/';
+    const executableNames = product === 'cursor' && platform === 'darwin' ? ['cursor', 'grok build'] : [product];
     let checked = true;
     const pids = result.stdout.split('\n').flatMap(line => {
       const match = line.trim().match(/^(\d+)\s+(.+)$/);
-      if (!match || path.posix.basename(match[2]).toLowerCase() !== product) return [];
+      if (!match || !executableNames.includes(path.posix.basename(match[2]).toLowerCase())) return [];
       let executable = match[2];
       if (!path.posix.isAbsolute(executable)) {
         try {

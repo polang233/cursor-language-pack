@@ -174,6 +174,21 @@ test('queue editing labels and screen recording status keep dispatch and protoco
   assert.equal(other.id, 'queue-item');
 });
 
+test('Grok Build display text translates without rewriting stored values or IDs', () => {
+  const source = 'const window={title:"Agents Window",id:"Agents Window",get secondaryActionLabel(){return ready()?"Use in Agents Window":void 0}};'
+    + 'const item={id:"model",icon:{modelName:label},text:on?"Computer Use":"AI"};'
+    + 'const enrolled="cursor.glass.enrolled",windowTitle="Agents Window",openKey="cursor.glassEnableOpenAgentInWindow";'
+    + 'function toolName(id){return id==="computerUse"?"Computer Use":id==="explore"?"Explorer":id}'
+    + 'const byName={"Agents Window":"open"};'
+    + '[window.title,window.id===savedId,window.secondaryActionLabel,item.text,byName[savedId],windowTitle,toolName("computerUse")];';
+  const dict = { 'Agents Window': '智能体窗口', 'Use in Agents Window': '在智能体窗口中使用', 'Computer Use': '计算机操作' };
+  const result = rewrite(source, dict);
+  const globals = { savedId: 'Agents Window', ready: () => true, label: 'test model', on: true };
+  assert.deepEqual(Array.from(vm.runInNewContext(result.text, globals)),
+    ['智能体窗口', true, '在智能体窗口中使用', '计算机操作', 'open', '智能体窗口', '计算机操作']);
+  assert.equal(rewrite(result.text, dict).text, result.text);
+});
+
 test('computer permission constants change only beside the complete component signature', () => {
   const block = 'a="Enable Computer Use",b="Allow Cursor to use your computer.",c="Cursor Computer Use is not available in this build",d="Back to Cursor",e="Computer Use is ready",f="Allow",g="Allowing\\u2026",h="Ready",items=[{kind:"accessibility",label:"Access app interfaces"}]';
   const dict = { 'Enable Computer Use': '启用计算机操作', 'Allow Cursor to use your computer.': '允许 Cursor 操作你的计算机。', 'Cursor Computer Use is not available in this build': '此版本不支持 Cursor 计算机操作', 'Back to Cursor': '返回 Cursor', 'Computer Use is ready': '计算机操作已就绪', Allow: '允许', 'Allowing…': '正在允许…', Ready: '就绪' };

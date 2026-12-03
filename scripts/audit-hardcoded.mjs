@@ -31,6 +31,7 @@ const scriptFile = p('scripts', 'translate-install.mjs');
 const bundleNames = [
   'workbench.desktop.main.js',
   'workbench.glass.main.js',
+  'workbench.anysphere-ui.js',
   'workbench.anysphere-ui-automations.js'
 ];
 const sha256 = (value) => crypto.createHash('sha256').update(value).digest('hex');

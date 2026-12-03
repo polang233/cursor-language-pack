@@ -10,7 +10,27 @@ import { parseCli } from './lib/cli.mjs';
 import { nodeScript } from './lib/npm-tooling.mjs';
 import { p, readJson, writeJson, parseArgs } from './lib/util.mjs';
 import { packInstalled, conflictingPacks } from './translate-install.mjs';
-import { extensionsDir } from './lib/cursor-paths.mjs';
+import { extensionsDir, findCursorInstalls } from './lib/cursor-paths.mjs';
+
+test('macOS detects Grok Build and updated Cursor bundles', () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'pack-mac-apps-'));
+  try {
+    const expected = ['Grok Build.app', 'Cursor.app'].map((bundle) => {
+      const installRoot = path.join(home, 'Applications', bundle, 'Contents');
+      const appRoot = path.join(installRoot, 'Resources', 'app');
+      writeJson(path.join(appRoot, 'package.json'), { name: 'cursor' });
+      return { installRoot, appRoot };
+    });
+    const installs = findCursorInstalls({ platform: 'darwin', env: {}, home });
+    assert.deepEqual(installs.filter(({ installRoot }) => installRoot.startsWith(home)), expected);
+    const custom = path.join(home, 'Custom', 'Grok Build.app');
+    const installRoot = path.join(custom, 'Contents');
+    const appRoot = path.join(installRoot, 'Resources', 'app');
+    writeJson(path.join(appRoot, 'package.json'), { name: 'cursor' });
+    const override = findCursorInstalls({ platform: 'darwin', env: { CURSOR_INSTALL_DIR: custom }, home });
+    assert.deepEqual(override[0], { installRoot, appRoot });
+  } finally { fs.rmSync(home, { recursive: true, force: true }); }
+});
 
 test('extension verification follows the CLI environment directory precedence', () => {
   const original = { VSCODE_EXTENSIONS: process.env.VSCODE_EXTENSIONS, VSCODE_PORTABLE: process.env.VSCODE_PORTABLE };

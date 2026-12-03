@@ -9,16 +9,17 @@ import { readJson } from './util.mjs';
  *   <install>/resources/app/product.json
  *   <install>/resources/app/out/            core NLS metadata
  *   <install>/resources/app/extensions/     built-in extensions
- * On macOS <install> is Cursor.app/Contents.
+ * On macOS <install> is Grok Build.app/Contents or Cursor.app/Contents.
  */
-function candidateRoots() {
-  const home = os.homedir();
-  const env = process.env;
+function candidateRoots(platform, env, home) {
   const roots = [];
 
-  if (env.CURSOR_INSTALL_DIR) roots.push(env.CURSOR_INSTALL_DIR);
+  if (env.CURSOR_INSTALL_DIR) {
+    const root = env.CURSOR_INSTALL_DIR;
+    roots.push(/\.app[\\/]*$/i.test(root) ? path.join(root, 'Contents') : root);
+  }
 
-  if (process.platform === 'win32') {
+  if (platform === 'win32') {
     const bases = [
       env.LOCALAPPDATA && path.join(env.LOCALAPPDATA, 'Programs'),
       env.ProgramFiles,
@@ -31,9 +32,11 @@ function candidateRoots() {
     for (const drive of ['C', 'D', 'E', 'F', 'G']) {
       roots.push(`${drive}:\\cursor`, `${drive}:\\Cursor`, `${drive}:\\AI\\cursor`, `${drive}:\\AI\\Cursor`);
     }
-  } else if (process.platform === 'darwin') {
+  } else if (platform === 'darwin') {
     roots.push(
+      '/Applications/Grok Build.app/Contents',
       '/Applications/Cursor.app/Contents',
+      path.join(home, 'Applications', 'Grok Build.app', 'Contents'),
       path.join(home, 'Applications', 'Cursor.app', 'Contents')
     );
   } else {
@@ -48,12 +51,22 @@ function candidateRoots() {
   return roots;
 }
 
-export function findCursorInstalls() {
+export function cursorAppRoot(installRoot) {
+  const folders = path.dirname(installRoot).toLowerCase().endsWith('.app')
+    ? ['Resources', 'resources'] : ['resources', 'Resources'];
+  for (const folder of folders) {
+    const appRoot = path.join(installRoot, folder, 'app');
+    if (fs.existsSync(path.join(appRoot, 'package.json'))) return appRoot;
+  }
+  return null;
+}
+
+export function findCursorInstalls({ platform = process.platform, env = process.env, home = os.homedir() } = {}) {
   const seen = new Set();
   const found = [];
-  for (const root of candidateRoots()) {
-    const appRoot = path.join(root, 'resources', 'app');
-    if (!fs.existsSync(path.join(appRoot, 'package.json'))) continue;
+  for (const root of candidateRoots(platform, env, home)) {
+    const appRoot = cursorAppRoot(root);
+    if (!appRoot) continue;
     const key = path.resolve(appRoot).toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);

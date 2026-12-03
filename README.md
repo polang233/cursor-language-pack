@@ -43,7 +43,7 @@ npx @polang233/cursor-language-pack@latest --dir="安装目录"
 | `status` | 查看状态 |
 | `restore` | 只恢复程序文件 |
 
-日语系统自动选择 `ja`，TW/HK/MO 或 zh-Hant 选择 `zh-tw`，其他选择 `zh-cn`。可用 `--locale` 手动指定语言。`--dir` 指向含 `resources/app` 的安装目录，macOS 为 `Cursor.app/Contents`。
+日语系统自动选择 `ja`，TW/HK/MO 或 zh-Hant 选择 `zh-tw`，其他选择 `zh-cn`。可用 `--locale` 手动指定语言。`--dir` 指向应用安装目录，macOS 可直接指定 `Grok Build.app` 或 `Cursor.app`。
 
 安装后重新打开 Cursor；应用更新后重跑安装命令。扩展和显示语言可在应用内切换，`restore` 不会卸载扩展或重置显示语言。
 
@@ -63,7 +63,7 @@ node bin/cli.mjs preview --locale=zh-tw
 
 扩展 id 保持 `polang233.cursor-language-pack`。也可用设置 `cursorLanguagePack.language` 选择 `auto`、`zh-cn`、`zh-tw`、`ja` 或 `en`，切换后重启。仅安装扩展时，部分写死在程序里的英文需要命令行安装才能翻译。
 
-当前译文对应 Cursor **3.30.14**。新增或未覆盖的文案会显示英文。Cursor 和 MCP 等名称保留英文。
+当前译文适配 Grok Build（原 Cursor）**3.32.24 和 3.32.25** 的编辑器和工作台。新版 Agents Window 使用客户端自带的语言资源。
 
 ## 开发与许可
 

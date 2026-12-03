@@ -1,0 +1,169 @@
+{
+  "version": "1.0.0",
+  "contents": {
+    "vs/glass/browser/components/agent-metadata-tooltip/agent-metadata-tooltip-environment": {
+      "glass.agentMetadataTooltip.moreFolders": "他 {0} 件"
+    },
+    "vs/glass/browser/components/editor-panel/library/library-empty-body": {
+      "glass.project.library.tabEmptyBody": "プロジェクトに関連するファイルがここに表示されます"
+    },
+    "vs/glass/browser/components/editor-panel/pr-index-page/use-pr-index-context-menu.react": {
+      "glass.prIndex.contextMenu": "プルリクエストの操作",
+      "glass.prIndex.copyUrl": "URL をコピー"
+    },
+    "vs/glass/browser/components/editor-panel/project-brain/project-brain-preferences.react": {
+      "glass.project.brain.preferences": "設定"
+    },
+    "vs/glass/browser/components/editor-panel/project-brain/project-brain-view.react": {
+      "glass.project.brain.tracker": "トラッカー",
+      "glass.project.brain.discussion": "ディスカッションスレッド",
+      "glass.project.brain.localFiles": "ローカルファイルとパス",
+      "glass.project.brain.other": "その他"
+    },
+    "vs/glass/browser/components/editor-panel/project-document/project-notes-filter-chips.react": {
+      "glass.project.notes.ownerScope": "表示するタスク",
+      "glass.project.notes.ownerScope.all": "すべてのタスク",
+      "glass.project.notes.ownerScope.mine": "自分のタスク"
+    },
+    "vs/glass/browser/components/editor-panel/project-document/project-notes-filter-empty-state.react": {
+      "glass.project.notes.myTasks.emptyBody": "担当のタスクがここに表示されます",
+      "glass.project.notes.myTasks.showAll": "すべてのタスクを表示",
+      "glass.project.notes.myTasks.emptyTitle": "担当タスクはありません"
+    },
+    "vs/glass/browser/components/editor-panel/project-document/project-notes-header.react": {
+      "glass.project.notes.switchToBoard": "ボード表示に切り替え",
+      "glass.project.notes.switchToList": "リスト表示に切り替え"
+    },
+    "vs/glass/browser/components/editor-panel/project-document/use-project-notes-view-mode.react": {
+      "glass.project.document.view.brain": "Brain"
+    },
+    "vs/glass/browser/components/ftux-wizard/ftux-wizard-connect-step.react": {
+      "glass.ftuxWizard.connect.title": "ツールを接続",
+      "glass.ftuxWizard.connect.continue": "続行"
+    },
+    "vs/glass/browser/components/ftux-wizard/ftux-wizard-plugin-card.react": {
+      "glass.ftuxWizard.connect.signInInBrowser": "ブラウザでサインイン",
+      "glass.ftuxWizard.connect.addPlugin": "{0} を追加",
+      "glass.ftuxWizard.connect.add": "追加",
+      "glass.ftuxWizard.connect.adding": "追加中",
+      "glass.ftuxWizard.connect.connected": "接続済み",
+      "glass.ftuxWizard.connect.retryPlugin": "{0} を再試行",
+      "glass.ftuxWizard.connect.retry": "再試行"
+    },
+    "vs/glass/browser/components/ftux-wizard/ftux-wizard-purpose-step.react": {
+      "glass.ftuxWizard.purpose.option.tasks.description.short": "アプリを横断して調査・計画し、作業を進めます。"
+    },
+    "vs/glass/browser/components/ftux-wizard/ftux-wizard-step-footer.react": {
+      "glass.ftuxWizard.firstAction.skip": "スキップ"
+    },
+    "vs/glass/browser/components/ftux-wizard/ftux-wizard-welcome-step.react": {
+      "glass.ftuxWizard.welcome.focus.engineering": "エンジニアリング",
+      "glass.ftuxWizard.welcome.focus.design": "デザイン",
+      "glass.ftuxWizard.welcome.focus.product": "プロダクト",
+      "glass.ftuxWizard.welcome.focus.research": "リサーチ",
+      "glass.ftuxWizard.welcome.focus.dataScience": "データサイエンス",
+      "glass.ftuxWizard.welcome.focus.schoolwork": "学業",
+      "glass.ftuxWizard.welcome.focus.marketing": "マーケティング",
+      "glass.ftuxWizard.welcome.focus.operations": "オペレーション",
+      "glass.ftuxWizard.welcome.focus.somethingElse": "その他",
+      "glass.ftuxWizard.welcome.question": "仕事の内容に最も近いものはどれですか？"
+    },
+    "vs/glass/browser/components/ftux-wizard/use-ftux-connect-step.react": {
+      "glass.ftuxWizard.connect.addFailed": "{0} を追加できませんでした。",
+      "glass.ftuxWizard.connect.connectFailed": "{0} に接続できませんでした。"
+    },
+    "vs/glass/browser/components/glass-settings/projects-credit-balance-section.react": {
+      "glass.settings.projectsCredit.expires": "{0} に期限切れ",
+      "glass.settings.projectsCredit.label": "Projects クレジット残量",
+      "glass.settings.projectsCredit.value": "残り {0} / {1}"
+    },
+    "vs/glass/browser/components/glass-sidebar/components/projects-credit-sidebar-card.react": {
+      "glass.projectsCredit.dismiss": "閉じる",
+      "glass.projectsCredit.remaining": "残り",
+      "glass.projectsCredit.remainingOfTotal": "{0} / {1}",
+      "glass.projectsCredit.remainingMeter": "Projects クレジット残量"
+    },
+    "vs/glass/browser/components/glass-sidebar/utils/projects-credit-card": {
+      "glass.projectsCredit.balanceTitle": "Projects 用クレジット",
+      "glass.projectsCredit.balanceExpires": "{0} に期限切れ",
+      "glass.projectsCredit.teamTitle": "マルチプレイヤー Projects 用クレジット {0}",
+      "glass.projectsCredit.teamDescription": "Projects は多数のエージェントを同時に実行し、時間とともに賢くなり、チームでコンテキストとタスクを共有できます。",
+      "glass.projectsCredit.teamAmount": "試用できるクレジットが {0} あります。",
+      "glass.projectsCredit.teamAction": "マルチプレイヤー Projects を試す",
+      "glass.projectsCredit.personalTitle": "Projects 用クレジット {0}",
+      "glass.projectsCredit.personalDescription": "Projects は {0} 内の AI チームメイトで、多数のタスクを同時に実行し、時間とともに賢くなります。",
+      "glass.projectsCredit.personalAmount": "開始できるクレジットが {0} あります。",
+      "glass.projectsCredit.personalAction": "はじめる"
+    },
+    "vs/glass/browser/components/project-bot/project-bot-picker.react": {
+      "glass.projectBot.color.lemon": "レモン"
+    },
+    "vs/glass/browser/components/project-context/project-context-block.react": {
+      "glass.project.context.title": "プロジェクトコンテキスト",
+      "glass.project.context.tracker": "トラッカー",
+      "glass.project.context.discussion": "ディスカッション",
+      "glass.project.context.localFiles": "ローカルファイル",
+      "glass.project.context.other": "その他",
+      "glass.project.context.sourceCount.one": "ソース 1 件",
+      "glass.project.context.sourceCount.many": "ソース {0} 件",
+      "glass.project.context.addTo": "{0} に追加",
+      "glass.project.context.add": "追加"
+    },
+    "vs/glass/browser/contributions/glassRemoteControlStartBlockContribution": {
+      "glass.remoteControl.startBlock.cliTooOld": "このコンピューターではリモートコントロールを開始できません。Cursor Agent CLI が古く、キーを安全に保持できず、新しいビルドもまだありません。新しいビルドが用意されると開始できます。",
+      "glass.remoteControl.startBlock.cliOverrideTooOld": "このコンピューターではリモートコントロールを開始できません。CURSOR_AGENT_WORKER_CLI_PATH で指定した Cursor Agent CLI が古く、キーを安全に保持できません。新しいビルドを指すか、設定を解除してください。"
+    },
+    "vs/glass/browser/hooks/use-continue-chat-in-project.react": {
+      "glass.projects.continueInProject.startWorker.title": "このコンピューターでワーカーを起動しますか？",
+      "glass.projects.continueInProject.startWorker.description": "このチャットを Project で続けるには、{0} がチャットのフォルダー向けにこのコンピューター上でバックグラウンドワーカーを起動します。チャットは同じフォルダーで引き続き動作します。",
+      "glass.projects.continueInProject.startWorker.confirm": "ワーカーを起動して続行",
+      "glass.projects.continueInProject.startWorker.cancel": "キャンセル"
+    },
+    "vs/glass/browser/services/glass-agent-migration-service": {
+      "glass.agentMigrationService.failed.githubAccessCheck": "このリポジトリの GitHub アクセスを確認できませんでした。接続を確認して再試行してください。"
+    },
+    "vs/glass/browser/services/glass-placement-grants-add-folder": {
+      "glass.allowedMachines.addFolder.cliTooOld": "{0} のワーカーを起動できませんでした。Cursor Agent CLI が古く、キーを安全に保持できません。"
+    },
+    "vs/glass/browser/utils/agent-chat-actions": {
+      "glass.agentPanel.copyMessagesProgress": "トランスクリプトをコピー中…",
+      "glass.agentPanel.copyMessagesFailed": "トランスクリプトのコピーに失敗しました: {0}"
+    },
+    "vs/glass/browser/utils/agent-menu-controller": {
+      "glass.agentMenu.addToNewProject": "新規プロジェクト"
+    },
+    "vs/glass/browser/utils/project-agent-reparent": {
+      "glass.projects.keptChatUntitled": "新規エージェント",
+      "glass.projects.localChatNotStarted": "「{0}」を Project に移動できませんでした。",
+      "glass.projects.localChatNotStartedDescription": "サイドチャット付きのまま、このコンピューターに残ります。"
+    },
+    "vs/glass/browser/utils/start-project-from-chat": {
+      "glass.projects.someSideChatKept": "1 件はこのコンピューター上の「{0}」に残ります。",
+      "glass.projects.someSideChatsKept": "{0} 件はこのコンピューター上の「{1}」に残ります。",
+      "glass.projects.sideChatKept": "このコンピューター上の「{0}」に残ります。",
+      "glass.projects.sideChatsKept": "このコンピューター上の「{0}」に残ります。"
+    },
+    "vs/platform/update/common/update": {
+      "agentsWindowSwitchToMolten.restartLabel": "{0} を再起動してベータ版エージェントウィンドウに切り替え",
+      "agentsWindowSwitchToBuiltIn.restartLabel": "{0} を再起動して組み込みエージェントウィンドウに切り替え",
+      "restartToUpdate.tooltip": "再起動して更新"
+    },
+    "vs/workbench/contrib/agents/browser/components/agentSidebarGrokBuildUnboxingReplay": {
+      "agentSidebar.replayGrokBuildUnboxing": "{0} の開封ガイドを再生"
+    },
+    "vs/workbench/contrib/agents/browser/components/AgentSidebarUpdateButton": {
+      "agentSidebarUpdateButton.restartPillText": "再起動",
+      "agentSidebarUpdateButton.restartingPillText": "再起動中",
+      "agentSidebarUpdateButton.restartingLabel": "{0} を再起動中",
+      "agentSidebarUpdateButton.restartingToMoltenTooltip": "{0} を再起動してベータ版エージェントウィンドウに切り替え中",
+      "agentSidebarUpdateButton.restartingToBuiltInTooltip": "{0} を再起動して組み込みエージェントウィンドウに切り替え中"
+    },
+    "vs/workbench/contrib/update/browser/update": {
+      "restartToSwitchToBetaAgentsWindow": "再起動してベータ版エージェントウィンドウに切り替え (1)",
+      "restartToSwitchToBuiltInAgentsWindow": "再起動して組み込みエージェントウィンドウに切り替え (1)",
+      "agentsWindowSwitchToMoltenReady": "{0} を再起動してベータ版エージェントウィンドウに切り替えてください。",
+      "agentsWindowSwitchToBuiltInReady": "{0} を再起動して組み込みエージェントウィンドウに切り替えてください。",
+      "versionIsAvailable": "バージョン {0} が利用可能です。"
+    }
+  }
+}

@@ -23,7 +23,7 @@
       "superKey.long": "Super"
     },
     "vs/code/electron-main/main": {
-      "localModeDataImportError": "Cursor のデータ取り込みに失敗",
+      "localModeDataImportError": "{0} のデータ取り込みに失敗",
       "orbitDeploymentInvalid": "{0}が起動できない",
       "orbitDeploymentUnsetDetail": "{0} には管理された展開が必要ですが、このデバイスには管理された展開がありません。 IT 管理者に連絡してください。",
       "orbitDeploymentInvalidSettingDetail": "このデバイスの管理対象展開設定は無効です。 IT 管理者に連絡してください。"
@@ -232,23 +232,23 @@
       "glass.allowedMachines.updateFailed": "許可するマシンを更新できませんでした。もう一度お試しください。"
     },
     "vs/glass/browser/components/agent-panel/apps-growth/deploy-intent-pill.react": {
-      "glass.agentPanel.deployIntentTray.title": "Cursor で共有できるアプリを作成",
+      "glass.agentPanel.deployIntentTray.title": "{0} で共有できるアプリを作成",
       "glass.agentPanel.deployIntentPill.dismiss": "閉じる",
-      "glass.agentPanel.deployIntentPill.label": "Cursor でデプロイ",
-      "glass.agentPanel.deployIntentTray.body": "プロンプトでアプリの作成を依頼すると、Cursor が Web アプリを作成・デプロイし、共有リンクを返します。",
+      "glass.agentPanel.deployIntentPill.label": "{0} でデプロイ",
+      "glass.agentPanel.deployIntentTray.body": "プロンプトでアプリの作成を依頼すると、{0} が Web アプリを作成・デプロイし、共有リンクを返します。",
       "glass.agentPanel.deployIntentTray.dismiss": "閉じる",
       "glass.agentPanel.deployIntentTray.deploy": "アプリを作成"
     },
     "vs/glass/browser/components/agent-panel/apps-growth/local-deploy-tray.react": {
       "glass.localDeployTray.title": "共有できるアプリをデプロイ",
-      "glass.localDeployTray.body": "作業内容を Web アプリとして公開できます。公開処理はクラウドで行うため、このチャットと作業内容もクラウドへ移動します。",
+      "glass.localDeployTray.body": "{0} は作業内容をライブで共有できる Web アプリとして公開できます。公開処理はクラウドで行い、このチャットと作業内容もクラウドへ移動します。",
       "glass.localDeployTray.dismiss": "閉じる",
       "glass.localDeployTray.deploying": "デプロイ中…",
       "glass.localDeployTray.deploy": "アプリをデプロイ"
     },
     "vs/glass/browser/components/agent-panel/apps-growth/presend-deploy-tray.react": {
       "glass.presendDeployTray.title": "共有できるアプリを作成",
-      "glass.presendDeployTray.body": "Cursor でアプリを作成・デプロイし、リンクで共有できます。プロンプトでアプリの作成を明確に依頼してください。",
+      "glass.presendDeployTray.body": "{0} でアプリを作成・デプロイし、リンクで共有できます。プロンプトで {0} にアプリの作成を明確に依頼してください。",
       "glass.presendDeployTray.dismiss": "閉じる",
       "glass.presendDeployTray.deploy": "アプリを作成"
     },
@@ -453,7 +453,7 @@
     },
     "vs/glass/browser/components/agent-panel/deploy-prototype-nudge/deploy-prototype-nudge-tray.react": {
       "glass.deployPrototypeNudge.title": "作業内容をデプロイ",
-      "glass.deployPrototypeNudge.body": "プロトタイプを Web アプリとして共有できます。Cursor にデプロイを依頼するか、「アプリをデプロイ」をクリックしてください。",
+      "glass.deployPrototypeNudge.body": "{0} はプロトタイプを共有可能なライブ Web アプリにできます。{0} にデプロイを依頼するか、「アプリをデプロイ」をクリックしてください。",
       "glass.deployPrototypeNudge.dismiss": "閉じる",
       "glass.deployPrototypeNudge.deploy": "アプリをデプロイ"
     },
@@ -936,7 +936,7 @@
       "glassFollowupSubmitWithoutClearingPromptFailed": "追加メッセージを送信できませんでした。"
     },
     "vs/glass/browser/hooks/use-connect-vercel-pill.react": {
-      "glass.deployWithCursorPill.label": "Cursor でデプロイ"
+      "glass.deployWithCursorPill.label": "{0} でデプロイ"
     },
     "vs/glass/browser/hooks/use-continue-chat-in-project.react": {
       "glass.projects.continueInProject.bringingIn": "{0} を取り込み中…"
@@ -1067,7 +1067,7 @@
     },
     "vs/glass/browser/services/file-tree/glass-reveal-file-in-os": {
       "glass.binaryFileNotSupported": "バイナリファイルはサポートされていません",
-      "glass.pdfTooLargeToPreview": "PDF が大きすぎて Cursor でプレビューできません (25 MB 制限)",
+      "glass.pdfTooLargeToPreview": "PDF が大きすぎて {0} でプレビューできません (25 MB 制限)",
       "glassRevealInWindows": "エクスプローラーで表示する",
       "glassRevealInMac": "Finder で表示します",
       "glassOpenContainer": "含まれているフォルダーを開く"
@@ -1084,7 +1084,7 @@
     "vs/glass/browser/services/glass-agent-migration-service": {
       "glass.agentMigrationService.failed.cloudDataUnavailable": "一部のクラウド エージェント データが利用できないため、このエージェントを移動できませんでした。ウィンドウを再読み込みして、もう一度試してください。",
       "glass.agentMigrationService.failed.missingBlob": "このコンピューターにチャット履歴の一部がないため、移動できません。このまま使うか、新しいエージェントを作成して別の場所で続行してください。",
-      "glass.agentMigrationService.failed.serverUnavailable": "Cursor のサーバーが一時的に利用できなくなりました ({0})。しばらくしてからもう一度試してください。",
+      "glass.agentMigrationService.failed.serverUnavailable": "{0} のサーバーが一時的に利用できなくなりました ({1})。しばらくしてからもう一度試してください。",
       "glass.agentMigrationService.failed.requestFailed": "リクエストは失敗しました ({0})",
       "glass.migration.midTurn.defaultTarget": "新しい場所",
       "glass.migration.midTurn.title": "エージェントが動作中に移動しますか?",
@@ -1104,7 +1104,7 @@
       "glass.migration.uncommitted.exclude": "変更を含めない",
       "glass.migration.uncommitted.cancel": "キャンセル",
       "glass.migration.gitTransferFailure.title": "ローカルの Git 状態を含めずに移動しますか？",
-      "glass.migration.gitTransferFailure.description": "ローカルの Git 状態を転送できませんでした{0}。\n\n{1}\n\nローカルのブランチ、コミット、未コミットの変更はこのコンピューターに残り、クラウドエージェントから利用できない場合があります。",
+      "glass.migration.gitTransferFailure.description": "{0} はローカルの Git 状態を転送できませんでした{1}。\n\n{2}\n\nローカルのブランチ、コミット、未コミットの変更はこのコンピューターに残り、クラウドエージェントから利用できない場合があります。",
       "glass.migration.gitTransferFailure.continue": "そのまま続行",
       "glass.migration.gitTransferFailure.cancel": "キャンセル",
       "glass.migration.worktreeToLocal.uncommitted.title": "ローカルの変更があります",
@@ -1292,23 +1292,23 @@
       "airlock.sandboxConfig.startCommand": "{0} の start_command は、文字列として記述された 1 つのコマンドである必要があります。"
     },
     "vs/platform/airlock/electron-main/airlockMainService": {
-      "airlock.prepareThrew": "Cursor はAirlockを準備できませんでした: {0}",
-      "airlock.containerChanged": "コンテナーの準備中に、組織のポリシーで指定された Airlock コンテナーが変わりました。",
+      "airlock.prepareThrew": "{1} はAirlockを準備できませんでした: {0}",
+      "airlock.containerChanged": "{0} が準備している間に、組織のポリシーで指定された Airlock コンテナーが変わりました。",
       "airlock.engineUnavailable": "{0} は利用できません: {1}",
-      "airlock.repo.startThrew": "Cursor はリポジトリの Airlock コンテナーを開始できませんでした: {0}",
+      "airlock.repo.startThrew": "{1} はリポジトリの Airlock コンテナーを開始できませんでした: {0}",
       "airlock.repo.noStartCommand": "{0} のサンドボックス設定に start_command がありません（{1}）。Airlock コンテナーを手動で起動してください。",
       "airlock.repo.starting": "{0} の Airlock コンテナーを開始しています…",
       "airlock.repo.startFailed": "{0} の開始コマンドが失敗しました: {1}",
       "airlock.repo.startTimeout": "{0} の開始コマンドは終了しましたが、コンテナー {1} は {2} 秒後に実行されていませんでした。",
-      "airlock.repo.settingsChanged": "Cursor がコンテナーの準備をしている間に、組織の Airlock 設定が変更されました。",
+      "airlock.repo.settingsChanged": "{0} がコンテナーの準備をしている間に、組織の Airlock 設定が変更されました。",
       "airlock.wrapperNotExe": "Dev Containers は管理者指定のエンジンラッパー {0} を実行できません。Windows では docker、podman、または .exe を指定してください。",
       "airlock.dockerPathConflict": "{1} の {0} が、Airlock と異なるコンテナーエンジンを指定しています。この設定を削除して再接続してください。",
-      "airlock.devContainersSetup": "Airlock を開くための Dev Containers の準備に失敗しました: {0}"
+      "airlock.devContainersSetup": "{1} は Airlock を開くための Dev Containers の準備に失敗しました: {0}"
     },
     "vs/platform/airlock/node/airlockDevContainers": {
-      "airlock.nameConfigInvalid": "Dev Containers のコンテナー設定が JSON オブジェクトではありません。{0} を修正または削除して、もう一度お試しください。",
-      "airlock.nameConfigRemoteEnvInvalid": "Dev Containers のコンテナー設定で remoteEnv が JSON オブジェクトではありません。{0} を修正または削除して、もう一度お試しください。",
-      "airlock.settingsInvalid": "{0} が正しい JSON ではないため、Dev Containers のコンテナーエンジンを設定できません。修正して再試行してください。"
+      "airlock.nameConfigInvalid": "{1} は Dev Containers のコンテナー設定が JSON オブジェクトではないため、Airlock を開けません。{0} を修正または削除して、もう一度お試しください。",
+      "airlock.nameConfigRemoteEnvInvalid": "{1} は Dev Containers のコンテナー設定で remoteEnv が JSON オブジェクトではないため、Airlock を開けません。{0} を修正または削除して、もう一度お試しください。",
+      "airlock.settingsInvalid": "{1} は {0} が正しい JSON ではないため、Dev Containers のコンテナーエンジンを設定できません。修正して再試行してください。"
     },
     "vs/platform/airlock/node/airlockEngine": {
       "airlock.engineNotFound": "{0} が PATH 上にありません。",
@@ -1317,7 +1317,7 @@
       "airlock.exitCode": "終了コード {0}"
     },
     "vs/platform/airlock/node/airlockHooks": {
-      "airlock.hook.failedToStart": "Cursor は {1} で {0} フックを実行できませんでした: {2}",
+      "airlock.hook.failedToStart": "{3} は {1} で {0} フックを実行できませんでした: {2}",
       "airlock.hook.timedOut": "{0} フックは {1} 秒以内に終了しませんでした。",
       "airlock.hook.failed": "{0} フックが失敗しました: {1}",
       "airlock.hook.signal": "{0} フックは {1} によって停止されました。",
@@ -1341,8 +1341,8 @@
       "airlock.engineUnavailable": "{0} は利用できません: {1}",
       "airlock.engineFailed": "'{0} {1}' が失敗しました: {2}",
       "airlock.progress.serverCheck": "Cursor サーバーを確認しています…",
-      "airlock.serverCheckFailed": "コンテナー {0} 内のサーバーを確認できませんでした: {1}",
-      "airlock.serverMissing": "コンテナー {0} に、このバージョンの Cursor に必要なサーバーがありません（コミット {1}、{2}）。コンテナーユーザーの ~/{3}/bin/{1}/ に配置するよう、IT 管理者に依頼してください。"
+      "airlock.serverCheckFailed": "{2} はコンテナー {0} 内のサーバーを確認できませんでした: {1}",
+      "airlock.serverMissing": "コンテナー {0} に、このバージョンの {4} に必要なサーバーがありません（コミット {1}、{2}）。コンテナーユーザーの ~/{3}/bin/{1}/ に配置するよう、IT 管理者に依頼してください。"
     },
     "vs/platform/browserView/electron-sandbox/externalSchemeConfirmation": {
       "browserView.openExternalLinkOpen": "開く(&&O)",
@@ -1408,7 +1408,7 @@
       "mcpProcessLog": "MCP プロセス"
     },
     "vs/platform/native/electron-main/nativeHostMainService": {
-      "cantRemoveVSCodeFromPath": "パス上で `code` を `Cursor` に置き換えることはできません。"
+      "cantRemoveVSCodeFromPath": "パス上で `code` を `{0}` に置き換えることはできません。"
     },
     "vs/platform/process/electron-main/processMainService": {
       "workspaceProcessExplorer": "ワークスペース プロセス エクスプローラー",
@@ -1441,8 +1441,8 @@
     },
     "vs/platform/storage/electron-main/storageMainService": {
       "storageError.title": "ストレージエラー",
-      "storageError.message": "Cursor はローカル ストレージを開けませんでした。再読み込みするか、サポートにお問い合わせください。",
-      "storageError.detail": "Cursor がまだ終了処理中の可能性があります。少し待ってから再起動してください。\n\n保存ファイルの破損・移動や、アクセス許可の問題でも発生します。\n\n保存先: {0}",
+      "storageError.message": "{0} はローカル ストレージを開けませんでした。再読み込みするか、サポートにお問い合わせください。",
+      "storageError.detail": "{1} がまだ終了処理中の可能性があります。少し待ってから再起動してください。\n\n保存ファイルの破損・移動や、アクセス許可の問題でも発生します。\n\n保存先: {0}",
       "storageError.restart": "再起動",
       "storageError.quit": "終了"
     },
@@ -1521,7 +1521,7 @@
     },
     "vs/workbench/api/browser/mainThreadCursor": {
       "extensionHostTimeoutTitle": "ワークスペースが切断されました",
-      "extensionHostTimeoutDetail": "Cursor は、ツールの実行を開始中にワークスペースへの接続を失いました。ウィンドウを再読み込みして、もう一度試してください。",
+      "extensionHostTimeoutDetail": "{0} は、ツールの実行を開始中にワークスペースへの接続を失いました。ウィンドウを再読み込みして、もう一度試してください。",
       "sessionInitFailedTitle": "エージェントセッションの初期化に失敗",
       "sessionInitFailedDetail": "エージェント実行セッションの初期化に失敗しました。続行するにはウィンドウを再読み込みしてください。",
       "sessionNotFoundTitle": "エージェントセッションが見つかりません",
@@ -1537,7 +1537,7 @@
       "text": "項目に表示するテキストです。`$(<name>)` の形式でアイコンを挿入できます。例: 'Hello $(globe)!'"
     },
     "vs/workbench/api/browser/viewsExtensionPoint": {
-      "views.container.secondarySidebar.unsupported": "Cursor のセカンダリサイドバーはエージェント画面専用のため、拡張機能のビューコンテナーは配置できません。代わりに 'activitybar' または 'panel' を指定してください。",
+      "views.container.secondarySidebar.unsupported": "{0} のセカンダリサイドバーにはビューコンテナーを配置できません。{0} のエージェント UI 用に予約されています。代わりに 'activitybar' または 'panel' を指定してください。",
       "view container id": "ID",
       "view id": "ID"
     },
@@ -1603,7 +1603,7 @@
       "miToggleZenMode": "Zen モード",
       "maximizeChatSize": "チャットを最大化",
       "toggleInlineDiffs": "インライン差分の切り替え",
-      "openAgentLayoutQuickMenu": "Cursor の設定を開く",
+      "openAgentLayoutQuickMenu": "{0} を開く",
       "openLayoutSwitcher": "レイアウトの切り替え",
       "toggleZenMode": "Zen モードを切り替え"
     },
@@ -1661,7 +1661,7 @@
       "miBreadcrumbs": "階層リンク(&&B)"
     },
     "vs/workbench/browser/parts/editor/cloneRepoFromEmptyScreen": {
-      "emptyScreen.cloneRepo.gitUnavailable": "リポジトリのクローンには Git が必要です。Git をインストールするか、組み込みの Git 拡張機能を有効にして、Cursor を再起動してください。",
+      "emptyScreen.cloneRepo.gitUnavailable": "リポジトリのクローンには Git が必要です。Git をインストールするか、組み込みの Git 拡張機能を有効にして、{0} を再起動してください。",
       "emptyScreen.cloneRepo.downloadGit": "Git のダウンロード"
     },
     "vs/workbench/browser/parts/editor/editor.contribution": {
@@ -1745,8 +1745,8 @@
       "moreActionsTitlebarMaximized": "その他の操作",
       "togglePrimarySidebar": "プライマリ サイド バーを切り替える",
       "toggleAgents": "エージェントの切り替え",
-      "titlebarOpenCursorSettings": "Cursor の設定を開く",
-      "cursorSettings": "Cursor の設定",
+      "titlebarOpenCursorSettings": "{0} を開く",
+      "cursorSettings": "{0}",
       "goBack": "前に戻る",
       "goForward": "次に進む"
     },
@@ -1755,8 +1755,8 @@
       "shutdownChatStreamingDetail": "今すぐ停止すると、現在のタスクがキャンセルされます。",
       "shutdownChatStreamingTitlePlural": "エージェント {0} 件が作業中です",
       "shutdownChatStreamingDetailPlural": "今すぐ停止すると、現在のタスクがキャンセルされます。",
-      "shutdownChatStreamingAutoContinueDetail": "再度開くと、このエージェントを再開します。",
-      "shutdownChatStreamingAutoContinueDetailPlural": "再度開くと、これらのエージェントを再開します。",
+      "shutdownChatStreamingAutoContinueDetail": "再度開くと、{0} はこのエージェントを再開します。",
+      "shutdownChatStreamingAutoContinueDetailPlural": "再度開くと、{0} はこれらのエージェントを再開します。",
       "shutdownChatStreamingAutoContinueToggle": "エージェントを自動的に再開する",
       "shutdownChatStreamingAutoContinueTogglePlural": "エージェントを自動的に再開する",
       "shutdownClose": "閉じる",
@@ -1852,8 +1852,8 @@
       "agentSidebarUpdateButton.restartOnlyTooltip": "更新を適用できます。クリックして再起動",
       "agentSidebarUpdateButton.restartOnlyTooltipWithVersion": "{0} へ更新できます。クリックして再起動",
       "agentSidebarUpdateButton.tooltipWithVersion": "終了時に {0} へ更新します。クリックして今すぐ再起動",
-      "agentSidebarUpdateButton.installingTooltip": "更新をインストール中です。Cursor は自動で終了・再起動します。",
-      "agentSidebarUpdateButton.label": "更新を適用するには Cursor を再起動",
+      "agentSidebarUpdateButton.installingTooltip": "更新をインストール中です。{0} は自動で終了・再起動します。",
+      "agentSidebarUpdateButton.label": "更新を適用するには {0} を再起動",
       "agentSidebarUpdateButton.installingLabel": "更新をインストール中",
       "agentSidebarUpdateButton.installingPillText": "インストールしています",
       "agentSidebarUpdateButton.pillText": "更新"
@@ -1887,8 +1887,8 @@
     "vs/workbench/contrib/airlock/electron-sandbox/airlockAttach": {
       "airlockCanStartRepo": "このウィンドウがリポジトリの Airlock コンテナーを開始できるかどうか",
       "airlockCanConnect": "このウィンドウで Airlock を開けるかどうか",
-      "airlock.devContainersMissing": "Airlock を開くための Dev Containers 拡張機能が未インストール、または無効です。",
-      "airlock.repo.untrusted": "Airlock の起動コマンドを実行する前に、このフォルダーを信頼してください。",
+      "airlock.devContainersMissing": "{0} は Dev Containers 拡張機能で Airlock を開きますが、未インストールまたは無効です。",
+      "airlock.repo.untrusted": "{1} が {0} で Airlock 起動コマンドを実行する前に、そのフォルダーを信頼してください。フォルダーを開いて信頼するか、「ワークスペースの信頼を管理」に追加してください。",
       "airlock.repo.startingTitle": "Airlock コンテナーを起動中",
       "airlock.repo.started": "Airlock コンテナー {0} が実行中です",
       "airlock.connectAction": "Airlock に接続",
@@ -2041,7 +2041,7 @@
       "chimes.unsafePath.unc": "セキュリティ上の理由から、カスタム チャイム サウンド パスをネットワーク (UNC) パスにすることはできません。ローカル ファイル パスを使用してください。",
       "chimes.unsafePath.url": "カスタム チャイム サウンド パスを URL にすることはできません。ローカル ファイル パスを使用してください。",
       "chimes.untrustedWorkspace": "カスタム チャイム音はワークスペース設定で構成されていますが、ワークスペースは信頼されていません。カスタムサウンドは無視されます。",
-      "chimes.source": "Cursor の通知音"
+      "chimes.source": "{0} の通知音"
     },
     "vs/workbench/contrib/composer/browser/cmdKRedirectToChatAction": {
       "cmdKRedirectToChat.toast": "{0}+K は、{0}+L と同様に、選択内容をエージェントに追加します。インライン編集とターミナル {0}+K は廃止されました。",
@@ -2054,8 +2054,8 @@
       "composer.promptEditInput.ariaLabel": "メッセージを編集する"
     },
     "vs/workbench/contrib/composer/browser/composer.contribution": {
-      "cursor ai": "Cursor AI",
-      "composerEditor": "Cursor AI"
+      "cursor ai": "{0} AI",
+      "composerEditor": "{0} AI"
     },
     "vs/workbench/contrib/composer/browser/composerAccessibilityAnnouncer.contribution": {
       "composerAccessibility.error": "エージェントエラー: {0}",
@@ -2128,7 +2128,7 @@
       "composerTranscript.openFileFailed": "{0}を開けません"
     },
     "vs/workbench/contrib/composer/browser/transcript/transcriptLinkAddToChat": {
-      "glass.addToChat.ignoredFile": "Cursorは{0}を無視するためチャットに追加できません。"
+      "glass.addToChat.ignoredFile": "{0} は {1} を無視するためチャットに追加できません。"
     },
     "vs/workbench/contrib/composer/browser/utils/agentTurnOutcome": {
       "agentTurnOutcome.unknownError": "エージェントでエラーが発生しました。"
@@ -2150,7 +2150,7 @@
     },
     "vs/workbench/contrib/composer/electron-sandbox/webviewBrowserManager": {
       "passkeyRequestStalled": "このページはパスキーまたはセキュリティキーを待っています。ハードウェア セキュリティ キーを使用している場合は、それを挿入してタップして続行します。",
-      "passkeyHybridUnsupported": "このサインインには、QR コード経由で携帯電話またはタブレットからのパスキーが必要ですが、Cursor ブラウザーでは表示できません。続行するには、通常のブラウザーでこのページを開いてください。",
+      "passkeyHybridUnsupported": "このサインインには、QR コード経由で携帯電話またはタブレットからのパスキーが必要ですが、{0} ブラウザーでは表示できません。続行するには、通常のブラウザーでこのページを開いてください。",
       "browserContextMenu.openLinkExternalBrowser": "ブラウザーでリンクを開く",
       "browserContextMenu.openLinkNewTab": "リンクを新しいタブで開く",
       "browserContextMenu.openLinkBackgroundTab": "バックグラウンドタブでリンクを開く",
@@ -2184,21 +2184,21 @@
       "showProfilingStatus": "パフォーマンス計測の状態を表示"
     },
     "vs/workbench/contrib/cpuMonitor/electron-sandbox/cpuMonitor.contribution": {
-      "cpuMonitorEnabled": "Cursor が持続的な高い CPU 使用率を監視し、診断プロセスのスナップショットのキャプチャを提案するかどうかを制御します。 Anysphere 内部ユーザーに対してのみアクティブになります。",
+      "cpuMonitorEnabled": "{0} が持続的な高い CPU 使用率を監視し、診断プロセスのスナップショットのキャプチャを提案するかどうかを制御します。 Anysphere 内部ユーザーに対してのみアクティブになります。",
       "developer.captureAndUploadProcessSnapshot.label": "プロセス情報を取得してアップロード"
     },
     "vs/workbench/contrib/cursorAiCpp/electron-sandbox/cppAccessibility": {
       "cursorTab.line": "{0} 行目",
       "cursorTab.lines": "{0}～{1} 行目",
-      "cursorTab.announceInsertion": "Cursor Tab: {0}",
-      "cursorTab.announceEdit": "{0} の Cursor Tab 候補",
-      "cursorTab.viewIntro": "{0} の Cursor Tab 候補。",
+      "cursorTab.announceInsertion": "{0}: {1}",
+      "cursorTab.announceEdit": "{1} の {0} 候補",
+      "cursorTab.viewIntro": "{1} の {0} 候補。",
       "cursorTab.viewCurrent": "現在:",
       "cursorTab.viewSuggested": "提案:",
       "cursorTab.viewAccept": "候補を採用するには {0} を押します。Escape でエディターに戻り、Tab で採用、Escape で閉じることもできます。",
       "cursorTab.viewAcceptNoKeybinding": "Escape でエディターに戻ります。Tab で候補を採用、Escape で閉じます。",
       "cursorTab.announceWithHint": "{0}、アクセシブルなビューでこれを検査してください ({1})",
-      "cursorTab.acceptFromAccessibleView": "Cursor Tab の候補を採用"
+      "cursorTab.acceptFromAccessibleView": "{0} の候補を採用"
     },
     "vs/workbench/contrib/cursorAiFeedback/browser/aiFeedbackActions": {
       "miReportIssue": "問題を報告(&&I)",
@@ -2213,17 +2213,17 @@
     },
     "vs/workbench/contrib/cursorBlame/browser/cursorBlame.contribution": {
       "cursorBlame.openFileBlameTitle": "ファイルの変更履歴を表示",
-      "cursorBlame.category": "Cursor Blame",
+      "cursorBlame.category": "{0} Blame",
       "cursorBlame.openCommitTitle": "コミットを表示",
       "cursorBlame.pasteCommitHash": "コミットハッシュを貼り付けます",
       "cursorBlame.viewCommitTitle": "コミットを表示",
       "cursorBlame.noGit": "git リポジトリが見つかりません",
       "cursorBlame.uncommittedLine": "この行はまだコミットされていません",
-      "cursorBlame.explorerContextMenu": "Cursor Blame",
-      "cursorBlameSubmenu": "Cursor Blame",
+      "cursorBlame.explorerContextMenu": "{0} Blame",
+      "cursorBlameSubmenu": "{0} Blame",
       "toggleFileBlame": "行の変更履歴を切り替え",
-      "cursorBlameConfigurationTitle": "Cursor Blame",
-      "cursor.blame.hoverDelay": "Cursor Blame のホバー表示までの待ち時間をミリ秒で指定します。未設定の場合は `#editor.hover.delay#` を使い、最短は 500ms です。"
+      "cursorBlameConfigurationTitle": "{0} Blame",
+      "cursor.blame.hoverDelay": "{0} Blame のホバー表示までの待ち時間をミリ秒で指定します。未設定の場合は `#editor.hover.delay#` を使い、最短は 500ms です。"
     },
     "vs/workbench/contrib/cursorExampleUtilityHost/electron-sandbox/exampleUtilityHostCommands": {
       "exampleUtilityHost.echo": "ユーティリティホストエコーの例",
@@ -2747,15 +2747,15 @@
       "msg.ran": "`{0}` を実行しました "
     },
     "vs/workbench/contrib/mdceditor/browser/mdceditor.contribution": {
-      "newCursorRule": "新しい Cursor ルール",
+      "newCursorRule": "新しい {0} ルール",
       "newCommandName": "コマンド名を入力してください",
       "commandNamePlaceholder": "例: my-custom-command",
       "commandNamePrompt": "新しいコマンドの名前を入力してください",
       "emptyCommandName": "コマンド名を空にすることはできません",
       "invalidCommandName": "コマンド名には小文字、数字、ハイフンのみを使用できます",
       "commandExists": "この名前のコマンドはすでに存在します",
-      "newProjectCursorCommand": "新しいプロジェクト Cursor コマンド",
-      "newUserCursorCommand": "新しいユーザー Cursor コマンド"
+      "newProjectCursorCommand": "新しいプロジェクト {0} コマンド",
+      "newUserCursorCommand": "新しいユーザー {0} コマンド"
     },
     "vs/workbench/contrib/memoryMonitor/electron-sandbox/memoryMonitor.contribution": {
       "developer.captureAndUploadRendererHeapSnapshot.label": "レンダラーのヒープを取得してアップロード"
@@ -2797,7 +2797,7 @@
       "workbench.notebook.developer.addCellOverlays": "ノートブックのセル オーバーレイの切り替え"
     },
     "vs/workbench/contrib/onboarding/electron-sandbox/onboarding.contribution": {
-      "onboarding.importFromVSCodeToast.message": "VS Code の設定と拡張機能をインポートして、Cursor ですぐに作業を始められます。",
+      "onboarding.importFromVSCodeToast.message": "VS Code の設定と拡張機能をインポートして、{0} ですぐに作業を始められます。",
       "onboarding.importFromVSCodeToast.import": "インポート"
     },
     "vs/workbench/contrib/outline/browser/outline.view.contribution": {
@@ -2897,7 +2897,7 @@
     },
     "vs/workbench/contrib/remote/electron-sandbox/remote.cursor.contribution": {
       "wslMntWorkspaceWarning.message": "/mnt の下で WSL ワークスペースを開くことは推奨されません",
-      "wslMntWorkspaceWarning.detail": "開いたフォルダーは、マウントされた Windows ファイルシステムである「{0}」に解決されます。これは、Linux ファイル システムよりも大幅に遅くなる可能性があり、一部の機能が正しく動作しない可能性があります。\n\n最良の結果を得るには、プロジェクトを WSL ホーム ディレクトリ (例: ~/projects) に移動するか、Cursor で Windows ディレクトリを直接開きます。",
+      "wslMntWorkspaceWarning.detail": "開いたフォルダーは、マウントされた Windows ファイルシステムである「{0}」に解決されます。これは、Linux ファイル システムよりも大幅に遅くなる可能性があり、一部の機能が正しく動作しない可能性があります。\n\n最良の結果を得るには、プロジェクトを WSL ホーム ディレクトリ (例: ~/projects) に移動するか、{1} で Windows ディレクトリを直接開きます。",
       "wslMntWorkspaceWarning.checkbox": "この警告を今後表示しないでください",
       "wslMntWorkspaceWarning.ok": "OK(&&O)",
       "windowsWslPathWarning.message": "WSL拡張機能なしでWSLフォルダーを開くことは推奨されません",
@@ -2906,7 +2906,7 @@
       "windowsWslPathWarning.install": "WSL 拡張機能をインストール(&&I)",
       "windowsWslPathWarning.ok": "OK(&&O)",
       "windowsWslPathWarning.extensionInstalled.message": "WSL拡張機能を使用せずにWSLフォルダーを開くことは推奨されません",
-      "windowsWslPathWarning.extensionInstalled.detail": "開いたフォルダー（'{0}'）は WSL のファイルシステムにあります。Windows から直接開くと、動作が遅くなったり、一部の機能が正常に動かない場合があります。\n\nWSL 拡張機能はインストール済みです。'WSL: Connect to WSL' コマンドを使うか、WSL のターミナルで 'cursor .' を実行して開いてください。"
+      "windowsWslPathWarning.extensionInstalled.detail": "開いたフォルダー（'{0}'）は WSL のファイルシステムにあります。Windows から直接開くと、動作が遅くなったり、一部の機能が正常に動かない場合があります。\n\nWSL 拡張機能はインストール済みです。'WSL: Connect to WSL' コマンドを使うか、WSL のターミナルで '{1} .' を実行して開いてください。"
     },
     "vs/workbench/contrib/remoteTunnel/electron-sandbox/remoteTunnel.contribution": {
       "remoteTunnel.actions.turnOn": "リモート トンネル アクセスを有効にします...",
@@ -2985,7 +2985,7 @@
     },
     "vs/workbench/contrib/scm/browser/scmHistoryViewPane": {
       "historyItemChangesEditorTitle": "すべての変更 ({0} ↔ {1})",
-      "openInCursorBlame": "Cursor Blame で開く",
+      "openInCursorBlame": "{0} Blame で開く",
       "emailLinkTitle": "メール",
       "fileChanged": "{0} 個のファイルが変更済み",
       "filesChanged": "{0} 個のファイルが変更済み",
@@ -3054,7 +3054,7 @@
       "filterSortOrder.default": "履歴エントリは、使用されるフィルター値に基づいて関連性によって並び替えられます。関連性の高いエントリが最初に表示されます。",
       "filterSortOrder.recency": "履歴エントリは、新しい順に並べ替えられます。最近開いたエントリが最初に表示されます。",
       "filterSortOrder": "フィルター処理時に、 Quick Open におけるエディター履歴の並べ替え順序を制御します。",
-      "search.quickOpen.useVscodeSearch": "有効にすると、Cursor の修正バージョンではなく、既定の VSCode クイック オープン検索アルゴリズムが使用されます。",
+      "search.quickOpen.useVscodeSearch": "有効にすると、{0} の修正バージョンではなく、既定の VSCode クイック オープン検索アルゴリズムが使用されます。",
       "search.followSymlinks": "検索中にシンボリック リンクをたどるかどうかを制御します。",
       "search.smartCase": "すべて小文字のパターンの場合、大文字と小文字を区別しないで検索し、そうでない場合は大文字と小文字を区別して検索します。",
       "search.globalFindClipboard": "macOS で検索ビューが共有の検索クリップボードを読み取りまたは変更するかどうかを制御します。",
@@ -3235,7 +3235,7 @@
     },
     "vs/workbench/contrib/tracing/browser/internalBugReportService": {
       "internalBugReportFailed": "バグレポートを送信できませんでした。もう一度やり直してください。",
-      "internalBugReportSubmitted": "バグレポートが提出されました。 Cursor の改善にご協力いただきありがとうございます。"
+      "internalBugReportSubmitted": "バグレポートが提出されました。 {0} の改善にご協力いただきありがとうございます。"
     },
     "vs/workbench/contrib/tracing/browser/internalReportLagAction": {
       "sessionRecording.reportLag.thanks": "動作の遅延を報告しました。ありがとうございます。",
@@ -3263,13 +3263,13 @@
       "captureDebuggingDataUserDirectory": "ユーザーデータベース",
       "captureDebuggingDataUserDirectoryDetail": "2 GB 未満の場合は、ユーザー データ ディレクトリが含まれます。チェックすると、プライバシー モードであっても、チャットおよびプロンプト データ (添付されたコード スニペットが含まれる場合があります) がアップロードされます。",
       "captureDebuggingDataLogs": "ログ",
-      "captureDebuggingDataLogsDetail": "最近のCursorログセッションが含まれます。",
+      "captureDebuggingDataLogsDetail": "最近の{0}ログセッションが含まれます。",
       "captureDebuggingDataFeatureFlagsAndExtensions": "機能フラグと拡張機能の概要",
       "captureDebuggingDataFeatureFlagsAndExtensionsDetail": "機能ゲート、実験、動的構成、およびインストールされた拡張機能が含まれます。",
       "captureDebuggingDataProcessDiagnostics": "プロセス診断",
       "captureDebuggingDataProcessDiagnosticsDetail": "最近のプロセス メモリと CPU の履歴が含まれます。",
       "captureDebuggingDataAgentTranscripts": "エージェントの記録 (過去 7 日間)",
-      "captureDebuggingDataAgentTranscriptsDetail": "このワークスペースの最近の Cursor エージェントのトランスクリプトが含まれます。チェックすると、プライバシー モードであっても、チャットおよびプロンプト データ (添付されたコード スニペットが含まれる場合があります) がアップロードされます。",
+      "captureDebuggingDataAgentTranscriptsDetail": "このワークスペースの最近の {0} エージェントのトランスクリプトが含まれます。チェックすると、プライバシー モードであっても、チャットおよびプロンプト データ (添付されたコード スニペットが含まれる場合があります) がアップロードされます。",
       "captureDebuggingDataPickerTitle": "デバッグ情報を取得して送信",
       "captureDebuggingDataPickerPlaceholder": "収集するデバッグデータを選択します。 Enter キーを押して続行します。",
       "captureDebuggingDataNotePlaceholder": "発生した問題（任意）",
@@ -3297,7 +3297,7 @@
       "mentionChip.removeMention": "言及を削除"
     },
     "vs/workbench/contrib/ui/browser/buttons/AgentsWindowButton": {
-      "agentsWindow.hoverGraphicTitle": "新しい Cursor をご紹介",
+      "agentsWindow.hoverGraphicTitle": "新しい {0} をご紹介",
       "agentsWindow.hoverSectionParallelTitle": "複数のエージェントを並列実行",
       "agentsWindow.hoverSectionParallelBody": "ローカル、SSH 接続先、クラウドのエージェントを、リポジトリをまたいで管理",
       "agentsWindow.hoverSectionDeeperTitle": "必要なときに詳しく確認",
@@ -3445,14 +3445,14 @@
       "devRefreshTeamAdminSettings": "開発: チームの管理者設定を更新（テスト用）"
     },
     "vs/workbench/electron-sandbox/actions/installActions": {
-      "successIn": "Cursor を「code」コマンドからリンク解除することに成功しました。",
+      "successIn": "{0} を「code」コマンドからリンク解除することに成功しました。",
       "install": "「{0}」コマンドをインストールする",
       "successFrom": "シェル コマンド '{0}' が PATH から正常にアンインストールされました。",
       "shellCommand": "シェル コマンド",
       "uninstall": "PATH から「{0}」コマンドを削除"
     },
     "vs/workbench/electron-sandbox/actions/windowActions": {
-      "quitConfirmationTitle": "Cursor を終了しますか？",
+      "quitConfirmationTitle": "{0} を終了しますか？",
       "closeWindowConfirmationTitle": "このウィンドウを閉じますか?",
       "quitConfirmationMessage": "終了しますか?",
       "closeWindowConfirmationMessage": "このウィンドウを閉じてもよろしいですか?",
@@ -3617,7 +3617,7 @@
       "teammateProjectWorker.refused": "このエージェントを開始したチームメイトのみがこのエージェントを開くことができます。"
     },
     "vs/workbench/services/ai/browser/urlOpenToastService": {
-      "urlOpenToast.message": "Cursor ブラウザーで {0} を開く",
+      "urlOpenToast.message": "{1} ブラウザーで {0} を開く",
       "urlOpenToast.dontOpen": "開かない"
     },
     "vs/workbench/services/ai/common/backendUrl": {
@@ -4042,7 +4042,7 @@
       "restartExtensionHost.reason": "マルチルートワークスペースを開く"
     },
     "vs/workbench/services/worktree/browser/worktree.contribution": {
-      "runCursorWorktreeCleanupDev": "Cursor のワークツリーを整理（開発用）",
+      "runCursorWorktreeCleanupDev": "{0} のワークツリーを整理（開発用）",
       "runCursorWorktreeCleanupDev.leaseBusy": "ワークツリーのクリーンアップがスキップされました: 別のウィンドウがすでにクリーンアップ リースを保持しています。",
       "runCursorWorktreeCleanupDev.done": "ワークツリーのクリーンアップが完了しました (開発)。 {0} ワークツリーが削除され、{1} バイトが解放されました。詳細についてはログを参照してください。"
     }

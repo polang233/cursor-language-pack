@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1 — 2026-12-04
+
+- 适配 Grok Build（原 Cursor）3.32.24 和 3.32.25 工作台，补齐简繁日的 Agents、Projects 和更新菜单文案。感谢 doudouHubs 在 #8 提供的译文和适配。
+- 在 macOS 上支持新装的 Grok Build.app 和从 Cursor 升级的现有安装。
+- 增加对 anysphere-ui 工作台文件的翻译、备份和恢复。新增硬编码规则只匹配显示文案，保留内部标识符。
+
 ## 1.3.0 — 2026-11-18
 
 - 安装成功后按版本保留备份，默认保留当前版本与最近两个版本，支持 `--keep-backups=N`。

@@ -43,7 +43,7 @@ npx @polang233/cursor-language-pack@latest --dir="path/to/install"
 | `status` | Report the current state |
 | `restore` | Restore only the app files |
 
-Japanese system languages select `ja`, TW/HK/MO or zh-Hant select `zh-tw`, and other system languages select `zh-cn`. Override this with `--locale`. `--dir` selects the install directory containing `resources/app`, or `Cursor.app/Contents` on macOS.
+Japanese system languages select `ja`, TW/HK/MO or zh-Hant select `zh-tw`, and other system languages select `zh-cn`. Override this with `--locale`. Use `--dir` to select the installation directory, or select `Grok Build.app` or `Cursor.app` on macOS.
 
 Reopen Cursor after installation. Rerun the install command after an app update. Switch extensions and display language inside the app; `restore` does not uninstall the extension or reset the display language.
 
@@ -63,7 +63,7 @@ node bin/cli.mjs preview --locale=zh-tw
 
 The extension id remains `polang233.cursor-language-pack`. The setting `cursorLanguagePack.language` also accepts `auto`, `zh-cn`, `zh-tw`, `ja` and `en`; restart after changing it. Translating some text compiled into the app requires the command-line installation above.
 
-The translations target Cursor **3.30.14**. New or untranslated text stays in English. Names such as Cursor and MCP stay in English.
+The translations cover the editor and workbench in Grok Build (formerly Cursor) **3.32.24 and 3.32.25**. The new Agents Window uses the app’s own language resources.
 
 ## Development and license
 

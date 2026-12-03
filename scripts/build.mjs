@@ -48,6 +48,7 @@ const config = loadConfig();
 
 const metadataFile = p('metadata', 'cursor.json');
 const metadata = fs.existsSync(metadataFile) ? readJson(metadataFile) : null;
+const coreCompatibility = readJson(p('src', 'i18n', 'cursor-core-compat.json'));
 
 const filterEnabled = (() => {
   if (flags.filter === false || flags['no-filter']) return false;
@@ -104,6 +105,26 @@ function readContents(file) {
   const contents = data.contents ?? data;
   if (typeof contents !== 'object') fail(`Missing "contents" object in ${file}`);
   return contents;
+}
+
+function applyCoreCompatibility(contents, locale) {
+  // The published VSIX serves old Cursor and Grok Build. Optional brand
+  // arguments use fixed labels. Entries with reordered arguments use host copy.
+  for (const [moduleId, entries] of Object.entries(coreCompatibility)) {
+    const translations = contents[moduleId];
+    if (!translations) continue;
+    for (const [key, arguments_] of Object.entries(entries)) {
+      if (!Object.hasOwn(translations, key)) continue;
+      if (arguments_ === null) {
+        delete translations[key];
+        continue;
+      }
+      translations[key] = translations[key].replace(/\{(\d+)\}/g, (marker, index) => {
+        const replacement = arguments_[index];
+        return typeof replacement === 'string' ? replacement : replacement?.[locale] ?? marker;
+      });
+    }
+  }
 }
 
 /**
@@ -302,6 +323,8 @@ function buildLocale(locale, mode, outDir, { subdir }) {
     recordOwnedExt(id, contents);
     log.info(`${locale.id}: cursor translations, ${id}`);
   }
+
+  if (!metadata) applyCoreCompatibility(core, locale.id);
 
   // Filtering against the installed build.
   let repaired = 0;

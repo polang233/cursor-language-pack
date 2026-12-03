@@ -10,6 +10,7 @@ Installation: [简体中文](../README.md) / [English](README.en.md) / [日本�
 | [Contributing](CONTRIBUTING.md) | Translation rules and adding a language |
 | [Japanese wording](translation-ja.md) | Software terminology, concise labels and marker preservation |
 | [Cursor 3.27.12 audit](upgrades/cursor-3.27.12.md) | Source changes, translation scope and validation |
+| [Grok Build / Cursor 3.32.24](upgrades/cursor-3.32.24.md) | Glass menus, update menu leftover, anysphere-ui patches |
 
 The npm package is public and available through npx. The CLI contract is documented in the installation README; maintenance commands are in [npm.md](npm.md).
 

@@ -361,12 +361,15 @@ test('ambiguous exports, duplicate functions and extra resource anchors are reje
 });
 
 const actualSource = process.env.CURSOR_COMMERCE_SOURCE;
-test('read-only actual bundle: one insertion, all dictionary keys present and node --check without executing the bundle', { skip: !actualSource }, () => {
+test('read-only actual bundle: one insertion, supported dictionary keys and node --check', { skip: !actualSource }, () => {
   const source = fs.readFileSync(actualSource, 'utf8');
   const result = rewriteCommerce(source, dictionary);
   checkSingleInsertion(source, result.text);
   assert.equal(result.count, Object.keys(resources).length);
+  // Grok Build 3.32.25 dropped this label. It is still translated on older builds.
+  const legacyLabels = new Set(['Purchase Credits']);
   for (const english of Object.keys(resources)) {
+    if (legacyLabels.has(english)) continue;
     const literal = JSON.stringify(english);
     const escaped = literal.replace(/[^\x00-\x7f]/g, character => `\\u${character.charCodeAt(0).toString(16).padStart(4, '0').toUpperCase()}`);
     assert.ok(source.includes(literal) || source.toLowerCase().includes(escaped.toLowerCase()), `Dictionary key missing in actual bundle: ${english}`);

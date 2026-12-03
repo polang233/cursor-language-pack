@@ -6,21 +6,21 @@
     },
     "vs/glass/browser/components/agent-panel/apps-growth/deploy-intent-pill.react": {
       "glass.agentPanel.deployIntentPill.dismiss": "关闭",
-      "glass.agentPanel.deployIntentPill.label": "使用 Cursor 部署",
-      "glass.agentPanel.deployIntentTray.body": "在提示中让 Cursor 构建应用，它会搭建 Web 应用、部署并提供可分享的链接。",
+      "glass.agentPanel.deployIntentPill.label": "使用 {0} 部署",
+      "glass.agentPanel.deployIntentTray.body": "在提示中让 {0} 构建应用，它会搭建 Web 应用、部署并提供可分享的链接。",
       "glass.agentPanel.deployIntentTray.deploy": "构建应用",
       "glass.agentPanel.deployIntentTray.dismiss": "关闭",
-      "glass.agentPanel.deployIntentTray.title": "使用 Cursor 构建可在线访问和分享的应用"
+      "glass.agentPanel.deployIntentTray.title": "使用 {0} 构建可在线访问和分享的应用"
     },
     "vs/glass/browser/components/agent-panel/apps-growth/local-deploy-tray.react": {
-      "glass.localDeployTray.body": "Cursor 可以将你的成果发布为可在线访问和分享的 Web 应用。发布工作流在云端运行，此聊天及其全部工作内容也将移至云端。",
+      "glass.localDeployTray.body": "{0} 可以将你的成果发布为可在线访问和分享的 Web 应用。发布工作流在云端运行，此聊天及其全部工作内容也将移至云端。",
       "glass.localDeployTray.deploy": "部署应用",
       "glass.localDeployTray.deploying": "正在部署…",
       "glass.localDeployTray.dismiss": "关闭",
       "glass.localDeployTray.title": "部署可在线访问和分享的应用"
     },
     "vs/glass/browser/components/agent-panel/apps-growth/presend-deploy-tray.react": {
-      "glass.presendDeployTray.body": "Cursor 可以构建应用并部署，生成可分享的链接。只需在提示中明确要求 Cursor 构建应用。",
+      "glass.presendDeployTray.body": "{0} 可以构建应用并部署，生成可分享的链接。只需在提示中明确要求 {0} 构建应用。",
       "glass.presendDeployTray.deploy": "构建应用",
       "glass.presendDeployTray.dismiss": "关闭",
       "glass.presendDeployTray.title": "构建可在线访问和分享的应用"
@@ -37,7 +37,7 @@
       "glass.localDeployTray.uploadFailed": "无法将此项目的文件复制到云端，因此未将其移至云端。"
     },
     "vs/glass/browser/components/agent-panel/deploy-prototype-nudge/deploy-prototype-nudge-tray.react": {
-      "glass.deployPrototypeNudge.body": "Cursor 可以将原型转为可分享、可在线访问的 Web 应用。只需让 Cursor 部署应用，或点击此处的“部署应用”。",
+      "glass.deployPrototypeNudge.body": "{0} 可以将原型转为可分享、可在线访问的 Web 应用。只需让 {0} 部署应用，或点击此处的“部署应用”。",
       "glass.deployPrototypeNudge.deploy": "部署应用",
       "glass.deployPrototypeNudge.dismiss": "关闭",
       "glass.deployPrototypeNudge.title": "部署你的成果"
@@ -106,7 +106,7 @@
       "glass.buildAppFromAd.title": "构建应用"
     },
     "vs/glass/browser/hooks/use-connect-vercel-pill.react": {
-      "glass.deployWithCursorPill.label": "使用 Cursor 部署"
+      "glass.deployWithCursorPill.label": "使用 {0} 部署"
     },
     "vs/glass/browser/hooks/use-glass-agent-creation.react": {
       "glass.buildAppFromAd.prompt": "构建一个应用，实现以下功能："

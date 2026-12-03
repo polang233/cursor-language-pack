@@ -18,19 +18,19 @@
       "airlock.policy.timeout": "{0} 必須是大於 0 的秒數。"
     },
     "vs/platform/airlock/electron-main/airlockMainService": {
-      "airlock.devContainersSetup": "Cursor 無法讓 Dev Containers 準備好開啟隔離艙：{0}",
+      "airlock.devContainersSetup": "{1} 無法讓 Dev Containers 準備好開啟隔離艙：{0}",
       "airlock.dockerPathConflict": "{1} 中的 {0} 設定把 Dev Containers 指向了與隔離艙不同的容器引擎。請刪除該項，然後重新連線。",
       "airlock.wrapperNotExe": "Dev Containers 無法執行 IT 的引擎包裝指令碼 {0}。在 Windows 上，隔離艙的引擎必須是 docker、podman 或 .exe。"
     },
     "vs/platform/airlock/node/airlockDevContainers": {
-      "airlock.nameConfigInvalid": "Cursor 無法讓 Dev Containers 準備好開啟隔離艙，因為 Dev Containers 裡該容器的設定不是 JSON 物件。請修正或刪除 {0}，然後重試。",
-      "airlock.nameConfigRemoteEnvInvalid": "Cursor 無法讓 Dev Containers 準備好開啟隔離艙，因為 Dev Containers 裡該容器設定中的 remoteEnv 不是 JSON 物件。請修正或刪除 {0}，然後重試。",
-      "airlock.settingsInvalid": "Cursor 無法把 Dev Containers 指向隔離艙的容器引擎，因為 {0} 不是有效的 JSON。請修正後重試。"
+      "airlock.nameConfigInvalid": "{1} 無法讓 Dev Containers 準備好開啟隔離艙，因為 Dev Containers 裡該容器的設定不是 JSON 物件。請修正或刪除 {0}，然後重試。",
+      "airlock.nameConfigRemoteEnvInvalid": "{1} 無法讓 Dev Containers 準備好開啟隔離艙，因為 Dev Containers 裡該容器設定中的 remoteEnv 不是 JSON 物件。請修正或刪除 {0}，然後重試。",
+      "airlock.settingsInvalid": "{1} 無法把 Dev Containers 指向隔離艙的容器引擎，因為 {0} 不是有效的 JSON。請修正後重試。"
     },
     "vs/platform/airlock/node/airlockHooks": {
       "airlock.hook.exitCode": "{0} 鉤子失敗，退出碼為 {1}。",
       "airlock.hook.failed": "{0} 鉤子失敗：{1}",
-      "airlock.hook.failedToStart": "Cursor 無法執行位於 {1} 的 {0} 鉤子：{2}",
+      "airlock.hook.failedToStart": "{3} 無法執行位於 {1} 的 {0} 鉤子：{2}",
       "airlock.hook.signal": "{0} 鉤子被 {1} 終止。",
       "airlock.hook.timedOut": "{0} 鉤子未在 {1} 秒內完成。"
     },
@@ -51,8 +51,8 @@
       "airlock.progress.start": "正在啟動容器…",
       "airlock.progress.wait": "正在等待容器啟動…",
       "airlock.progress.waitForEngine": "正在等待 {0}…",
-      "airlock.serverCheckFailed": "Cursor 無法檢查容器 {0} 中的伺服器：{1}",
-      "airlock.serverMissing": "容器 {0} 沒有此版本 Cursor 需要的 Cursor 伺服器（commit {1}，{2}）。請讓 IT 為容器使用者把它放到 ~/{3}/bin/{1}/。",
+      "airlock.serverCheckFailed": "{2} 無法檢查容器 {0} 中的伺服器：{1}",
+      "airlock.serverMissing": "容器 {0} 沒有此版本 {4} 需要的 Cursor 伺服器（commit {1}，{2}）。請讓 IT 為容器使用者把它放到 ~/{3}/bin/{1}/。",
       "airlock.startTimeout": "容器 {0} 未在 {1} 秒內啟動（{2}）。",
       "airlock.stoppedBySignal": "被 {0} 終止"
     },
@@ -67,7 +67,7 @@
     },
     "vs/workbench/contrib/airlock/electron-sandbox/airlockAttach": {
       "airlock.connecting": "正在連線隔離艙",
-      "airlock.devContainersMissing": "Cursor 通過 Dev Containers 擴充套件開啟隔離艙，但該擴充套件未安裝或已關閉。",
+      "airlock.devContainersMissing": "{0} 通過 Dev Containers 擴充套件開啟隔離艙，但該擴充套件未安裝或已關閉。",
       "airlock.openLog": "開啟日誌",
       "airlock.reloadWindow": "重新載入視窗",
       "airlockCanConnect": "此視窗能否開啟隔離艙"
@@ -89,7 +89,7 @@
       "composer.transcript.regionLabel": "對話記錄"
     },
     "vs/workbench/contrib/composer/browser/transcript/transcriptLinkAddToChat": {
-      "glass.addToChat.ignoredFile": "Cursor 忽略了 {0}，因此無法加入對話。"
+      "glass.addToChat.ignoredFile": "{0} 忽略了 {1}，因此無法加入對話。"
     },
     "vs/workbench/contrib/extensions/electron-sandbox/extensionMonitor.contribution": {
       "extensionHostHeapSnapshotEnabled": "當本地擴充套件主機的記憶體用量達到上限的四分之三時，為每個主機寫一份堆快照。快照儲存在除錯資料資料夾中，並在你用堆快照捕獲除錯資料時附上。寫入快照會讓擴充套件暫停幾秒或更久。此更改只對之後啟動的擴充套件主機生效。"

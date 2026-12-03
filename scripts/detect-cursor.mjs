@@ -24,7 +24,7 @@ if (!found) {
     'Cursor installation not found.\n' +
     '  Set CURSOR_INSTALL_DIR to the install root and retry, for example:\n' +
     '    Windows  $env:CURSOR_INSTALL_DIR = "C:\\Users\\<you>\\AppData\\Local\\Programs\\cursor"\n' +
-    '    macOS    export CURSOR_INSTALL_DIR="/Applications/Cursor.app/Contents"\n' +
+    '    macOS    export CURSOR_INSTALL_DIR="/Applications/Grok Build.app/Contents"\n' +
     '    Linux    export CURSOR_INSTALL_DIR="/usr/share/cursor"\n' +
     '  The directory must contain resources/app/package.json.'
   );

@@ -1,0 +1,169 @@
+{
+  "version": "1.0.0",
+  "contents": {
+    "vs/glass/browser/components/agent-metadata-tooltip/agent-metadata-tooltip-environment": {
+      "glass.agentMetadataTooltip.moreFolders": "另有 {0} 個"
+    },
+    "vs/glass/browser/components/editor-panel/library/library-empty-body": {
+      "glass.project.library.tabEmptyBody": "與專案相關的檔案將顯示在此處"
+    },
+    "vs/glass/browser/components/editor-panel/pr-index-page/use-pr-index-context-menu.react": {
+      "glass.prIndex.contextMenu": "拉取請求操作",
+      "glass.prIndex.copyUrl": "複製 URL"
+    },
+    "vs/glass/browser/components/editor-panel/project-brain/project-brain-preferences.react": {
+      "glass.project.brain.preferences": "首選項"
+    },
+    "vs/glass/browser/components/editor-panel/project-brain/project-brain-view.react": {
+      "glass.project.brain.tracker": "跟蹤器",
+      "glass.project.brain.discussion": "討論執行緒",
+      "glass.project.brain.localFiles": "本地檔案和路徑",
+      "glass.project.brain.other": "其他"
+    },
+    "vs/glass/browser/components/editor-panel/project-document/project-notes-filter-chips.react": {
+      "glass.project.notes.ownerScope": "顯示的任務",
+      "glass.project.notes.ownerScope.all": "全部任務",
+      "glass.project.notes.ownerScope.mine": "我的任務"
+    },
+    "vs/glass/browser/components/editor-panel/project-document/project-notes-filter-empty-state.react": {
+      "glass.project.notes.myTasks.emptyBody": "你負責的任務會顯示在這裡",
+      "glass.project.notes.myTasks.showAll": "顯示全部任務",
+      "glass.project.notes.myTasks.emptyTitle": "暫無分配給你的任務"
+    },
+    "vs/glass/browser/components/editor-panel/project-document/project-notes-header.react": {
+      "glass.project.notes.switchToBoard": "切換到看板檢視",
+      "glass.project.notes.switchToList": "切換到列表檢視"
+    },
+    "vs/glass/browser/components/editor-panel/project-document/use-project-notes-view-mode.react": {
+      "glass.project.document.view.brain": "Brain"
+    },
+    "vs/glass/browser/components/ftux-wizard/ftux-wizard-connect-step.react": {
+      "glass.ftuxWizard.connect.title": "連線你的工具",
+      "glass.ftuxWizard.connect.continue": "繼續"
+    },
+    "vs/glass/browser/components/ftux-wizard/ftux-wizard-plugin-card.react": {
+      "glass.ftuxWizard.connect.signInInBrowser": "在瀏覽器中登入",
+      "glass.ftuxWizard.connect.addPlugin": "新增 {0}",
+      "glass.ftuxWizard.connect.add": "新增",
+      "glass.ftuxWizard.connect.adding": "正在新增",
+      "glass.ftuxWizard.connect.connected": "已連線",
+      "glass.ftuxWizard.connect.retryPlugin": "重試 {0}",
+      "glass.ftuxWizard.connect.retry": "重試"
+    },
+    "vs/glass/browser/components/ftux-wizard/ftux-wizard-purpose-step.react": {
+      "glass.ftuxWizard.purpose.option.tasks.description.short": "跨應用進行研究、規劃和完成工作。"
+    },
+    "vs/glass/browser/components/ftux-wizard/ftux-wizard-step-footer.react": {
+      "glass.ftuxWizard.firstAction.skip": "跳過"
+    },
+    "vs/glass/browser/components/ftux-wizard/ftux-wizard-welcome-step.react": {
+      "glass.ftuxWizard.welcome.focus.engineering": "工程",
+      "glass.ftuxWizard.welcome.focus.design": "設計",
+      "glass.ftuxWizard.welcome.focus.product": "產品",
+      "glass.ftuxWizard.welcome.focus.research": "研究",
+      "glass.ftuxWizard.welcome.focus.dataScience": "資料科學",
+      "glass.ftuxWizard.welcome.focus.schoolwork": "學業",
+      "glass.ftuxWizard.welcome.focus.marketing": "市場",
+      "glass.ftuxWizard.welcome.focus.operations": "運營",
+      "glass.ftuxWizard.welcome.focus.somethingElse": "其他",
+      "glass.ftuxWizard.welcome.question": "哪一項最能描述你的工作？"
+    },
+    "vs/glass/browser/components/ftux-wizard/use-ftux-connect-step.react": {
+      "glass.ftuxWizard.connect.addFailed": "無法新增 {0}。",
+      "glass.ftuxWizard.connect.connectFailed": "無法連線 {0}。"
+    },
+    "vs/glass/browser/components/glass-settings/projects-credit-balance-section.react": {
+      "glass.settings.projectsCredit.expires": "{0} 到期",
+      "glass.settings.projectsCredit.label": "剩餘 Projects 額度",
+      "glass.settings.projectsCredit.value": "剩餘 {0} / {1}"
+    },
+    "vs/glass/browser/components/glass-sidebar/components/projects-credit-sidebar-card.react": {
+      "glass.projectsCredit.dismiss": "關閉",
+      "glass.projectsCredit.remaining": "剩餘",
+      "glass.projectsCredit.remainingOfTotal": "{0} / {1}",
+      "glass.projectsCredit.remainingMeter": "Projects 剩餘額度"
+    },
+    "vs/glass/browser/components/glass-sidebar/utils/projects-credit-card": {
+      "glass.projectsCredit.balanceTitle": "Projects 額度",
+      "glass.projectsCredit.balanceExpires": "{0} 到期",
+      "glass.projectsCredit.teamTitle": "{0} 多人 Projects 額度",
+      "glass.projectsCredit.teamDescription": "Projects 可同時執行多個智慧體，會隨時間變得更聰明，並與隊友共享上下文和任務。",
+      "glass.projectsCredit.teamAmount": "你有 {0} 額度可試用。",
+      "glass.projectsCredit.teamAction": "試用多人 Projects",
+      "glass.projectsCredit.personalTitle": "{0} Projects 額度",
+      "glass.projectsCredit.personalDescription": "Projects 是 {0} 中的 AI 隊友，可同時執行多項任務，並隨時間變得更聰明。",
+      "glass.projectsCredit.personalAmount": "你有 {0} 可開始使用。",
+      "glass.projectsCredit.personalAction": "開始使用"
+    },
+    "vs/glass/browser/components/project-bot/project-bot-picker.react": {
+      "glass.projectBot.color.lemon": "檸檬黃"
+    },
+    "vs/glass/browser/components/project-context/project-context-block.react": {
+      "glass.project.context.title": "專案上下文",
+      "glass.project.context.tracker": "跟蹤器",
+      "glass.project.context.discussion": "討論",
+      "glass.project.context.localFiles": "本地檔案",
+      "glass.project.context.other": "其他",
+      "glass.project.context.sourceCount.one": "1 個來源",
+      "glass.project.context.sourceCount.many": "{0} 個來源",
+      "glass.project.context.addTo": "新增到 {0}",
+      "glass.project.context.add": "新增"
+    },
+    "vs/glass/browser/contributions/glassRemoteControlStartBlockContribution": {
+      "glass.remoteControl.startBlock.cliTooOld": "無法在此電腦上啟動遠端控制。其 Cursor Agent CLI 過舊，無法安全保管金鑰，且尚無更新的構建可用。有新版本後即可啟動遠端控制。",
+      "glass.remoteControl.startBlock.cliOverrideTooOld": "無法在此電腦上啟動遠端控制。CURSOR_AGENT_WORKER_CLI_PATH 指向的 Cursor Agent CLI 過舊，無法安全保管金鑰。請改用更新的構建，或取消該環境變數。"
+    },
+    "vs/glass/browser/hooks/use-continue-chat-in-project.react": {
+      "glass.projects.continueInProject.startWorker.title": "要在此電腦上啟動工作節點嗎？",
+      "glass.projects.continueInProject.startWorker.description": "要將此聊天繼續到 Project，{0} 會在此電腦上為該聊天的資料夾啟動後臺工作節點。聊天仍在同一資料夾中繼續執行。",
+      "glass.projects.continueInProject.startWorker.confirm": "啟動工作節點並繼續",
+      "glass.projects.continueInProject.startWorker.cancel": "取消"
+    },
+    "vs/glass/browser/services/glass-agent-migration-service": {
+      "glass.agentMigrationService.failed.githubAccessCheck": "無法檢查此倉庫的 GitHub 訪問權限。請檢查網路連線後重試。"
+    },
+    "vs/glass/browser/services/glass-placement-grants-add-folder": {
+      "glass.allowedMachines.addFolder.cliTooOld": "無法為 {0} 啟動工作節點。其 Cursor Agent CLI 過舊，無法安全保管金鑰。"
+    },
+    "vs/glass/browser/utils/agent-chat-actions": {
+      "glass.agentPanel.copyMessagesProgress": "正在複製對話記錄…",
+      "glass.agentPanel.copyMessagesFailed": "複製對話記錄失敗：{0}"
+    },
+    "vs/glass/browser/utils/agent-menu-controller": {
+      "glass.agentMenu.addToNewProject": "新建專案"
+    },
+    "vs/glass/browser/utils/project-agent-reparent": {
+      "glass.projects.keptChatUntitled": "新智慧體",
+      "glass.projects.localChatNotStarted": "“{0}”無法移入 Project。",
+      "glass.projects.localChatNotStartedDescription": "它將保留在此電腦上，並保留其側邊聊天。"
+    },
+    "vs/glass/browser/utils/start-project-from-chat": {
+      "glass.projects.someSideChatKept": "有 1 個仍與此電腦上的“{0}”保留在一起。",
+      "glass.projects.someSideChatsKept": "有 {0} 個仍與此電腦上的“{1}”保留在一起。",
+      "glass.projects.sideChatKept": "它仍與此電腦上的“{0}”保留在一起。",
+      "glass.projects.sideChatsKept": "它們仍與此電腦上的“{0}”保留在一起。"
+    },
+    "vs/platform/update/common/update": {
+      "agentsWindowSwitchToMolten.restartLabel": "重新啟動 {0} 以切換到測試版智慧體視窗",
+      "agentsWindowSwitchToBuiltIn.restartLabel": "重新啟動 {0} 以切換到內建智慧體視窗",
+      "restartToUpdate.tooltip": "重新啟動以更新"
+    },
+    "vs/workbench/contrib/agents/browser/components/agentSidebarGrokBuildUnboxingReplay": {
+      "agentSidebar.replayGrokBuildUnboxing": "重播 {0} 開箱介紹"
+    },
+    "vs/workbench/contrib/agents/browser/components/AgentSidebarUpdateButton": {
+      "agentSidebarUpdateButton.restartPillText": "重新啟動",
+      "agentSidebarUpdateButton.restartingPillText": "正在重新啟動",
+      "agentSidebarUpdateButton.restartingLabel": "正在重新啟動 {0}",
+      "agentSidebarUpdateButton.restartingToMoltenTooltip": "正在重新啟動 {0} 以切換到測試版智慧體視窗",
+      "agentSidebarUpdateButton.restartingToBuiltInTooltip": "正在重新啟動 {0} 以切換到內建智慧體視窗"
+    },
+    "vs/workbench/contrib/update/browser/update": {
+      "restartToSwitchToBetaAgentsWindow": "重新啟動以切換到測試版智慧體視窗 (1)",
+      "restartToSwitchToBuiltInAgentsWindow": "重新啟動以切換到內建智慧體視窗 (1)",
+      "agentsWindowSwitchToMoltenReady": "重新啟動 {0} 以切換到測試版智慧體視窗。",
+      "agentsWindowSwitchToBuiltInReady": "重新啟動 {0} 以切換到內建智慧體視窗。",
+      "versionIsAvailable": "版本 {0} 可用。"
+    }
+  }
+}
