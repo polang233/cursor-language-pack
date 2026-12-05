@@ -2,6 +2,8 @@
 
 对照 Grok Build / Cursor 3.32.24 和 3.32.25 的工作台，Code OSS **1.147.0**，比较基线为 3.30.14。
 
+3.32.24 的简体中文、繁体中文、日语译文和工作台适配由 [doudouHubs](https://github.com/doudouHubs) 在 [PR #8](https://github.com/polang233/cursor-language-pack/pull/8) 提交。他对照 3.32.24 安装提取了元数据，完成了覆盖率和测试验证。后续整合补上了 macOS 新旧安装路径，并用官方 3.32.25 包复核译文。
+
 - 补齐 Glass 与更新相关 NLS（简繁日）：Agent「新建项目」、PR 右键菜单、Project Brain / 任务视图、FTUX 引导、Projects 额度入口、继续到 Project 对话框、远程控制提示，以及切换测试版/内置 Agents Window 的重启菜单。
 - 覆盖帮助菜单残留英文 `Cancelling Update...`（`menubarControl`、`electron-main/menubar`、`update` 三处）。
 - 产品名改为 `{0}` 占位符后，校对既有简繁日译文中的硬编码 Cursor，使 `validate` 通过。
