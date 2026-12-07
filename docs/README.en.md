@@ -1,6 +1,6 @@
 # Cursor Language Pack
 
-Chinese and Japanese translations for Cursor, including the editor, Settings and Agent interface.
+Chinese and Japanese translations for Cursor (Grok Build), including the editor, Settings and Agent interface.
 
 [简体中文](../README.md) · [日本語](README.ja.md)
 
@@ -22,7 +22,7 @@ Chinese and Japanese translations for Cursor, including the editor, Settings and
 
 ## Command-line installation
 
-Node.js 22+ is recommended; the minimum is 18.17. Quit Cursor completely first.
+Node.js 22+ is recommended; the minimum is 18.17. Quit Grok Build / Cursor completely first.
 
 ```bash
 npx @polang233/cursor-language-pack@latest
@@ -45,7 +45,7 @@ npx @polang233/cursor-language-pack@latest --dir="path/to/install"
 
 Japanese system languages select `ja`, TW/HK/MO or zh-Hant select `zh-tw`, and other system languages select `zh-cn`. Override this with `--locale`. Use `--dir` to select the installation directory, or select `Grok Build.app` or `Cursor.app` on macOS.
 
-Reopen Cursor after installation. Rerun the install command after an app update. Switch extensions and display language inside the app; `restore` does not uninstall the extension or reset the display language.
+Reopen Grok Build / Cursor after installation. Rerun the install command after an app update. Switch extensions and display language inside the app; `restore` does not uninstall the extension or reset the display language.
 
 Successful installs retain backups for the current build and two recent builds. Use `--keep-backups=N` to set the total. Incomplete recovery records are kept separately. `status` checks for running app processes; restore reports when only older build records exist.
 
@@ -58,8 +58,8 @@ node bin/cli.mjs preview --locale=zh-tw
 ## Extension installation
 
 1. Uninstall other language packs to avoid conflicts with the official VS Code language packs.
-2. Search Extensions for **Cursor Language Pack** or **汉化**, or download a VSIX from [GitHub Releases](https://github.com/polang233/cursor-language-pack/releases) and use **Extensions: Install from VSIX…**.
-3. Run **Language Pack: Select Display Language**, choose Simplified Chinese, Traditional Chinese or Japanese, then quit Cursor completely and reopen it.
+2. Search Extensions for **Cursor Language Pack**, **Grok Build** or **汉化**, or download a VSIX from [GitHub Releases](https://github.com/polang233/cursor-language-pack/releases) and use **Extensions: Install from VSIX…**.
+3. Run **Language Pack: Select Display Language**, choose Simplified Chinese, Traditional Chinese or Japanese, then quit Grok Build / Cursor completely and reopen it.
 
 The extension id remains `polang233.cursor-language-pack`. The setting `cursorLanguagePack.language` also accepts `auto`, `zh-cn`, `zh-tw`, `ja` and `en`; restart after changing it. Translating some text compiled into the app requires the command-line installation above.
 

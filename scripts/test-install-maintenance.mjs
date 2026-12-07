@@ -152,6 +152,9 @@ test('process detection selects this installation and reports unavailable querie
   assert.deepEqual(appProcesses('kiro', root, { run: () => ({ status: 1 }) }), { checked: false, pids: [] });
   assert.deepEqual(appProcesses('kiro', '/opt/kiro', { platform: 'linux', run: () => ({ status: 0,
     stdout: '  23 /opt/kiro/kiro\n 24 /other/kiro\n 25 bash\n' }) }), { checked: true, pids: [23] });
+  assert.deepEqual(appProcesses('cursor', '/usr/share/cursor', { platform: 'linux', run: () => ({ status: 0,
+    stdout: '  31 /usr/share/cursor/grokbuild\n 32 /other/grokbuild\n 33 /usr/share/cursor/cursor\n' }) }),
+    { checked: true, pids: [31, 33] });
   const active = { platform: 'win32', writing: true, run: () => ({ status: 0, stdout: JSON.stringify([
     { ProcessId: 1, ExecutablePath: path.win32.join(root, 'Cursor.exe') }, { ProcessId: 2, ExecutablePath: null }
   ]) }) };

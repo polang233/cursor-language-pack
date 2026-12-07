@@ -9,8 +9,8 @@ import { resolveLocale, systemLocale } from './lib/system-locale.mjs';
 import { parseCli } from './lib/cli.mjs';
 import { nodeScript } from './lib/npm-tooling.mjs';
 import { p, readJson, writeJson, parseArgs } from './lib/util.mjs';
-import { packInstalled, conflictingPacks } from './translate-install.mjs';
-import { extensionsDir, findCursorInstalls } from './lib/cursor-paths.mjs';
+import { packInstalled, conflictingPacks, cursorCli, isShellLauncher } from './translate-install.mjs';
+import { extensionsDir, findCursorInstalls, readCursorInfo } from './lib/cursor-paths.mjs';
 
 test('macOS detects Grok Build and updated Cursor bundles', () => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'pack-mac-apps-'));
@@ -97,9 +97,57 @@ test('CLI accepts overrides and paths with spaces, equals signs and shell charac
 
 test('help/version run without any editor installation', () => {
   const pkg = readJson(p('package.json'));
-  assert.match(nodeScript(p('bin', 'cli.mjs'), ['--help']).stdout, /--locale=zh-cn\|zh-tw\|ja/);
-  assert.match(nodeScript(p('bin', 'cli.mjs'), ['--help', '--locale=ja']).stdout, /表示言語を指定/);
+  const help = nodeScript(p('bin', 'cli.mjs'), ['--help', '--locale=zh-cn']).stdout;
+  assert.match(help, /--locale=zh-cn\|zh-tw\|ja/);
+  assert.match(help, /Grok Build \/ Cursor/);
+  assert.match(help, /Grok Build\.app 或 Cursor\.app/);
+  const japanese = nodeScript(p('bin', 'cli.mjs'), ['--help', '--locale=ja']).stdout;
+  assert.match(japanese, /表示言語を指定/);
+  assert.match(japanese, /Grok Build\.app または Cursor\.app/);
   assert.equal(nodeScript(p('bin', 'cli.mjs'), ['--version']).stdout.trim(), pkg.version);
+});
+
+test('Linux install directories and the grokbuild command are recognized', () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'pack-linux-apps-'));
+  try {
+    const expected = ['cursor', 'grokbuild'].map((dir) => {
+      const installRoot = path.join(home, '.local', 'share', dir);
+      const appRoot = path.join(installRoot, 'resources', 'app');
+      writeJson(path.join(appRoot, 'package.json'), { name: 'cursor' });
+      return { installRoot, appRoot };
+    });
+    const installs = findCursorInstalls({ platform: 'linux', env: {}, home });
+    assert.deepEqual(installs.filter(({ installRoot }) => installRoot.startsWith(home)), expected);
+
+    const root = path.join(home, 'share');
+    const appRoot = path.join(root, 'resources', 'app');
+    fs.mkdirSync(path.join(appRoot, 'bin'), { recursive: true });
+    const binary = path.join(root, 'grokbuild');
+    const launcher = path.join(root, 'bin', 'grok-build');
+    fs.mkdirSync(path.dirname(launcher), { recursive: true });
+    fs.writeFileSync(binary, '');
+    fs.writeFileSync(launcher, '');
+    assert.equal(cursorCli(root, appRoot, 'linux'), binary);
+    assert.equal(isShellLauncher(launcher), true);
+    assert.equal(isShellLauncher(binary), false);
+    fs.rmSync(binary);
+    assert.equal(cursorCli(root, appRoot, 'linux'), launcher);
+  } finally { fs.rmSync(home, { recursive: true, force: true }); }
+});
+
+test('the window title is shown with the internal product name', () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'pack-product-name-'));
+  try {
+    const appRoot = path.join(home, 'resources', 'app');
+    fs.mkdirSync(appRoot, { recursive: true });
+    writeJson(path.join(appRoot, 'package.json'), { name: 'cursor' });
+    writeJson(path.join(appRoot, 'product.json'), {
+      nameLong: 'Cursor', nameShort: 'Cursor', nameDisplay: 'Grok Build', version: '3.33.23'
+    });
+    assert.equal(readCursorInfo(appRoot).productName, 'Grok Build (Cursor)');
+    writeJson(path.join(appRoot, 'product.json'), { nameLong: 'Cursor', version: '3.30.14' });
+    assert.equal(readCursorInfo(appRoot).productName, 'Cursor');
+  } finally { fs.rmSync(home, { recursive: true, force: true }); }
 });
 
 test('a plain file in the extensions folder is not read as an extension directory', () => {
@@ -199,7 +247,7 @@ test('installer rejects residual directories and verifies a successful CLI exit 
     writeJson(registry, []);
     let result = run();
     assert.equal(result.status, 1, result.stdout + result.stderr);
-    assert.match(result.stderr, /缺少当前版本的 VSIX 或 Cursor 命令行入口/);
+    assert.match(result.stderr, /缺少当前版本的 VSIX 或 Grok Build \/ Cursor 命令行入口/);
     writeJson(registry, [entry]);
     result = run();
     assert.equal(result.status, 0, result.stdout + result.stderr);

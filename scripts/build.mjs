@@ -438,12 +438,12 @@ function writeRuntime(outDir, manifest, localeList) {
         enum: ['auto', ...localeList.map((l) => l.id), 'en'],
         enumDescriptions: [
           'Follow the editor. The display language stays whatever argv.json says; this extension only offers to change it once.',
-          ...localeList.map((l) => `${l.localizedLanguageName} (${l.languageName}) — workbench and Cursor UI. Pack stays installed.`),
-          'English (built-in). Workbench and Cursor UI all return to English. The pack stays installed — switch back anytime without reinstalling.'
+          ...localeList.map((l) => `${l.localizedLanguageName} (${l.languageName}) — workbench and Grok Build / Cursor UI. Pack stays installed.`),
+          'English (built-in). Workbench and Grok Build / Cursor UI all return to English. The pack stays installed — switch back anytime without reinstalling.'
         ],
         default: 'auto',
         markdownDescription:
-          'Display language for the Cursor interface (editor chrome **and** Cursor-authored workbench strings).\n\n' +
+          'Display language for Grok Build / Cursor (editor chrome and the app\'s own workbench strings).\n\n' +
           'Changing this writes only the `locale` field of `argv.json` and offers to restart. ' +
           'It does **not** uninstall the extension — translations stay on disk, so you can switch ' +
           'between bundled languages and English without reinstalling.\n\n' +

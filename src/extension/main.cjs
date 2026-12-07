@@ -121,11 +121,11 @@ async function offerRestart(label) {
     .find((c) => commands.includes(c));
 
   const message = t(
-    'Display language set to {0}. Restart Cursor to apply it. The language pack stays installed; switch again anytime without reinstalling.',
+    'Display language set to {0}. Restart Grok Build / Cursor to apply it. The language pack stays installed; switch again anytime without reinstalling.',
     label
   );
   if (!restartCommand) {
-    await vscode.window.showInformationMessage(t('{0} Quit and start Cursor again.', message));
+    await vscode.window.showInformationMessage(t('{0} Quit and start Grok Build / Cursor again.', message));
     return;
   }
   const restartNow = t('Restart now');
@@ -176,7 +176,7 @@ async function selectLanguage(context) {
   ];
 
   const picked = await vscode.window.showQuickPick(items, {
-    title: t('Cursor Language Pack'),
+    title: t('Cursor Language Pack (Grok Build)'),
     placeHolder: t('Switch language only — does not uninstall the pack. Restart required.')
   });
   if (!picked) return;
@@ -248,7 +248,7 @@ async function maybeOfferLanguage(context) {
   const never = t('Do not ask again');
   const choice = await vscode.window.showInformationMessage(
     t(
-      'Cursor Language Pack is installed ({0}), but the display language is still {1}.',
+      'Cursor Language Pack (Grok Build) is installed ({0}), but the display language is still {1}.',
       locales.map((l) => l.label).join(', '),
       vscode.env.language
     ),

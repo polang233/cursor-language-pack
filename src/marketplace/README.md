@@ -10,7 +10,7 @@
   <a href="https://github.com/polang233/cursor-language-pack/releases/latest"><img alt="当前版本" src="https://img.shields.io/github/v/release/polang233/cursor-language-pack?label=version&color=1f6feb" /></a>
 </p>
 
-**Cursor 的多语言工具包（汉化 / 中文翻译）。** 支持简体中文、繁体中文和日语。
+**Cursor（Grok Build）的多语言工具包（汉化 / 中文翻译）。** 支持简体中文、繁体中文和日语。
 
 安装本扩展可翻译编辑器界面。设置页、智能体和账号页的部分文案需要运行下方的一键安装命令。
 
@@ -19,20 +19,20 @@
 安装扩展后，菜单、文件、编辑器和终端使用所选语言。设置页、智能体和账号页的部分文案需通过命令行翻译。
 
 1. 先卸载其他语言包，避免工作台译文冲突。
-2. 在扩展中搜索 **Cursor Language Pack**、**汉化** 或 **日本語**，安装。
-3. 命令面板 → **Language Pack: Select Display Language** → 选 **中文（简体）**、**中文（繁體）** 或 **日本語** → **完全退出 Cursor 再打开**。
+2. 在扩展中搜索 **Cursor Language Pack**、**Grok Build**、**汉化** 或 **日本語**，安装。
+3. 命令面板 → **Language Pack: Select Display Language** → 选 **中文（简体）**、**中文（繁體）** 或 **日本語** → **完全退出 Grok Build / Cursor 再打开**。
 
 换语言不用重装，改 `cursorLanguagePack.language`（`auto` / `zh-cn` / `zh-tw` / `ja` / `en`）后同样要重启。选 `en` 回到英文。
 
 ## 全局翻译
 
-完全退出 Cursor，在终端运行：
+完全退出 Grok Build / Cursor，在终端运行：
 
 ```bash
 npx @polang233/cursor-language-pack@latest
 ```
 
-推荐 Node.js 22+，最低 18.17。日语系统默认日语，TW/HK/MO 或 zh-Hant 默认繁体，其他默认简体。可用 `--locale=ja`、`--locale=zh-cn` 或 `--locale=zh-tw` 手动切换。安装后重新打开 Cursor，应用更新后重跑命令。[更多命令](https://github.com/polang233/cursor-language-pack#readme)。
+推荐 Node.js 22+，最低 18.17。日语系统默认日语，TW/HK/MO 或 zh-Hant 默认繁体，其他默认简体。可用 `--locale=ja`、`--locale=zh-cn` 或 `--locale=zh-tw` 手动切换。安装后重新打开 Grok Build / Cursor，应用更新后重跑命令。[更多命令](https://github.com/polang233/cursor-language-pack#readme)。
 
 ## 其他语言 / Other languages
 

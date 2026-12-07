@@ -604,18 +604,31 @@ function saveRecord(file, value) {
   fs.renameSync(temp, file);
 }
 
-function cursorCli(installRoot, appRoot) {
-  const names = process.platform === 'win32' ? ['Cursor.exe', 'cursor.exe'] : ['Cursor', 'cursor'];
-  const candidates = [
-    ...names.map((name) => path.join(installRoot, name)),
-    ...names.map((name) => path.join(installRoot, 'bin', name)),
-    path.join(installRoot, 'bin', 'cursor'),
-    path.join(installRoot, 'MacOS', 'Cursor')
-  ];
-  if (process.platform === 'darwin') candidates.unshift(
-    path.join(appRoot, 'bin', 'code'),
-    path.join(installRoot, 'MacOS', 'Grok Build')
-  );
+export function isShellLauncher(cli) {
+  return /[\\/]bin[\\/](code|cursor|grok-build)(\.cmd)?$/.test(cli);
+}
+
+export function cursorCli(installRoot, appRoot, platform = process.platform) {
+  const electronNames = platform === 'win32'
+    ? ['Cursor.exe', 'cursor.exe']
+    : ['grokbuild', 'Cursor', 'cursor', 'Grok Build'];
+  const scriptNames = platform === 'win32'
+    ? ['grok-build.cmd', 'cursor.cmd']
+    : ['grok-build', 'cursor', 'code'];
+  const candidates = [];
+  if (platform === 'darwin') {
+    candidates.push(
+      path.join(installRoot, 'MacOS', 'Grok Build'),
+      path.join(installRoot, 'MacOS', 'Cursor'),
+      path.join(appRoot, 'bin', 'code')
+    );
+  }
+  for (const root of [installRoot, appRoot]) {
+    for (const executable of electronNames) candidates.push(path.join(root, executable));
+  }
+  for (const root of [installRoot, appRoot]) {
+    for (const executable of scriptNames) candidates.push(path.join(root, 'bin', executable));
+  }
   return candidates.find((file) => fs.existsSync(file)) ?? null;
 }
 
@@ -625,7 +638,7 @@ function resolveInstall() {
     if (/\.app$/i.test(installRoot)) installRoot = path.join(installRoot, 'Contents');
     const appRoot = cursorAppRoot(installRoot);
     if (!appRoot) {
-      fail(`--dir=${flags.dir} 不是 Cursor 安装目录。\n  macOS 可填 Grok Build.app 或 Cursor.app。`);
+      fail(`--dir=${flags.dir} 不是 Grok Build / Cursor 安装目录。\n  macOS 可填 Grok Build.app 或 Cursor.app。`);
     }
     return { installRoot, appRoot };
   }
@@ -633,12 +646,12 @@ function resolveInstall() {
   if (found.length === 1) return found[0];
   if (!found.length) {
     fail(
-      '没有找到 Cursor。\n' +
+      '没有找到 Grok Build / Cursor。\n' +
       '  npm run translate -- --dir="安装目录"\n' +
       '  安装目录是包含 resources/app 的那一层。macOS 可填 Grok Build.app 或 Cursor.app。'
     );
   }
-  log.err('找到多个 Cursor，需要指定一个：');
+  log.err('找到多个 Grok Build / Cursor，需要指定一个：');
   for (const item of found) {
     const info = readCursorInfo(item.appRoot);
     log.plain(`  npm run translate -- --dir="${item.installRoot}"    （${info.cursorVersion ?? '未知版本'}）`);
@@ -681,7 +694,7 @@ function loadLocaleWriter() {
 
 function runCli(cli, args, appRoot) {
   const cliScript = path.join(appRoot, 'out', 'cli.js');
-  const launcher = cli === path.join(appRoot, 'bin', 'code') || cli.endsWith(`${path.sep}bin${path.sep}cursor`);
+  const launcher = isShellLauncher(cli);
   const electron = fs.existsSync(cliScript) && !launcher;
   const result = spawnSync(cli, electron ? [cliScript, ...args] : args, {
     stdio: 'inherit', windowsHide: true,
@@ -981,7 +994,7 @@ for (const rel of BUNDLES) {
 
 log.plain('共 ' + total + ' 处，译文表在当前安装中匹配 ' + seen.size + ' 条。');
 if (preview) { log.plain('预览完成，执行 install 应用。'); process.exit(0); }
-if (!plan.length && !already) fail('没有匹配的文案。当前 Cursor 版本可能尚未适配。');
+if (!plan.length && !already) fail('没有匹配的文案。当前 Grok Build / Cursor 版本可能尚未适配。');
 
 const files = { ...(sameInstall ? record.files : {}) };
 for (const item of plan) {
@@ -1025,12 +1038,12 @@ else if (vsix && cli) {
   extensionReady = installed && packInstalled(extDir);
   if (!extensionReady) {
     log.warn(installed
-      ? 'Cursor 命令行已退出，但未检测到当前版本语言扩展的有效安装登记，请完全退出 Cursor 后重跑。'
-      : '语言扩展安装失败，请退出 Cursor 后重跑。');
+      ? '命令行已退出，但未检测到当前版本语言扩展的有效安装登记，请完全退出 Grok Build / Cursor 后重跑。'
+      : '语言扩展安装失败，请退出 Grok Build / Cursor 后重跑。');
     completed = false;
   }
 } else if (!flags.vsix && packInstalled(extDir)) extensionReady = true;
-else { log.warn('缺少当前版本的 VSIX 或 Cursor 命令行入口，请重新运行安装工具。'); completed = false; }
+else { log.warn('缺少当前版本的 VSIX 或 Grok Build / Cursor 命令行入口，请重新运行安装工具。'); completed = false; }
 if (extensionReady) log.ok('语言扩展 ' + config.version + ' 已安装并登记。');
 
 if (extensionReady && !off('keep-official')) {
@@ -1048,7 +1061,7 @@ if (!off('set-locale')) {
     log.ok('显示语言已设为 ' + locale.id + '。');
   } catch (err) { log.warn('无法设置显示语言：' + err.message); completed = false; }
 }
-log.plain('完全退出 Cursor 再打开。Cursor 更新后重新执行安装命令。');
+log.plain('完全退出 Grok Build / Cursor 再打开。应用更新后重新执行安装命令。');
 if (!completed) log.warn('部分步骤未完成。重跑相同命令可重试，原始备份已保留。');
 nextRecord.status = completed ? 'patched' : 'setup-incomplete';
 saveRecord(recPath, nextRecord);
@@ -1065,12 +1078,12 @@ process.exitCode = completed ? 0 : 1;
     // macOS "App Management" (TCC) denies writes into another app's bundle even when the
     // files are yours and Cursor is closed; the generic advice below sent people chasing
     // a running Cursor. Once refused, macOS stops asking, so it has to be switched on by hand.
-    log.plain('macOS 的「App 管理」阻止了写入（不是文件权限，也不是 Cursor 没退出）：');
+    log.plain('macOS 的「App 管理」阻止了写入（不是文件权限，也不是 Grok Build / Cursor 没退出）：');
     log.plain('  系统设置 → 隐私与安全性 → App 管理，打开运行本命令的终端 App 的开关后重跑。');
     log.plain('  被拒绝过一次后系统不再弹窗，需要在上面手动打开。');
     log.plain('  备份与记录保存在用户目录。');
   } else {
-    log.plain('请完全退出 Cursor 后重试；安装在系统目录时需要写入权限。备份与记录保存在用户目录。');
+    log.plain('请完全退出 Grok Build / Cursor 后重试；安装在系统目录时需要写入权限。备份与记录保存在用户目录。');
   }
   process.exitCode = 1;
 }

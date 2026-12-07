@@ -42,6 +42,10 @@ export async function runCli(product, args = process.argv.slice(2)) {
   try {
     const { command, options } = parseCli(args);
     const name = product === 'cursor' ? 'Cursor' : 'Kiro';
+    const app = product === 'cursor' ? 'Grok Build / Cursor' : name;
+    const title = product === 'cursor' ? 'Cursor Language Pack（Grok Build）' : `${name} Language Pack`;
+    const macApps = product === 'cursor' ? 'Grok Build.app 或 Cursor.app' : `${name}.app`;
+    const macAppsJa = product === 'cursor' ? 'Grok Build.app または Cursor.app' : `${name}.app`;
     if (options['keep-backups'] !== undefined) backupLimit(options['keep-backups']);
     const pkg = readJson(p('package.json'));
     if (options.version) { console.log(pkg.version); return; }
@@ -50,10 +54,10 @@ export async function runCli(product, args = process.argv.slice(2)) {
         ? '--keep-backups=N  保持するバックアップの合計数（現在のバージョンを含む、既定値 3）。未完了の復元記録は追加で保持します。'
         : '--keep-backups=N  保留的备份版本总数（含当前版本，默认 3）；未完成的恢复记录会额外保留。');
       if ((options.locale && options.locale !== 'auto' ? options.locale : resolveLocale(systemLocale())) === 'ja') {
-        console.log(`${name} Language Pack\n\nnpx ${pkg.name}@latest [install|preview|status|restore] [オプション]\n\n省略時はインストールします。先に ${name} を完全に終了し、完了後に起動し直してください。\n  --locale=${LOCALE_IDS.join('|')}  表示言語を指定（省略時はシステム言語）\n  --dir=<パス>           インストール先を指定。macOS は ${name}.app も指定可能\n  --yes                  複数ある場合は --dir で選択\n  --help                 ヘルプを表示\n  --version              バージョンを表示\n\n日本語のシステムでは日本語、TW/HK/MO・zh-Hant では繁体字、それ以外は簡体字を選びます。\nrestore はアプリのファイルを復元します。表示言語と拡張機能は ${name} 内で変更できます。`);
+        console.log(`${title}\n\nnpx ${pkg.name}@latest [install|preview|status|restore] [オプション]\n\n省略時はインストールします。先に ${app} を完全に終了し、完了後に起動し直してください。\n  --locale=${LOCALE_IDS.join('|')}  表示言語を指定（省略時はシステム言語）\n  --dir=<パス>           インストール先を指定。macOS は ${macAppsJa} も指定可能\n  --yes                  複数ある場合は --dir で選択\n  --help                 ヘルプを表示\n  --version              バージョンを表示\n\n日本語のシステムでは日本語、TW/HK/MO・zh-Hant では繁体字、それ以外は簡体字を選びます。\nrestore はアプリのファイルを復元します。表示言語と拡張機能は ${app} 内で変更できます。`);
         return;
       }
-      console.log(`${name} Language Pack\n\nnpx ${pkg.name}@latest [install|preview|status|restore] [选项]\n\n不带命令时安装。先完全退出 ${name}，完成后重新打开。\n  --locale=${LOCALE_IDS.join("|")}  指定语言，默认按系统语言选择\n  --dir=<路径>          指定安装目录，macOS 可填 ${name}.app\n  --yes                 多份安装时要求用 --dir 指定，跳过选择\n  --help                显示帮助\n  --version             显示版本\n\n日语系统默认日本語；台湾、香港、澳门及 zh-Hant 默认繁体，其他系统默认简体。\nrestore 恢复程序文件，显示语言和语言扩展可在 ${name} 内调整。`);
+      console.log(`${title}\n\nnpx ${pkg.name}@latest [install|preview|status|restore] [选项]\n\n不带命令时安装。先完全退出 ${app}，完成后重新打开。\n  --locale=${LOCALE_IDS.join("|")}  指定语言，默认按系统语言选择\n  --dir=<路径>          指定安装目录，macOS 可填 ${macApps}\n  --yes                 多份安装时要求用 --dir 指定，跳过选择\n  --help                显示帮助\n  --version             显示版本\n\n日语系统默认日本語；台湾、香港、澳门及 zh-Hant 默认繁体，其他系统默认简体。\nrestore 恢复程序文件，显示语言和语言扩展可在 ${app} 内调整。`);
       return;
     }
     const paths = await import(`./${product}-paths.mjs`);
@@ -64,9 +68,9 @@ export async function runCli(product, args = process.argv.slice(2)) {
       else if (installs.length > 1) {
         const list = installs.map((item, i) => `  ${i + 1}. ${item.installRoot}`).join('\n');
         if (options.yes || !process.stdin.isTTY || !process.stdout.isTTY) {
-          throw new Error(`找到多份 ${name}，请用 --dir 指定：\n${list}`);
+          throw new Error(`找到多份 ${app}，请用 --dir 指定：\n${list}`);
         }
-        console.log(`选择 ${name} 安装目录：\n${list}`);
+        console.log(`选择 ${app} 安装目录：\n${list}`);
         const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
         let answer;
         try { answer = await rl.question('输入编号：'); } finally { rl.close(); }
@@ -91,7 +95,7 @@ export async function runCli(product, args = process.argv.slice(2)) {
       const info = product === 'cursor' ? paths.readCursorInfo(appRoot) : paths.readKiroInfo(appRoot);
       const version = product === 'cursor' ? info.cursorVersion : info.kiroVersion;
       const verified = product === 'cursor' ? config.target.verifiedCursorVersions : config.target.verifiedKiroVersions;
-      if (version && !verified.includes(version)) console.warn(`${name} ${version} 尚未验证，新增或变更的文案可能显示英文。`);
+      if (version && !verified.includes(version)) console.warn(`${app} ${version} 尚未验证，新增或变更的文案可能显示英文。`);
       const detected = options.locale && options.locale !== 'auto' ? null : systemLocale();
       const locale = detected === null ? options.locale : resolveLocale(detected);
       const label = LOCALES.find(l => l.id === locale)?.localizedLanguageName ?? locale;

@@ -19,7 +19,7 @@
 
   "pack": {
     "displayName": "Cursor Language Pack — 中文 / 日本語",
-    "description": "Cursor 多语言界面翻译，支持简体中文、繁体中文和日语，覆盖编辑器、设置及智能体界面。Chinese and Japanese localization for Cursor.",
+    "description": "Cursor（Grok Build）多语言界面翻译，支持简体中文、繁体中文和日语，覆盖编辑器、设置及智能体界面。Chinese and Japanese localization for Cursor and Grok Build.",
     "$note": "One displayName + description on Open VSX / Marketplace. Mention Chinese and Japanese support; retain Chinese and Japanese search keywords."
   },
 
@@ -34,7 +34,7 @@
       "languageName": "Chinese Simplified",
       "localizedLanguageName": "中文（简体）",
       "displayName": "Cursor Chinese (Simplified) Language Pack",
-      "description": "Simplified Chinese for the whole Cursor IDE: the editor workbench and Cursor-authored NLS strings. Self-contained; replaces the official VS Code language pack. Cursor IDE 完整界面简体中文语言包（含编辑器主体与 Cursor 写入内核的文案），自包含，替代 VS Code 官方中文语言包。",
+      "description": "Simplified Chinese for Cursor (Grok Build): the editor workbench and Cursor-authored NLS strings. Self-contained; replaces the official VS Code language pack. Cursor（Grok Build）完整界面简体中文语言包（含编辑器主体与 Cursor 写入内核的文案），自包含，替代 VS Code 官方中文语言包。",
       "companionExtension": "ms-ceintl.vscode-language-pack-zh-hans",
       "upstreamPackDir": "i18n/vscode-language-pack-zh-hans",
       "enabled": true
@@ -44,7 +44,7 @@
       "languageName": "Chinese Traditional",
       "localizedLanguageName": "中文（繁體）",
       "displayName": "Cursor Chinese (Traditional) Language Pack",
-      "description": "Traditional Chinese for the whole Cursor IDE: the editor workbench and Cursor-authored NLS strings. Self-contained; replaces the official VS Code language pack. Cursor IDE 完整介面繁體中文語言包（含編輯器主體與 Cursor 寫入核心的文案），自包含，替代 VS Code 官方繁體中文語言包。",
+      "description": "Traditional Chinese for Cursor (Grok Build): the editor workbench and Cursor-authored NLS strings. Self-contained; replaces the official VS Code language pack. Cursor（Grok Build）完整介面繁體中文語言包（含編輯器主體與 Cursor 寫入核心的文案），自包含，替代 VS Code 官方繁體中文語言包。",
       "companionExtension": "ms-ceintl.vscode-language-pack-zh-hant",
       "upstreamPackDir": "i18n/vscode-language-pack-zh-hant",
       "enabled": true

@@ -288,7 +288,9 @@ export function appProcesses(product, installRoot, { platform = process.platform
     result = run('ps', ['-axo', 'pid=,comm='], { encoding: 'utf8', timeout: 5000 });
     if (result.error || result.status !== 0) return { checked: false, pids: [] };
     const root = path.posix.resolve(installRoot) + '/';
-    const executableNames = product === 'cursor' && platform === 'darwin' ? ['cursor', 'grok build'] : [product];
+    const executableNames = product === 'cursor'
+      ? (platform === 'darwin' ? ['cursor', 'grok build'] : ['cursor', 'grokbuild'])
+      : [product];
     let checked = true;
     const pids = result.stdout.split('\n').flatMap(line => {
       const match = line.trim().match(/^(\d+)\s+(.+)$/);
@@ -317,7 +319,9 @@ export function reportAppProcesses(product, installRoot, { writing = false, ...p
 }
 
 export function missingInstallMessage(name, dir, command) {
-  const location = dir ? `指定目录中找不到 ${name} 的 resources/app：${dir}。` : `找不到 ${name} 安装目录。`;
-  const help = `请用 --dir 指定包含 resources/app 的安装目录；macOS 可以指定 ${name}.app。`;
+  const app = name === 'Cursor' ? 'Grok Build / Cursor' : name;
+  const bundle = name === 'Cursor' ? 'Grok Build.app 或 Cursor.app' : `${name}.app`;
+  const location = dir ? `指定目录中找不到 ${app} 的 resources/app：${dir}。` : `找不到 ${app} 安装目录。`;
+  const help = `请用 --dir 指定包含 resources/app 的安装目录；macOS 可以指定 ${bundle}。`;
   return `${location}\n${help}${command === 'restore' ? '\n恢复需要原安装目录及同一系统用户下的备份。请确认应用是否被移动、卸载或更新；备份已保留，旧版本备份不能直接覆盖新版本。' : ''}`;
 }

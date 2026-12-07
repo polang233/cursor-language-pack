@@ -42,10 +42,14 @@ function candidateRoots(platform, env, home) {
   } else {
     roots.push(
       '/usr/share/cursor',
+      '/usr/share/grokbuild',
+      '/opt/Grok Build',
+      '/opt/grokbuild',
       '/opt/Cursor',
       '/opt/cursor',
       '/usr/lib/cursor',
-      path.join(home, '.local', 'share', 'cursor')
+      path.join(home, '.local', 'share', 'cursor'),
+      path.join(home, '.local', 'share', 'grokbuild')
     );
   }
   return roots;
@@ -90,10 +94,18 @@ export function readCursorInfo(appRoot) {
     vscodeVersion: product.vscodeVersion ?? product.vsCodeVersion ?? null,
     commit: product.commit ?? null,
     quality: product.quality ?? null,
-    productName: product.nameLong ?? product.nameShort ?? pkg.name ?? null,
+    // nameDisplay is the window title (Grok Build). nameLong stays Cursor.
+    productName: displayedProductName(product, pkg),
     galleryUrl: product.extensionsGallery?.serviceUrl ?? null,
     dataFolderName: product.dataFolderName ?? '.cursor'
   };
+}
+
+function displayedProductName(product, pkg) {
+  const internalName = product.nameLong ?? product.nameShort ?? pkg.name ?? null;
+  const shown = typeof product.nameDisplay === 'string' ? product.nameDisplay.trim() : '';
+  if (shown && internalName && shown !== internalName) return `${shown} (${internalName})`;
+  return shown || internalName;
 }
 
 export function extensionsDir(dataFolderName) {

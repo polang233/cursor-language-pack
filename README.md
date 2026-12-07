@@ -1,6 +1,6 @@
 # Cursor Language Pack
 
-Cursor 多语言界面翻译，支持简体中文、繁体中文和日语，覆盖编辑器、设置和智能体界面。
+Cursor（Grok Build）多语言界面翻译，支持简体中文、繁体中文和日语，覆盖编辑器、设置和智能体界面。
 
 [English](https://github.com/polang233/cursor-language-pack/blob/main/docs/README.en.md) · [日本語](https://github.com/polang233/cursor-language-pack/blob/main/docs/README.ja.md)
 
@@ -22,7 +22,7 @@ Cursor 多语言界面翻译，支持简体中文、繁体中文和日语，覆�
 
 ## 命令行安装
 
-推荐 Node.js 22+，最低 18.17。先完全退出 Cursor。
+推荐 Node.js 22+，最低 18.17。先完全退出 Grok Build / Cursor。
 
 ```bash
 npx @polang233/cursor-language-pack@latest
@@ -45,7 +45,7 @@ npx @polang233/cursor-language-pack@latest --dir="安装目录"
 
 日语系统自动选择 `ja`，TW/HK/MO 或 zh-Hant 选择 `zh-tw`，其他选择 `zh-cn`。可用 `--locale` 手动指定语言。`--dir` 指向应用安装目录，macOS 可直接指定 `Grok Build.app` 或 `Cursor.app`。
 
-安装后重新打开 Cursor；应用更新后重跑安装命令。扩展和显示语言可在应用内切换，`restore` 不会卸载扩展或重置显示语言。
+安装后重新打开 Grok Build / Cursor；应用更新后重跑安装命令。扩展和显示语言可在应用内切换，`restore` 不会卸载扩展或重置显示语言。
 
 安装成功后默认保留当前版本和最近两个版本的备份，可用 `--keep-backups=N` 调整总数。未完成的恢复记录会额外保留。`status` 会检查应用进程；恢复时若只有旧版本记录，会提示确认原安装目录。
 
@@ -58,8 +58,8 @@ node bin/cli.mjs preview --locale=zh-tw
 ## 扩展安装
 
 1. 卸载其他语言包，避免与官方 VS Code 语言包冲突。
-2. 在扩展中搜索 **Cursor Language Pack** 或 **汉化**，也可从 [GitHub Releases](https://github.com/polang233/cursor-language-pack/releases) 下载 VSIX，通过 **Extensions: Install from VSIX…** 安装。
-3. 命令面板运行 **Language Pack: Select Display Language**，选简体、繁体或日语，完全退出 Cursor 后重新打开。
+2. 在扩展中搜索 **Cursor Language Pack**、**Grok Build** 或 **汉化**，也可从 [GitHub Releases](https://github.com/polang233/cursor-language-pack/releases) 下载 VSIX，通过 **Extensions: Install from VSIX…** 安装。
+3. 命令面板运行 **Language Pack: Select Display Language**，选简体、繁体或日语，完全退出 Grok Build / Cursor 后重新打开。
 
 扩展 id 保持 `polang233.cursor-language-pack`。也可用设置 `cursorLanguagePack.language` 选择 `auto`、`zh-cn`、`zh-tw`、`ja` 或 `en`，切换后重启。仅安装扩展时，部分写死在程序里的英文需要命令行安装才能翻译。
 

@@ -21,12 +21,12 @@ const { flags } = parseArgs();
 const found = findCursorInstall();
 if (!found) {
   fail(
-    'Cursor installation not found.\n' +
+    'Grok Build / Cursor installation not found.\n' +
     '  Set CURSOR_INSTALL_DIR to the install root and retry, for example:\n' +
     '    Windows  $env:CURSOR_INSTALL_DIR = "C:\\Users\\<you>\\AppData\\Local\\Programs\\cursor"\n' +
     '    macOS    export CURSOR_INSTALL_DIR="/Applications/Grok Build.app/Contents"\n' +
     '    Linux    export CURSOR_INSTALL_DIR="/usr/share/cursor"\n' +
-    '  The directory must contain resources/app/package.json.'
+    '  The directory must contain resources/app/package.json. Windows keeps Cursor.exe; the Linux binary may be grokbuild.'
   );
 }
 
@@ -90,7 +90,7 @@ if (flags.json) {
   process.exit(0);
 }
 
-log.step('Cursor installation');
+log.step('Grok Build / Cursor installation');
 log.plain(`  install root       ${report.installRoot}`);
 log.plain(`  app root           ${report.appRoot}`);
 log.plain(`  product            ${report.productName ?? '(unknown)'}`);
