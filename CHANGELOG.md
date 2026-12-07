@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.2 — 2026-12-07
+
+- 安装提示、扩展说明和商店简介同时标出 Grok Build 与 Cursor。
+- Linux 安装识别 `grokbuild` 可执行文件和 `grok-build` 命令。
+
 ## 1.3.1 — 2026-12-04
 
 - 适配 Grok Build（原 Cursor）3.32.24 和 3.32.25 工作台，补齐简繁日的 Agents、Projects 和更新菜单文案。感谢 doudouHubs 在 #8 提供的译文和适配。
