@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { exerciseAgents } from './agents-fixture.mjs';
 import zlib from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
@@ -229,6 +230,12 @@ if(args[0] === '--install-extension') {
   fs.writeFileSync(target, original);
   const stateFiles = (dir) => fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true })
     .flatMap((entry) => entry.isDirectory() ? stateFiles(path.join(dir, entry.name)) : [path.join(dir, entry.name)]) : [];
+  if (product === 'cursor') {
+    const argv = path.join(data, 'argv.json');
+    const before = fs.readFileSync(argv, 'utf8');
+    exerciseAgents(app, (command, success) => execute([command, '--agents', ...args], success));
+    assert.equal(fs.readFileSync(argv, 'utf8'), before);
+  }
   const cleanAppFiles = stateFiles(app).map(file => [file, fs.readFileSync(file)]);
   const callsFile = path.join(data, 'cli-calls.jsonl');
   const calls = () => fs.existsSync(callsFile) ? fs.readFileSync(callsFile, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : [];

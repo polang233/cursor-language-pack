@@ -1,5 +1,7 @@
 # Cursor Language Pack — 中文 / 日本語
 
+**Grok Build（原 Cursor）3.34.14 已内置简体中文和日语。** 打开 **Settings → General → Language** 即可切换，无需安装本扩展。[查看设置截图](https://github.com/polang233/cursor-language-pack#readme)。如需繁體中文，请完全退出 Grok Build，运行 `npx @polang233/cursor-language-pack@latest install --agents`，重新打开后在语言菜单选择 **繁體中文**。以下说明适用于旧版和编辑器工作台。
+
 <p align="center">
   <img src="../../media/icon.png" width="96" height="96" alt="Cursor Language Pack" />
 </p>
@@ -24,7 +26,7 @@
 
 换语言不用重装，改 `cursorLanguagePack.language`（`auto` / `zh-cn` / `zh-tw` / `ja` / `en`）后同样要重启。选 `en` 回到英文。
 
-## 全局翻译
+## 工作台补充翻译
 
 完全退出 Grok Build / Cursor，在终端运行：
 
@@ -32,7 +34,7 @@
 npx @polang233/cursor-language-pack@latest
 ```
 
-推荐 Node.js 22+，最低 18.17。日语系统默认日语，TW/HK/MO 或 zh-Hant 默认繁体，其他默认简体。可用 `--locale=ja`、`--locale=zh-cn` 或 `--locale=zh-tw` 手动切换。安装后重新打开 Grok Build / Cursor，应用更新后重跑命令。[更多命令](https://github.com/polang233/cursor-language-pack#readme)。
+推荐 Node.js 22+，最低 18.17。日语系统默认日语，TW/HK/MO 或 zh-Hant 默认繁体，其他默认简体。可用 `--locale=ja`、`--locale=zh-cn` 或 `--locale=zh-tw` 手动切换。安装后重新打开 Grok Build / Cursor。[更多命令](https://github.com/polang233/cursor-language-pack#readme)。
 
 ## 其他语言 / Other languages
 

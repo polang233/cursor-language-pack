@@ -1,6 +1,24 @@
 # Cursor Language Pack
 
-Chinese and Japanese translations for Cursor (Grok Build), including the editor, Settings and Agent interface.
+## Grok Build now includes Simplified Chinese
+
+Cursor is now Grok Build. The [3.33 release notes](https://grok.com/product/build/changelog) describe expanded language support. In **3.34.14**, open **Settings → General → Language** and select **简体中文** (Simplified Chinese). No extension or patch is needed for this window.
+
+![Simplified Chinese selected in Grok Build 3.34.14](https://raw.githubusercontent.com/polang233/cursor-language-pack/main/media/grok-build-language.png)
+
+If this pack helped you, take a look at [my other projects](https://github.com/polang233?tab=repositories). You might find something useful, and a star is always appreciated!
+
+## Traditional Chinese for the new Agents Window
+
+Quit Grok Build, then run `npx @polang233/cursor-language-pack@latest preview --agents` and `npx @polang233/cursor-language-pack@latest install --agents`. Reopen the new Agents Window and choose **Settings → General → Language → 繁體中文**. The installer converts local Simplified Chinese resources with OpenCC and keeps both languages available. It leaves editor preferences and extensions alone.
+
+Use `npx @polang233/cursor-language-pack@latest status --agents` to check the installation. Before updating, select a built-in language, quit the app and run `npx @polang233/cursor-language-pack@latest restore --agents`. On Windows, Grok Build 3.34.14 retained Traditional Chinese after a restart.
+
+![Traditional Chinese selected in Grok Build 3.34.14](https://raw.githubusercontent.com/polang233/cursor-language-pack/main/media/grok-build-zh-tw.png)
+
+## Legacy Cursor and editor translations
+
+The instructions below cover Simplified Chinese, Traditional Chinese and Japanese for the editor and workbench. Commands without `--agents` apply only to the editor and workbench.
 
 [简体中文](../README.md) · [日本語](README.ja.md)
 
@@ -45,7 +63,7 @@ npx @polang233/cursor-language-pack@latest --dir="path/to/install"
 
 Japanese system languages select `ja`, TW/HK/MO or zh-Hant select `zh-tw`, and other system languages select `zh-cn`. Override this with `--locale`. Use `--dir` to select the installation directory, or select `Grok Build.app` or `Cursor.app` on macOS.
 
-Reopen Grok Build / Cursor after installation. Rerun the install command after an app update. Switch extensions and display language inside the app; `restore` does not uninstall the extension or reset the display language.
+Reopen Grok Build / Cursor after installation. Switch extensions and display language inside the app; `restore` does not uninstall the extension or reset the display language.
 
 Successful installs retain backups for the current build and two recent builds. Use `--keep-backups=N` to set the total. Incomplete recovery records are kept separately. `status` checks for running app processes; restore reports when only older build records exist.
 

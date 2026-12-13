@@ -1,7 +1,7 @@
 {
   "name": "@polang233/cursor-language-pack",
-  "version": "1.3.2",
-  "description": "Cursor（Grok Build）中文・日语界面翻译工具，自动识别系统语言，支持一键安装、语言切换与恢复。",
+  "version": "1.4.0",
+  "description": "Grok Build 社区语言包，为新版智能体窗口添加繁體中文，保留 Cursor 编辑器简繁中文和日语翻译。",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -21,7 +21,7 @@
     "audit": "node scripts/audit-manifest.mjs",
     "gap": "node scripts/gap.mjs",
     "check-upgrade": "node scripts/check-upgrade.mjs",
-    "test": "node scripts/test-extension.mjs && node --test scripts/test-cli.mjs scripts/test-upgrade.mjs scripts/test-commerce.mjs scripts/test-hardcoded.mjs scripts/test-install-maintenance.mjs",
+    "test": "node scripts/test-extension.mjs && node --test scripts/test-cli.mjs scripts/test-upgrade.mjs scripts/test-commerce.mjs scripts/test-hardcoded.mjs scripts/test-install-maintenance.mjs scripts/test-agents.mjs",
     "sync": "node scripts/sync-upstream.mjs",
     "build": "node scripts/build.mjs",
     "coverage": "node scripts/coverage.mjs",
@@ -46,7 +46,7 @@
     "opencc-js": "1.4.1",
     "ovsx": "0.10.1"
   },
-  "$devDependencies": "opencc-js is only used by scripts/convert-zh-tw.mjs, which regenerates the zh-tw sources from zh-cn. It is declared so `npm ci` keeps it available.",
+  "$devDependencies": "OpenCC 用于繁中译文转换。npm 包随附 cn2t 和许可文件。",
   "bin": {
     "cursor-language-pack": "bin/cli.mjs"
   },
@@ -58,6 +58,7 @@
     "src/i18n/zh-cn/hardcoded.json",
     "src/i18n/zh-tw/hardcoded.json",
     "assets/language-pack.vsix",
+    "assets/opencc/",
     "config.json",
     "LICENSE",
     "NOTICE",

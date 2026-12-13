@@ -17,6 +17,7 @@ export function parseCli(args) {
     const arg = args[i];
     if (arg === '--help' || arg === '-h') { options.help = true; continue; }
     if (arg === '--version' || arg === '-v') { options.version = true; continue; }
+    if (arg === '--agents') { options.agents = true; continue; }
     if (arg === '--yes' || arg === '-y') { options.yes = true; continue; }
     if (arg.startsWith('--')) {
       const equal = arg.indexOf('=');
@@ -35,6 +36,8 @@ export function parseCli(args) {
   if (options.locale && !['auto', ...LOCALE_IDS].includes(options.locale)) {
     throw new Error(`语言可选 auto、${LOCALE_IDS.join('、')}。`);
   }
+  if (options.agents && options.locale && options.locale !== 'zh-tw') throw new Error('--agents 目前仅支持 zh-tw。');
+  if (options.agents && options['keep-backups'] !== undefined) throw new Error('--keep-backups 只适用于工作台补丁。');
   return { command: command ?? 'install', options };
 }
 
@@ -50,6 +53,7 @@ export async function runCli(product, args = process.argv.slice(2)) {
     const pkg = readJson(p('package.json'));
     if (options.version) { console.log(pkg.version); return; }
     if (options.help) {
+      if (product === 'cursor') console.log('--agents  为新版智能体窗口单独注册繁體中文，支持 install / preview / status / restore，不修改编辑器。');
       console.log((options.locale && options.locale !== 'auto' ? options.locale : resolveLocale(systemLocale())) === 'ja'
         ? '--keep-backups=N  保持するバックアップの合計数（現在のバージョンを含む、既定値 3）。未完了の復元記録は追加で保持します。'
         : '--keep-backups=N  保留的备份版本总数（含当前版本，默认 3）；未完成的恢复记录会额外保留。');
@@ -88,9 +92,15 @@ export async function runCli(product, args = process.argv.slice(2)) {
     if (!appRoot) throw new Error(missingInstallMessage(name, dir, command));
     const flags = [`--${product === 'cursor' ? 'dir' : 'install-dir'}=${dir}`];
     if (options['keep-backups'] !== undefined) flags.push(`--keep-backups=${options['keep-backups']}`);
+    if (options.agents) {
+      if (product !== 'cursor') throw new Error('--agents 仅适用于 Grok Build。');
+      flags.push('--agents');
+    }
     if (command === 'restore') flags.push(product === 'cursor' ? '--undo' : '--restore');
     else if (command === 'status') flags.push('--status');
-    else {
+    else if (options.agents) {
+      if (command === 'preview') flags.push('--preview');
+    } else {
       const config = readJson(p('config.json'));
       const info = product === 'cursor' ? paths.readCursorInfo(appRoot) : paths.readKiroInfo(appRoot);
       const version = product === 'cursor' ? info.cursorVersion : info.kiroVersion;

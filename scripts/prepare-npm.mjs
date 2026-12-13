@@ -23,4 +23,9 @@ if (!fs.existsSync(vsix) || fs.statSync(vsix).size < 100) throw new Error('The c
 const asset = p('assets', 'language-pack.vsix');
 fs.mkdirSync(path.dirname(asset), { recursive: true });
 fs.copyFileSync(vsix, asset);
+const opencc = p('assets', 'opencc');
+fs.mkdirSync(opencc, { recursive: true });
+for (const name of ['dist/umd/cn2t.js', 'LICENSE', 'THIRD_PARTY_LICENSES.md', 'LICENSES/Apache-2.0.txt']) {
+  fs.copyFileSync(p('node_modules', 'opencc-js', name), path.join(opencc, name.endsWith('.js') ? 'cn2t.cjs' : path.basename(name)));
+}
 console.log(`npm runtime prepared: ${pkg.name}@${pkg.version}`);

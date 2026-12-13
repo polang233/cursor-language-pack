@@ -19,7 +19,8 @@ if (pkg.name.endsWith('/cursor-language-pack')) {
   const config = readJson(p('config.json'));
   const dictionaries = config.locales.filter(locale => locale.enabled !== false)
     .flatMap(locale => ['hardcoded.json', 'commerce.json'].map(name => `src/i18n/${locale.id}/${name}`));
-  for (const required of ['scripts/lib/commerce-i18n.mjs', ...dictionaries]) {
+  for (const required of ['scripts/lib/commerce-i18n.mjs', 'scripts/lib/agents-install.mjs', 'scripts/lib/agents-locale.mjs',
+    'assets/opencc/cn2t.cjs', 'assets/opencc/LICENSE', 'assets/opencc/THIRD_PARTY_LICENSES.md', 'assets/opencc/Apache-2.0.txt', ...dictionaries]) {
     if (!files.includes(required)) throw new Error(`npm tarball is missing ${required}`);
   }
 }

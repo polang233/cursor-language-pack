@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 — 2026-12-13
+
+- 新版 Grok Build 智能体窗口可用 `npx @polang233/cursor-language-pack@latest install --agents` 添加繁體中文，保留内置简体中文。
+- 在 Windows 版 Grok Build 3.34.14 上实测，切换后重启仍保留语言选择。
+- 支持单独预览、检查和恢复繁中补丁。原有编辑器语言包和工作台命令保持不变。
+
 ## 1.3.2 — 2026-12-07
 
 - 安装提示、扩展说明和商店简介同时标出 Grok Build 与 Cursor。

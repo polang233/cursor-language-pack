@@ -1,6 +1,24 @@
 # Cursor Language Pack
 
-Cursor（Grok Build）の日本語・簡体字中国語・繁体字中国語の言語パックです。エディターに加え、設定やエージェント画面を翻訳します。
+## Grok Build では日本語と簡体字中国語を選べます
+
+Cursor は Grok Build に名称が変わりました。[バージョン 3.33 の更新情報](https://grok.com/product/build/changelog)では対応言語の追加が案内されています。**3.34.14** では **Settings → General → Language** から **日本語** または **简体中文** を選べます。この画面の翻訳に言語パックは不要です。
+
+![Grok Build 3.34.14 の言語設定で簡体字中国語を選択した例](https://raw.githubusercontent.com/polang233/cursor-language-pack/main/media/grok-build-language.png)
+
+この言語パックが役に立ったら、ぜひ[ほかのプロジェクト](https://github.com/polang233?tab=repositories)もご覧ください。気に入ったものがあれば、スターで応援していただけるとうれしいです！
+
+## 新しい Agents Window に繁体字中国語を追加する
+
+Grok Build を完全に終了してから `npx @polang233/cursor-language-pack@latest preview --agents`、`npx @polang233/cursor-language-pack@latest install --agents` の順に実行します。再起動後、**Settings → General → Language → 繁體中文** を選択します。OpenCC で簡体字のリソースを変換し、元の簡体字も残します。
+
+状態の確認には `npx @polang233/cursor-language-pack@latest status --agents` を使います。更新前に内蔵言語に戻してアプリを終了し、`npx @polang233/cursor-language-pack@latest restore --agents` を実行してください。Windows 版 Grok Build 3.34.14 では再起動後も繁体字中国語の設定が保持されることを確認しました。
+
+![繁体字中国語を選択した例](https://raw.githubusercontent.com/polang233/cursor-language-pack/main/media/grok-build-zh-tw.png)
+
+## 旧版 Cursor とエディター用の言語パック
+
+以下はエディターとワークベンチ向けの手順です。新しい Agents Window には上記の `--agents` を使用してください。
 
 実行前に Grok Build / Cursor を完全に終了し、インストール後に起動し直してください。Node.js 22 以降を推奨します。最低バージョンは 18.17 です。
 
@@ -10,7 +28,7 @@ Cursor（Grok Build）の日本語・簡体字中国語・繁体字中国語の�
 npx @polang233/cursor-language-pack@latest --locale=ja
 ```
 
-引数を省略すると、システムの表示言語から選びます。日本語は `ja`、中国語の繁体字は `zh-tw`、それ以外は `zh-cn` です。`--locale=ja`、`--locale=zh-cn`、`--locale=zh-tw` で指定できます。アプリを更新した後は、同じコマンドを再実行してください。
+引数を省略すると、システムの表示言語から選びます。日本語は `ja`、中国語の繁体字は `zh-tw`、それ以外は `zh-cn` です。`--locale=ja`、`--locale=zh-cn`、`--locale=zh-tw` で指定できます。
 
 - `preview`：変更内容を確認
 - `status`：適用状況を確認

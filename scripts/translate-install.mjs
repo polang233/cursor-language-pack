@@ -867,6 +867,12 @@ const keepBackups = backupLimit(flags['keep-backups']);
 if (!flags.status && !flags.preview) {
   acquireInstallLock(path.join(stateDir(info.dataFolderName), 'locks', sha256(Buffer.from(canonical)) + '.lock'));
 }
+if (flags.agents) {
+  const { runAgents } = await import('./lib/agents-install.mjs');
+  const command = flags.undo ? 'restore' : flags.status ? 'status' : flags.preview ? 'preview' : 'install';
+  runAgents({ appRoot: install.appRoot, canonical, buildDir: canonicalBuildDir, command, version: info.cursorVersion });
+  process.exit(0);
+}
 const legacy = readJson(path.join(stateDir(info.dataFolderName), 'rewrite.json'), null);
 const matches = entry => physicalInstall(entry?.installRoot) === canonical
   && entry.commit === info.commit && entry.cursorVersion === info.cursorVersion;

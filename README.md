@@ -1,6 +1,39 @@
-# Cursor Language Pack
+# Grok Build 社区语言包 · Cursor Language Pack
 
-Cursor（Grok Build）多语言界面翻译，支持简体中文、繁体中文和日语，覆盖编辑器、设置和智能体界面。
+## Grok Build 已内置简体中文
+
+Cursor 已更名为 Grok Build。[官方 3.33 更新日志](https://grok.com/product/build/changelog)介绍了新增的界面语言。下图是 **3.34.14** 的设置页面，切换到简体中文已经不需要安装本项目了。
+
+打开 **Settings → General → Language**（设置 → 常规 → 语言），选择 **简体中文**，界面就会切换成中文。
+
+![Grok Build 3.34.14 常规设置中的语言菜单，已选中简体中文](https://raw.githubusercontent.com/polang233/cursor-language-pack/main/media/grok-build-language.png)
+
+如果这个语言包曾经帮到过你，欢迎来看看[我的其他项目](https://github.com/polang233?tab=repositories)，没准就有你需要的！喜欢的话，给它点个 Star 就是对我的支持。
+
+## 给新版智能体窗口添加繁體中文
+
+从 1.4.0 起，`--agents` 会从本机的简中资源生成繁中译文，在原有语言菜单中添加 **繁體中文**。简体中文仍可用。此模式不安装 VSIX，也不更改编辑器或账号的语言偏好。
+
+推荐使用 Node.js 22 或更高版本。完全退出 Grok Build 后，在终端运行以下命令。
+
+```bash
+npx @polang233/cursor-language-pack@latest preview --agents
+npx @polang233/cursor-language-pack@latest install --agents
+```
+
+重新打开新版智能体窗口，进入 **Settings → General → Language**，选择 **繁體中文**。如果检测到多份安装，在命令末尾加上 `--dir="安装目录"`。
+
+- 查看状态用 `npx @polang233/cursor-language-pack@latest status --agents`。
+- 恢复前先切回内置语言，完全退出应用，再执行 `npx @polang233/cursor-language-pack@latest restore --agents`。
+- 更新客户端前建议先恢复，更新后重新预览。遇到已有繁中资源、无法识别的映射或外部改动时，工具会停止，避免覆盖文件。
+
+![Grok Build 3.34.14 同时保留简体中文和繁體中文，已选中繁體中文](https://raw.githubusercontent.com/polang233/cursor-language-pack/main/media/grok-build-zh-tw.png)
+
+在 Windows 版 Grok Build 3.34.14 上实测，切换到繁體中文后，重启应用仍会保留选择。译文由 OpenCC 自动转换，欢迎[反馈用词问题](https://github.com/polang233/cursor-language-pack/issues)。
+
+## 旧版 Cursor 和编辑器语言包
+
+如果你还在用旧版 Cursor，或需要给编辑器和工作台切换语言，可以参考下方说明。本项目提供简体中文、繁体中文和日语译文。下方不带 `--agents` 的命令仅适用于编辑器和工作台。
 
 [English](https://github.com/polang233/cursor-language-pack/blob/main/docs/README.en.md) · [日本語](https://github.com/polang233/cursor-language-pack/blob/main/docs/README.ja.md)
 
@@ -45,7 +78,7 @@ npx @polang233/cursor-language-pack@latest --dir="安装目录"
 
 日语系统自动选择 `ja`，TW/HK/MO 或 zh-Hant 选择 `zh-tw`，其他选择 `zh-cn`。可用 `--locale` 手动指定语言。`--dir` 指向应用安装目录，macOS 可直接指定 `Grok Build.app` 或 `Cursor.app`。
 
-安装后重新打开 Grok Build / Cursor；应用更新后重跑安装命令。扩展和显示语言可在应用内切换，`restore` 不会卸载扩展或重置显示语言。
+安装后重新打开 Grok Build / Cursor。扩展和显示语言可在应用内切换，`restore` 不会卸载扩展或重置显示语言。
 
 安装成功后默认保留当前版本和最近两个版本的备份，可用 `--keep-backups=N` 调整总数。未完成的恢复记录会额外保留。`status` 会检查应用进程；恢复时若只有旧版本记录，会提示确认原安装目录。
 
