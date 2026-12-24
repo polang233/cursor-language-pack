@@ -8,6 +8,8 @@ Cursor 已更名为 Grok Build。[官方 3.33 更新日志](https://grok.com/pro
 
 ![Grok Build 3.34.14 常规设置中的语言菜单，已选中简体中文](https://raw.githubusercontent.com/polang233/cursor-language-pack/main/media/grok-build-language.png)
 
+也在用 Kiro？我还维护了 [Kiro 中文语言包](https://github.com/polang233/kiro-language-pack)，支持简体和繁体，可翻译编辑器、会话、设置、Specs 和 Steering。在 Kiro 扩展面板搜索 **Kiro Language Pack**，认准 **polang233**。
+
 如果这个语言包曾经帮到过你，欢迎来看看[我的其他项目](https://github.com/polang233?tab=repositories)，没准就有你需要的！喜欢的话，给它点个 Star 就是对我的支持。
 
 ## 给新版智能体窗口添加繁體中文
