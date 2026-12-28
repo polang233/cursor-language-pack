@@ -56,7 +56,7 @@ Never write or print tokens. Inspect secret names only. Do not commit `.cursor/`
 
 npm automation runs only when `vars.NPM_PUBLISH_ENABLED == 'true'` and the event is a tag push or manual `publish=true`. Manual `publish=false` must never publish to any registry, even when a tag is selected. The npm job uses Node 24, npm ≥11.5.1, `registry-url: https://registry.npmjs.org` and job-level `id-token: write`. Skip an existing version only after confirming the exact package/version; registry/network errors must fail.
 
-The user authorized initial npm publication and trusted publisher setup on 2026-10-25. The package is bound to GitHub owner `polang233`, repository `cursor-language-pack` and `release.yml`, with direct publish allowed; `NPM_PUBLISH_ENABLED` is `true`. Do not broaden permissions without explicit authorization. See [docs/npm.md](docs/npm.md).
+Confirm publication permissions and the trusted publisher configuration before each release. See [docs/npm.md](docs/npm.md).
 
 Store body: `src/marketplace/README.md`; title/description: `config.json` → `pack.displayName` / `pack.description`; search terms: `src/manifest.template.json` → `keywords`. Keep Chinese search terms visible.
 
